@@ -49,6 +49,58 @@
 <main class="page changelog">
 <h1>What's new</h1>
 <p class="lead">Every release of Mulembe, newest first. Mulembe updates itself, so you always have the latest.</p>
+<section class="release" id="v1.2.0">
+  <h2>Mulembe 1.2.0</h2>
+  <time datetime="2026-12-04">4 December 2026</time>
+  <ul>
+    <li>Automatic phases can run a plan as tracks at the same time. Each track works in its own git worktree next to the project, runs its phases one after another, and merges its work into main when a phase is done.</li>
+    <li>You choose how many tracks run at once. The others wait, and each starts when a running track is done or when you start it from the menu.</li>
+    <li>Phases take turns with what loads the Mac. Builds and test runs wait for a free place, one phase at a time uses simulators, and a phase that measures speed can have the Mac to itself. A pane's status says when it has the simulator, waits for it, waits to build or builds.</li>
+    <li>The limits for phases sharing the Mac are in Settings › Claude and in the phases menu. Each has a choice recommended for your Mac's cores and memory, and builds run one at a time while the Mac is short of memory.</li>
+    <li>A plan names the tracks that need a simulator. Only as many of those run as phases may use simulators, and tracks that only write code start in their place.</li>
+    <li>Phases are told to test only what they changed while they work, and to run all the tests before their commit. You can turn that off.</li>
+    <li>The simulator pill warns when a phase runs more simulators than allowed, or uses one without its turn.</li>
+    <li>A progress pill in the pane header shows how far the phases are, such as 12/37 done. Click it to see which tracks run, where each one is and its phases in order. Each run of phases has its own count.</li>
+    <li>Change the model and effort of the phases still to come while they run, with Models and Effort for Next Phases.</li>
+    <li>Phases keep the names the plan gives them, so a step split into 2a and 2b runs both, each with its own model and effort.</li>
+    <li>Phases start the newest Fable, Opus or Sonnet instead of a fixed version.</li>
+    <li>A phase that fails to start can start again with the same model and effort, from the Next Phase button's right-click menu. A start command no longer gets lost while the shell is busy.</li>
+    <li>Phases survive usage limits and waiting. A phase handed on before a limit isn't done twice after the reset, a prompt that arrived isn't pasted again, and a phase that has to wait starts the next one later.</li>
+    <li>A phase added to the plan while it runs, or skipped earlier, runs without disturbing the rest. A phase's next pane opens right after the pane it follows.</li>
+    <li>Claude and Codex panes show their status above the message field: Working, Needs your attention, Safe to close or Keep open: waiting.</li>
+    <li>Phase panes can close by themselves once they're safe to close (Settings › Claude, off by default). The main pane, the pane you're in and the last pane of a run stay open, and ⇧⌘T brings a closed one back.</li>
+    <li>Mark a pane as the main pane in its settings. It never says Safe to close, and closing it asks first.</li>
+    <li>Codex: add a ChatGPT account in Settings › Accounts and its panes start Codex. Codex panes show working, asking and done, keep their own conversation after a restart, park like Claude panes, run automatic phases and tell you when Codex waits or asks for approval.</li>
+    <li>Codex panes have Mulembe's own footer, status line and pinned prompt.</li>
+    <li>An early look at native Codex panes, off by default. Turn them on in Settings › Accounts.</li>
+    <li>Antigravity CLI: add your Google account and its panes start Antigravity, with alerts and a status line.</li>
+    <li>Accounts can be logged out and removed in Settings › Accounts.</li>
+    <li>Terminal only in the new pane card (⌘D) opens the same folder with just the shell, and it stays that way after a restart.</li>
+    <li>Parked panes go in folders. Drag a parked tab onto a folder or another tab, drag folders to order them, and drag an open pane by its header onto a folder to park it there.</li>
+    <li>Find Pane (⌘J) finds a pane by name, folder, project or task.</li>
+    <li>Drop a dragged pane on another pane's left or right side to put it there.</li>
+    <li>Parking a pane stops its project's Docker, and bringing it back starts again what parking stopped. A parked Claude closes once it's idle and comes back with its conversation. A zoomed pane can be parked too.</li>
+    <li>Claude panes come back with their own conversation after the Mac restarts, also when several panes share a folder.</li>
+    <li>Quit Other Apps While the Lid Is Closed (Settings › Power): when you close the lid while an agent works, the other apps quit and open again with the lid. Apps with unsaved changes stay.</li>
+    <li>Show in Device Hub opens a simulator's window on Xcode 27. Simulators stay up while a program is using them.</li>
+    <li>Docker containers that a pane's own programs started show on its 🐳 pill with Stop.</li>
+    <li>A local server shows on the pane of the folder it serves.</li>
+    <li>Select in Claude's input field with ⇧← ⇧→ for a character and ⇧⌥← ⇧⌥→ for a word, as in Notes. ⌘A selects your whole message after a long paste, and ⌫ deletes it with its pasted text and pictures.</li>
+    <li>Selecting text works in shell panes again: drag to select and copy. ⌥-drag or ⇧-drag selects where Claude has the mouse.</li>
+    <li>⌘V pastes a picture when the clipboard holds only a picture. A click into a shell pane no longer empties the clipboard, and ⌘C with nothing selected leaves it alone.</li>
+    <li>Clicked file names are found beside the project and anywhere in your home folder, also names with spaces.</li>
+    <li>Mulembe uses about a quarter of the CPU it did. With 23 panes it went from 31% of a core to 8%.</li>
+    <li>Mulembe's memory no longer grows by about 230 MB a day.</li>
+    <li>With many panes open, Mulembe no longer runs out of open files, which made panes lose their status.</li>
+    <li>Git counts in pane headers no longer freeze.</li>
+    <li>Text in tables lands on its columns and no longer runs into the borders.</li>
+    <li>Restarting Mulembe always brings it back. The parked tabs fit the window's new width right away.</li>
+    <li>Claude Code updates no longer restart a Claude that waits for something or has background work running.</li>
+    <li>A program suspended with Ctrl-Z no longer counts as what runs in a pane.</li>
+    <li>Security fixes from an audit: folder names can't run commands, pasted text loses control characters, Show Changes asks before opening a file that runs code, and hidden links show their address.</li>
+    <li>Many more fixes for reliability, speed and battery life.</li>
+  </ul>
+</section>
 <section class="release" id="v1.1.0">
   <h2>Mulembe 1.1.0</h2>
   <time datetime="2026-10-26">26 October 2026</time>
