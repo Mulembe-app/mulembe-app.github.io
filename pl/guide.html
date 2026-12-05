@@ -1,0 +1,1191 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Przewodnik po Mulembe: krótki obchód na pierwsze dziesięć minut, a potem objaśnienie każdej funkcji. Panele, alerty, konta, limity zużycia, git, serwery, głos, fazy automatyczne, Codex i więcej.">
+  <title>Przewodnik · Mulembe</title>
+  <link rel="canonical" href="https://mulembe-app.github.io/pl/guide.html">
+  <link rel="alternate" hreflang="en" href="https://mulembe-app.github.io/guide.html">
+  <link rel="alternate" hreflang="pl" href="https://mulembe-app.github.io/pl/guide.html">
+  <link rel="alternate" hreflang="x-default" href="https://mulembe-app.github.io/guide.html">
+  <meta property="og:locale" content="pl_PL">
+  <link rel="icon" href="../assets/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mulembe">
+  <meta property="og:title" content="Przewodnik po Mulembe">
+  <meta property="og:description" content="Krótki obchód na pierwsze dziesięć minut, a potem każda funkcja Mulembe objaśniona krok po kroku.">
+  <meta property="og:url" content="https://mulembe-app.github.io/pl/guide.html">
+  <meta property="og:image" content="https://mulembe-app.github.io/assets/og-preview.jpg?v=2">
+  <meta property="og:image:secure_url" content="https://mulembe-app.github.io/assets/og-preview.jpg?v=2">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mulembe: wszyscy twoi agenci AI obok siebie. Spokojny, natywny terminal na Maca dla Claude Code i Codex.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Przewodnik po Mulembe">
+  <meta name="twitter:description" content="Krótki obchód na pierwsze dziesięć minut, a potem każda funkcja Mulembe objaśniona krok po kroku.">
+  <meta name="twitter:image" content="https://mulembe-app.github.io/assets/og-preview.jpg?v=2">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/icon-88.png" width="30" height="30" alt="">Mulembe</a>
+    <nav class="links">
+      <a href="../#features">Funkcje</a>
+      <a href="../#pricing">Cennik</a>
+      <a href="../#faq">Pytania</a>
+      <a href="guide.html" aria-current="page">Przewodnik</a>
+      <a href="../install.html">Instalacja</a>
+      <a class="lang" href="../guide.html" hreflang="en" lang="en" title="The guide in English">EN</a>
+      <a class="button small" href="../download/Mulembe.dmg">Pobierz</a>
+    </nav>
+    <details class="menu">
+      <summary aria-label="Menu"><span class="bars" aria-hidden="true"></span></summary>
+      <nav class="menu-links">
+        <a onclick="this.closest('details').open = false" href="../#features">Funkcje</a>
+        <a onclick="this.closest('details').open = false" href="../#pricing">Cennik</a>
+        <a onclick="this.closest('details').open = false" href="../#faq">Pytania</a>
+        <a onclick="this.closest('details').open = false" href="guide.html" aria-current="page">Przewodnik</a>
+        <a onclick="this.closest('details').open = false" href="../install.html">Instalacja</a>
+        <a href="../guide.html" hreflang="en" lang="en">English</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<div class="guide">
+<details class="toc" open>
+  <summary>Spis treści</summary>
+  <nav class="inner" aria-label="Spis treści">
+    <h2>Pierwsze kroki</h2>
+    <ol>
+      <li><a href="#install">Instalacja i pierwsze uruchomienie</a></li>
+      <li><a href="#first-pane">Twój pierwszy panel</a></li>
+      <li><a href="#first-account">Dodaj swoje konta</a></li>
+      <li><a href="#many-agents">Uruchom kilku agentów</a></li>
+      <li><a href="#needs-you">Gdy agent cię potrzebuje</a></li>
+      <li><a href="#nothing-stops">Zamykaj, kiedy chcesz</a></li>
+    </ol>
+    <h2>Mój sposób pracy</h2>
+    <ol>
+      <li><a href="#my-setup">Moje ustawienie</a></li>
+      <li><a href="#my-phases">Duża praca idzie fazami</a></li>
+      <li><a href="#my-statuses">Czytanie okna</a></li>
+      <li><a href="#my-rules">Zasady w moim CLAUDE.md</a></li>
+    </ol>
+    <h2>Panele i okna</h2>
+    <ol>
+      <li><a href="#grid">Panele i siatka</a></li>
+      <li><a href="#arrange">Przenoszenie, powiększanie i zamykanie</a></li>
+      <li><a href="#header">Nagłówek panelu</a></li>
+      <li><a href="#pane-settings">Ustawienia panelu</a></li>
+      <li><a href="#windows">Okna i ekrany</a></li>
+      <li><a href="#parking">Parkowanie paneli</a></li>
+      <li><a href="#overview">Znajdowanie agentów</a></li>
+      <li><a href="#profiles">Profile</a></li>
+    </ol>
+    <h2>Praca z agentami</h2>
+    <ol>
+      <li><a href="#typing">Pisanie i edycja</a></li>
+      <li><a href="#voice">Głos</a></li>
+      <li><a href="#compose">Compose i snippety</a></li>
+      <li><a href="#btw">btw · rozmowa na boku</a></li>
+      <li><a href="#alerts">Alerty</a></li>
+      <li><a href="#statuses">Statusy paneli</a></li>
+      <li><a href="#subagents">Subagenci</a></li>
+    </ol>
+    <h2>Konta i limity</h2>
+    <ol>
+      <li><a href="#accounts">Konta</a></li>
+      <li><a href="#limits">Zużycie i limity</a></li>
+      <li><a href="#updates">Aktualizacje Claude Code</a></li>
+      <li><a href="#remote">Remote Control</a></li>
+    </ol>
+    <h2>Twoje projekty</h2>
+    <ol>
+      <li><a href="#git">Git w nagłówku</a></li>
+      <li><a href="#changes">Panel zmian</a></li>
+      <li><a href="#branches">Gałąź na każdy panel</a></li>
+      <li><a href="#servers">Serwery i podgląd</a></li>
+      <li><a href="#docker">Docker</a></li>
+      <li><a href="#simulators">Symulatory</a></li>
+      <li><a href="#notes">Notatki</a></li>
+    </ol>
+    <h2>Praca w fazach</h2>
+    <ol>
+      <li><a href="#phases">Następna faza</a></li>
+      <li><a href="#auto-phases">Fazy automatyczne</a></li>
+      <li><a href="#last-line">Linie statusu panelu</a></li>
+      <li><a href="#tracks">Ścieżki</a></li>
+      <li><a href="#turns">Kolejka</a></li>
+    </ol>
+    <h2>Codex</h2>
+    <ol>
+      <li><a href="#codex">Panele Codexa</a></li>
+      <li><a href="#native-codex">Natywny Codex (preview)</a></li>
+    </ol>
+    <h2>Twój Mac</h2>
+    <ol>
+      <li><a href="#sessions">Sesje, które przetrwają</a></li>
+      <li><a href="#power">Czuwanie i uśpienie</a></li>
+      <li><a href="#themes">Motywy</a></li>
+      <li><a href="#streamer">Tryb streamera</a></li>
+      <li><a href="#menubar">Ikona na pasku menu</a></li>
+      <li><a href="#touchbar">Touch Bar</a></li>
+    </ol>
+    <h2>Szczegóły</h2>
+    <ol>
+      <li><a href="#settings">Ustawienia, strona po stronie</a></li>
+      <li><a href="#shortcuts">Skróty klawiszowe</a></li>
+      <li><a href="#files">Gdzie są zapisane dane</a></li>
+      <li><a href="#license">Licencja, okres próbny i aktualizacje</a></li>
+      <li><a href="#help">Pomoc</a></li>
+    </ol>
+  </nav>
+</details>
+
+<article>
+<header>
+  <h1>Przewodnik po Mulembe</h1>
+  <p class="lead">Zacznij od pierwszej części: zajmuje dziesięć minut i od razu uruchamiasz kilku agentów naraz. O każdej innej funkcji czytaj wtedy, gdy jej potrzebujesz. Wszystko, co robi Mulembe, jest na tej stronie.</p>
+</header>
+
+<!-- ============================================================ GET STARTED -->
+<div class="part">
+<p class="eyebrow">Część 1</p>
+<h2>Pierwsze kroki</h2>
+<p class="intro">Dziesięć minut od pobrania do okna pełnego agentów.</p>
+
+<section class="topic" id="install">
+<h3>Instalacja i pierwsze uruchomienie</h3>
+<ol class="steps">
+  <li><a href="../download/Mulembe.dmg">Pobierz Mulembe</a>, otwórz <code>Mulembe.dmg</code> i przeciągnij <b>Mulembe</b> do folderu <b>Aplikacje</b>. Wymaga macOS 13 Ventura lub nowszego. Na <a href="../install.html">stronie instalacji</a> są obrazki każdego kroku.</li>
+  <li>Otwórz aplikację z folderu Aplikacje. macOS raz zapyta, czy otworzyć aplikację pobraną z internetu: kliknij <b>Otwórz</b>. Zaczyna się 14-dniowy okres próbny, ze wszystkimi funkcjami, bez konta i bez karty.</li>
+  <li>macOS może powiedzieć, że Mulembe dodało element działający w tle. Zostaw go włączonego w <b>Ustawienia systemowe › Ogólne › Rzeczy otwierane podczas logowania i rozszerzenia</b>. To on sprawia, że twoi agenci dalej pracują, gdy Mulembe jest zamknięte.</li>
+  <li>Otwiera się samouczek <b>Mulembe Tutorial</b>: dziesięć krótkich stron. Przechodzisz między nimi klawiszami <kbd>←</kbd> i <kbd>→</kbd>. Ostatni przycisk, <b>Show Me a Pane</b>, uruchamia <b>Pane Tour</b>: dymek wskazuje po kolei każdy przycisk w nagłówku panelu i mówi, do czego służy. Oba znajdziesz zawsze w menu <b>Help</b>.</li>
+</ol>
+<div class="tip"><p><b>Potrzebujesz Claude Code albo Codex.</b> Mulembe uruchamia twoich agentów, a nie je zastępuje. Jeśli używasz Claude Code, zainstaluj go jego własnym instalatorem i zaloguj się raz. Codex Mulembe może zainstalować za ciebie, gdy dodasz konto ChatGPT.</p></div>
+</section>
+
+<section class="topic" id="first-pane">
+<h3>Twój pierwszy panel</h3>
+<p>Panel to pełny terminal. Domyślnie każdy nowy panel uruchamia Claude Code w swoim folderze.</p>
+<ol class="steps">
+  <li>Naciśnij <kbd>⌘D</kbd> albo kliknij <b>+</b> w nagłówku panelu. Nowy panel pyta <b>Where should this pane start?</b></li>
+  <li>Wybierz wiersz: <b>Same folder</b>, <b>Home folder</b>, jeden z ulubionych folderów (★) albo <b>Choose a folder…</b>. Możesz też wpisać ścieżkę (<kbd>Tab</kbd> ją uzupełnia). Użyj <kbd>↑</kbd> <kbd>↓</kbd> albo cyfr od <kbd>1</kbd> do <kbd>9</kbd>, potem <kbd>Return</kbd>. <b>Terminal only</b> otwiera ten sam folder bez agenta.</li>
+  <li>Claude startuje w tym folderze. Wpisz zadanie i naciśnij <kbd>Return</kbd>, jak w każdym terminalu.</li>
+</ol>
+<p>Kliknij ☆ obok folderu na tej liście, żeby dodać go do ulubionych. Ulubione są też w <b>Settings › General › Favorite folders</b>. Żeby od razu otworzyć projekt, naciśnij <kbd>⌘P</kbd> (<b>Open Project…</b>): <kbd>Return</kbd> otwiera go w nowym panelu, <kbd>⌘Return</kbd> w nowym oknie. W Finderze możesz kliknąć folder prawym przyciskiem i wybrać <b>Services › New Mulembe Pane Here</b> albo upuścić folder na ikonę Mulembe w Docku.</p>
+<figure><picture><source type="image/webp" srcset="../assets/app-800.webp 800w, ../assets/app-1600.webp 1600w" sizes="(max-width: 808px) calc(100vw - 48px), 760px"><img src="../assets/app.jpg" width="1600" height="900" alt="Mulembe z czterema panelami Claude Code obok siebie." loading="lazy" decoding="async"></picture><figcaption>Cztery panele, czterech agentów. Każdy nagłówek pokazuje projekt, jego gałąź, jego serwery i jego konto.</figcaption></figure>
+</section>
+
+<section class="topic" id="first-account">
+<h3>Dodaj swoje konta</h3>
+<p>Każdy panel działa na jednym koncie, a różne panele mogą używać różnych kont. Na start Mulembe bierze twoje zwykłe logowanie do Claude jako konto <b>Default</b>.</p>
+<ol class="steps">
+  <li>Kliknij kolorowy <b>znaczek konta</b> po prawej stronie nagłówka panelu.</li>
+  <li>Wybierz <b>Add Account › Claude…</b>, <b>ChatGPT (Codex)…</b> albo <b>Google (Antigravity)…</b>.</li>
+  <li>Dla Claude nadaj kontu nazwę, na przykład „Work”. Otwiera się na nim panel, a Claude prowadzi cię przez logowanie w przeglądarce.</li>
+  <li>Żeby przenieść panel na inne konto, kliknij jego znaczek konta i wybierz inne. Wybierz <b>Keep the Conversation</b>, a Claude pracuje dalej od tego samego miejsca.</li>
+</ol>
+<p>Mulembe nigdy nie czyta twoich tokenów. Każde konto loguje się przez własne logowanie Claude Code lub Codex, we własnym folderze. <a href="#accounts">Więcej o kontach</a>.</p>
+</section>
+
+<section class="topic" id="many-agents">
+<h3>Uruchom kilku agentów</h3>
+<p>Otwórz panel do każdej pracy, daj każdemu jego zadanie i pozwól im działać. Panele układają się same: dwa obok siebie, cztery w kwadracie, aż do szesnastu.</p>
+<ul>
+  <li><b>Przejdź do panelu</b> skrótem od <kbd>⌘1</kbd> do <kbd>⌘9</kbd> albo <kbd>⌥⌘</kbd> ze strzałką.</li>
+  <li><b>Powiększ jeden</b>: kliknij dwukrotnie jego nagłówek albo naciśnij <kbd>⇧⌘↩</kbd>. Zrób to jeszcze raz, żeby wrócić.</li>
+  <li><b>Zmień układ</b>: przeciągnij nagłówek na inny panel, żeby zamienić je miejscami.</li>
+  <li><b>Mów zamiast pisać</b>: przytrzymaj <kbd>Control</kbd>, mów, puść.</li>
+</ul>
+</section>
+
+<section class="topic" id="needs-you">
+<h3>Gdy agent cię potrzebuje</h3>
+<p>Nie musisz pilnować paneli. Każdy sam pokazuje, jak mu idzie:</p>
+<ul>
+  <li><b>Kręcący się wskaźnik</b> w nagłówku: agent pracuje.</li>
+  <li><b>Pomarańczowy</b> kolor i cichy dźwięk: agent cię potrzebuje. Zadaje pytanie albo skończył pracę.</li>
+  <li><b>Niebieska kropka</b>: nowa treść, której jeszcze nie widzisz.</li>
+</ul>
+<p>Jesteś w innej aplikacji? Pojawia się powiadomienie. Kliknij je, a trafisz prosto do panelu. Ikona w Docku liczy, ilu agentów na ciebie czeka, a <b>plakietka agentów</b> w prawym dolnym rogu okna pokazuje, ilu pracuje i ilu cię potrzebuje.</p>
+<figure><picture><source type="image/webp" srcset="../assets/notifications-800.webp 800w, ../assets/notifications-1500.webp 1500w" sizes="(max-width: 808px) calc(100vw - 48px), 760px"><img src="../assets/notifications.jpg" width="1500" height="900" alt="Pomarańczowy panel, powiadomienie z niego i licznik na ikonie w Docku." loading="lazy" decoding="async"></picture></figure>
+</section>
+
+<section class="topic" id="nothing-stops">
+<h3>Zamykaj, kiedy chcesz</h3>
+<p>Każdy panel działa we własnej sesji w tle. Zamknij Mulembe, pozwól mu się zaktualizować, a nawet się wysypać: twoi agenci dalej pracują. Otwórz je znowu, a każdy panel połączy się z powrotem, razem z całą historią. Po restarcie Maca Mulembe przywraca każdy panel i wznawia każdą rozmowę.</p>
+<p>To cała idea. Dalej przewodnik szczegółowo objaśnia każdą funkcję.</p>
+</section>
+</div>
+
+<!-- ============================================================ MY WORKFLOW -->
+<div class="part">
+<p class="eyebrow">Mój sposób pracy</p>
+<h2>Jak używam Mulembe</h2>
+<p class="intro">Buduję Mulembe w Mulembe i przez cały dzień prowadzę w nim też inne projekty. To ustawienie sprawdza się u mnie. Weź z niego to, co pasuje.</p>
+
+<section class="topic" id="my-setup">
+<h3>Moje ustawienie</h3>
+<ul>
+  <li><b>Jedno okno, pełny ekran.</b> Mieszka w nim każdy projekt, nad którym pracuję. Większość paneli jest zaparkowana, a <kbd>⌘J</kbd> znajduje każdy z nich po nazwie.</li>
+  <li><b>Panel główny na każdy projekt.</b> To w nim rozmawiam o projekcie: planuję, decyduję, pytam. Oznaczam go jako <a href="#pane-settings">panel główny</a>, więc nigdy się nie zamyka i nigdy nie mówi, że można go zamknąć.</li>
+  <li><b>Panel na każdy temat.</b> Obok panelu głównego trzymam osobny panel na każdą sprawę, która ciągnie się tygodniami: SEO, reklamy, port na inną platformę, refaktoryzację. Każdy ma własną rozmowę, więc wracam do tematu z całym jego kontekstem. Kiedy się nim nie zajmuję, <a href="#parking">parkuję</a> go.</li>
+  <li><b>Claude i Codex obok siebie.</b> Panel Codexa w tym samym projekcie audytuje i recenzuje pracę Claude'a. Inny model wyłapuje inne rzeczy.</li>
+  <li><b>Dwa konta Claude.</b> Kiedy na jednym kończy się limit, następny panel dostaje drugie. <a href="#limits">Paski zużycia</a> pokazują, które.</li>
+</ul>
+</section>
+
+<section class="topic" id="my-phases">
+<h3>Duża praca idzie fazami</h3>
+<p>Niczego, co wykracza poza jedną sesję, nie prowadzę ręcznie. Planuję to raz i pozwalam fazom przekazywać pracę z panelu do panelu.</p>
+<ol class="steps">
+  <li>W panelu głównym opisuję, czego chcę, i proszę o plan w repozytorium: fazy na tyle małe, żeby każda zmieściła się w jednej sesji, każda z modelem, effortem i krótkim uzasadnieniem.</li>
+  <li>Czytam plan, poprawiam to, co nie gra, i daję zielone światło. Panel główny kończy odpowiedź blokiem pierwszej fazy, a Mulembe sam otwiera panel tej fazy.</li>
+  <li>Każda faza działa w nowym panelu, z nową rozmową. Commituje swoją pracę i kończy blokiem następnej fazy. Części, które od siebie nie zależą, idą jako <a href="#tracks">ścieżki</a>, każda we własnym worktree, w tym samym czasie. <button class="why" popovertarget="why-new-conversation">Dlaczego nowa rozmowa?</button></li>
+  <li>Buildy i symulatory <a href="#turns">czekają na swoją kolej</a>, więc pięć faz nigdy nie buduje naraz ani nie walczy o jeden symulator. <button class="why" popovertarget="why-turns">Po co kolejka?</button></li>
+  <li>Wszystko, co publiczne, jak deploy albo wysyłka do sklepu, zatrzymuje się i czeka na moje „tak”. Panel robi się pomarańczowy i mówi, co zamierza zrobić.</li>
+  <li>Panele skończonych faz zamykają się same. Wszystko, co jeszcze jest otwarte, ma coś dla mnie.</li>
+</ol>
+<div class="why-pop" id="why-new-conversation" popover>
+<button class="why-close" popovertarget="why-new-conversation" popovertargetaction="hide" aria-label="Zamknij">×</button>
+<h4>Dlaczego każda faza zaczyna nową rozmowę</h4>
+<p>Rozmowa agenta to jego pamięć, a ta pamięć ma limit. Wszystko, co padło do tej pory, idzie razem z każdą nową wiadomością: każdy przeczytany plik, wynik każdego polecenia, każdy porzucony pomysł. Długa sesja robi się wolniejsza, zjada więcej twojego limitu i działa gorzej, bo to, co ważne teraz, ginie pod tym, co było ważne godzinę temu. Kiedy rozmowa się zapełnia, Claude kompaktuje ją do podsumowania, a po drodze giną szczegóły.</p>
+<p>Dlatego nie ciągnę jednej rozmowy. Każda faza zaczyna od czystej karty, z promptem, który mówi, jaki jest cel, co jest gotowe (pliki i commity), jakich zasad się trzymać i co zostało. Prawdziwa pamięć projektu jest w repozytorium: plan, commity, notatki, które zapisuje każda faza. Nowa rozmowa czyta to, czego potrzebuje, i nic więcej, więc od początku jest w pełnej formie.</p>
+<ul>
+  <li><b>Lepsza praca.</b> Uwaga agenta idzie na tę fazę, a nie na trzy poprzednie.</li>
+  <li><b>Mniejsze zużycie.</b> Krótka rozmowa wysyła z każdą wiadomością dużo mniej niż długa.</li>
+  <li><b>Właściwy model do każdej części.</b> Faza wymagająca staranności dostaje mocniejszy model i wyższy effort, a prosta szybszy model.</li>
+  <li><b>Łatwo powtórzyć.</b> Jeśli jedna faza pójdzie źle, powtarzam tę fazę, a nie pracę z całego dnia.</li>
+</ul>
+</div>
+<div class="why-pop" id="why-turns" popover>
+<button class="why-close" popovertarget="why-turns" popovertargetaction="hide" aria-label="Zamknij">×</button>
+<h4>Dlaczego buildy i symulatory czekają na swoją kolej</h4>
+<p>Jeden build zajmuje kilka rdzeni i kilka gigabajtów pamięci. Symulator z aplikacją bierze jeszcze około 2 GB. Przy pięciu działających fazach wszystkie budują i testują w tym samym momencie częściej, niż się wydaje. Wtedy Macowi kończy się pamięć i zaczyna swapować: każdy build trwa dużo dłużej, testom kończy się czas, a agenci zaczynają „naprawiać” błędy, za którymi stoi po prostu wolny Mac.</p>
+<p>Symulatory mają drugi problem. Dwóch agentów w jednym symulatorze instaluje swoje aplikacje na cudzych, stuka w cudze ekrany i czyta cudze wyniki. Ich testy padają z powodów, których żaden z nich nie widzi.</p>
+<p>Dlatego agenci puszczają buildy i pracę na symulatorze przez <a href="#turns"><code>mulembe-turn</code></a>. Kilka buildów idzie naraz, tyle, ile Mac dobrze znosi. Symulator ma w danej chwili tylko jeden panel, a pozostałe czekają na swoją kolej. Status każdego panelu mówi, kto go ma, kto czeka i jak długo.</p>
+</div>
+</section>
+
+<section class="topic" id="my-statuses">
+<h3>Czytanie okna</h3>
+<p>Nie obserwuję paneli. Czytam ich <a href="#statuses">statusy</a>:</p>
+<ul>
+  <li><span class="badge" style="color:#e69875">Needs your attention</span> najpierw: pytanie, zielone światło, coś do sprawdzenia.</li>
+  <li><span class="badge" style="color:#c39ac9">Keep open: waiting</span> czeka na build, recenzję albo inną fazę. Nic do zrobienia.</li>
+  <li><span class="badge" style="color:#a7c080">Safe to close</span> można zamknąć: praca jest skończona i scommitowana. Panel zamyka się sam.</li>
+  <li><span class="badge" style="color:#dbbc7f">Working</span>: zostaw go w spokoju.</li>
+</ul>
+<p>Kiedy fazy dzielą jednego Maca, pracujący panel mówi też, gdzie stoi w kolejce i jak długo:</p>
+<ul>
+  <li><span class="badge" style="color:#83c092">Has simulator, 25m left</span>: jego kolej na symulator, jeszcze około 25 minut.</li>
+  <li><span class="badge" style="color:#c39ac9">Waits for simulator, ~40m</span>: jego kolej przyjdzie za około 40 minut.</li>
+  <li><span class="badge" style="color:#dbbc7f">Waits to build</span>: najpierw idą inne buildy. <span class="badge" style="color:#dbbc7f">Building, 4m left</span>: jego build trwa.</li>
+</ul>
+<p>Wiem więc, kiedy panel znów ruszy, bez otwierania kolejki.</p>
+<p>Kiedy jestem z dala od ekranu, powiadomienia mówią mi, że coś mnie potrzebuje. Z <b>Keep Mac awake</b> ustawionym na While Agents Are Working i włączonym <b>Keep working with the lid closed</b> praca idzie dalej, gdy zamykam laptopa. <b>Keep Claudes updated automatically</b> przenosi każdego bezczynnego Claude'a na najnowszy Claude Code bez utraty rozmowy.</p>
+</section>
+
+<section class="topic" id="my-rules">
+<h3>Zasady w moim CLAUDE.md</h3>
+<p>Wszystko to działa, bo agenci znają zasady: jak planować, jak przekazywać pracę, jak dzielić jedną gałąź z innymi sesjami i jak kończyć odpowiedź. To jest blok, który mam w <code>CLAUDE.md</code> każdego mojego projektu (<code>AGENTS.md</code> dla Codexa). Agenci czytają go po angielsku i działa dokładnie tak, jak jest, a Mulembe czyta ich końcowe linie w tej właśnie formie. Skopiuj go bez zmian.</p>
+<details class="rules"><summary>Pokaż zasady</summary>
+<pre><code>## Automated phases (Mulembe)
+
+You run inside Mulembe, a tmux-based terminal. Planned work runs on its own there: one pane per phase, each phase
+starting the next. Several sessions share this repo and its main branch at the same time. These rules keep that
+working.
+
+**Planning**
+- When you plan work in phases (a plan doc's table, a step's sections, a next-phase block), write down each phase's
+  model and effort, with the reason in a few words, before the first phase starts. A phase without them isn't
+  planned yet.
+- A phase must fit one session. Split one that's too big first, and give each part its own model and effort.
+- Name each phase "&lt;phase&gt; - &lt;what it does&gt;", for example "23.4 - The full-screen preview". Use the plan's own
+  number (23.4, 2b, Z1) and a few plain English words. Mulembe puts the repo's name in front of the pane's name by
+  itself, so the name never starts with the repo's name.
+- Make a phase's first step rename its own pane to that name, also when the user starts it by hand:
+  `[ -n "$TMUX" ] &amp;&amp; tmux select-pane -T "23.4 - The full-screen preview"`.
+
+**Handing over to the next phase**
+- When your phase is done and committed, end your final message with the next phase's block:
+
+  ```
+  &lt;next-phase phase="23.5" title="23.5 - What the phase does" goals="first goal|second goal" model="opus" effort="high"&gt;
+  The full prompt for the next phase.
+  &lt;/next-phase&gt;
+  ```
+
+  Mulembe opens a new pane with that model and effort and starts it at once. Take the model and effort from the
+  plan, and never guess them.
+- Write the prompt so it stands on its own, because the next session can't see yours. Include:
+  - the goal,
+  - what's done, with files and commits,
+  - the rules to keep,
+  - what's left,
+  - the first step, which renames the pane.
+- If there's no next phase, end with `&lt;phase-done/&gt;`.
+- If you stop to ask the user something, leave both markers out.
+- Never ask the user to switch models or start the next phase, and never spawn your own agent to run it. The block
+  does that.
+- Running phases automatically is the user's OK for you to commit each phase's work.
+
+**Waiting**
+- If your phase must wait (for a deploy, the user's go, another phase, a build), write down what it waits for and
+  end with `&lt;phase-done/&gt;`. Say in plain words what the user should start, and when.
+- **Never end a phase with its own block.** Mulembe starts every block it sees at once, so the phase would loop.
+- Only when the user asks for it: you may wait inside your own turn, checking every few minutes with a cap (for
+  example 48 h). When the thing arrives, end with the NEXT phase's block. When the cap runs out, end with
+  `&lt;phase-done/&gt;`.
+
+**Your last line**
+- When your work in a pane ends (a phase, a task, any last message), make the final message's last line say which
+  of these holds:
+  - "You can close this pane." Done, committed, nothing running or waiting.
+  - "Keep this pane open: it waits for &lt;what&gt;." A background job, a review, another phase.
+  - "Needs your attention: &lt;what&gt;." A go, a decision, something to run or check.
+- If more than one holds, name each. A next-phase block or `&lt;phase-done/&gt;` still comes after that line.
+
+**Sharing main with other sessions**
+- Every session commits on `main`, in the same working tree. The next phase may already be running while you finish.
+- **Finish every check before your final message.** Its block starts the next phase, and after that you share main
+  with it.
+- Before you commit:
+  - check `git log -1` and `git status`,
+  - commit only your own files,
+  - leave other sessions' uncommitted files alone.
+- Never `--amend` or rebase a commit once another session could have committed. HEAD may have moved, and you would
+  rewrite their commit.
+- **Rewrite a shared file safely.** Never `open(p, 'w').write(f(open(p).read()))`, because it empties the file before
+  reading it. Instead:
+  1. Read the file into a variable.
+  2. Check it (its size, or a JSON round trip).
+  3. Write it to `p + '.tmp'`.
+  4. Keep the original's mode (`shutil.copymode`) so a script stays executable.
+  5. Swap it in with `os.replace`.
+- To commit only your part of a file that another session also has uncommitted edits in, apply your change to
+  `git show HEAD:&lt;file&gt;` and stage that alone (`git hash-object -w`, then `git update-index --cacheinfo`).
+- **Don't push** unless the user says so. When many commits pile up, remind the user they exist only on this disk,
+  and ask.
+
+**Outward steps and checks**
+- Deploys, store uploads, deleting anything live, database imports and anything users or the public see wait for
+  the user's go. When your phase reaches one, stop there, say exactly what you will do, and wait. Never assume an
+  earlier yes covers a new step.
+- Don't run or list device checks phase by phase. Add what still needs a real device to the plan's "To test before
+  the release" list, so the user tests them all in one pass.
+- When your phase is done, write a short "Done" note in the plan doc (what changed, its commit, what's left) and
+  commit it with the work.</code></pre>
+</details>
+</section>
+</div>
+
+<!-- ============================================================ PANES -->
+<div class="part">
+<p class="eyebrow">Część 2</p>
+<h2>Panele i okna</h2>
+<p class="intro">Jak dodawać, układać, powiększać, parkować i znajdować panele, w jednym oknie albo w wielu.</p>
+
+<section class="topic" id="grid">
+<h3>Panele i siatka</h3>
+<h4>Dodawanie paneli</h4>
+<p><b>Shell › New Pane</b> (<kbd>⌘D</kbd> albo <kbd>⌘T</kbd>), <b>+</b> w nagłówku albo <b>Panes › Add Pane</b> w menu ikony na pasku menu. Nowy panel otwiera się zaraz za tym, w którym jesteś, na tym samym koncie. Żeby od razu ustawić liczbę paneli, użyj <b>Panes › Number of Panes</b> w menu ikony na pasku menu: 1, 2, 3, 4, 6, 9, 12 albo 16. Jeśli w panelu, który miałby zniknąć, coś jeszcze działa, Mulembe najpierw pyta.</p>
+<h4>Wybieranie panelu</h4>
+<ul>
+  <li>Kliknij go. Wybrany panel świeci kolorem akcentu motywu.</li>
+  <li><kbd>⌘1</kbd> do <kbd>⌘9</kbd> wybiera panel po numerze. Numer jest w nagłówku.</li>
+  <li><kbd>⌘]</kbd> i <kbd>⌘[</kbd> przechodzą do następnego i poprzedniego panelu.</li>
+  <li><kbd>⌥⌘</kbd> ze strzałką przechodzi do panelu w tym kierunku, a na krawędzi dalej, do okna na następnym ekranie.</li>
+</ul>
+<p>Panele, w których nie jesteś, są lekko przyciemnione. Jak bardzo, ustawisz w <b>Settings › Appearance › Dim panes you're not in</b>.</p>
+<h4>Rozmiary i układy</h4>
+<p>Przeciągnij odstęp między dwoma panelami, żeby zmienić ich rozmiar. Dwuklik na odstępie znów je wyrównuje. Przy dwóch albo trzech panelach każdy nagłówek ma przycisk <b>layout</b>. Dwa panele mogą stać <b>Side by Side</b> albo <b>Stacked</b>. Trzy: <b>Tall Pane on the Right</b>, <b>Tall Pane on the Left</b>, <b>Three Columns</b>, <b>Three Rows</b> albo <b>Two on Top, One Below</b>. Każde okno pamięta swój układ. Domyślny ustawisz w <b>Settings › Appearance › Layout</b>.</p>
+</section>
+
+<section class="topic" id="arrange">
+<h3>Przenoszenie, powiększanie i zamykanie</h3>
+<h4>Przenoszenie i zamiana miejscami</h4>
+<ul>
+  <li><b>Przeciągnij nagłówek</b> (uchwyt ☰ albo dowolne puste miejsce w nim). Upuść go na środek innego panelu, żeby zamienić je miejscami. Upuść go przy zewnętrznej krawędzi panelu, żeby postawić go obok. Działa to też między oknami i ekranami.</li>
+  <li><kbd>⌃⌘</kbd> ze strzałką zamienia panel z sąsiadem. Na krawędzi okna przenosi go do okna na następnym ekranie.</li>
+  <li>Kliknij nagłówek prawym przyciskiem, żeby dostać <b>Move Left/Right/Up/Down</b>, <b>Swap With</b> i <b>Move to Window</b>. <b>Shell › Move Pane to New Window</b> daje panelowi własne okno.</li>
+</ul>
+<p>Wszystko, co działa w panelu, działa dalej podczas przenoszenia.</p>
+<h4>Powiększenie jednego panelu</h4>
+<p>Panel wypełnia okno, a pozostałe pracują dalej za nim. Każdy z tych sposobów powiększa panel i przywraca go z powrotem:</p>
+<ul>
+  <li>Dwuklik na nagłówku.</li>
+  <li><kbd>⇧⌘↩</kbd> albo <b>View › Zoom Pane</b>.</li>
+  <li>Przycisk ⤢ w nagłówku.</li>
+  <li>Dwukrotne stuknięcie dwoma palcami w gładzik albo rozsunięcie palców (zsunięcie wraca).</li>
+</ul>
+<p>Żółta etykieta <b>zoomed</b> w nagłówku przypomina o powiększeniu. Tekst robi się wtedy trochę większy.</p>
+<figure><picture><source type="image/webp" srcset="../assets/zoom-800.webp 800w, ../assets/zoom-1600.webp 1600w" sizes="(max-width: 808px) calc(100vw - 48px), 760px"><img src="../assets/zoom.jpg" width="1920" height="600" alt="Cztery panele, a jeden z nich wypełnia okno po dwukliku na nagłówku." loading="lazy" decoding="async"></picture></figure>
+<h4>Zamykanie i ponowne otwieranie</h4>
+<p><kbd>⌘W</kbd>, ✕ w nagłówku albo <b>Close Pane</b> w jego menu. Bezczynny agent albo shell zamyka się od razu. Jeśli agent pracuje albo działa jakiś program, Mulembe najpierw pyta. Nie ten panel? <b>Shell › Reopen Closed Pane</b> (<kbd>⇧⌘T</kbd>) przywraca go na dawne miejsce. W ciągu 10 minut wraca dokładnie taki, jaki był, z wciąż działającym agentem. Później agent startuje od nowa w swojej ostatniej rozmowie. Mulembe pamięta 10 ostatnio zamkniętych paneli.</p>
+<h4>Nazwy, panele główne i panele podrzędne</h4>
+<ul>
+  <li><b>Zmiana nazwy</b>: <kbd>⇧⌘R</kbd> albo pole Name w <a href="#pane-settings">ustawieniach panelu</a>. Zostaw je puste, żeby pokazać nazwę projektu.</li>
+  <li><b>Panel główny</b>: kliknij nagłówek prawym przyciskiem i zaznacz <b>Main Pane</b>. Użyj go dla panelu, który trzymasz otwarty dla projektu. Nigdy nie mówi, że można go zamknąć, a jego zamknięcie zawsze wymaga potwierdzenia.</li>
+  <li><b>Panele podrzędne</b>: <b>Make Sub-Pane of</b> numeruje panel według innego (5-1, 5-2) i stawia go obok niego. Panele otwierane przez fazy automatyczne też są podrzędne. <b>Close Sub-Panes of Pane N</b> zamyka je wszystkie razem.</li>
+</ul>
+</section>
+
+<section class="topic" id="header">
+<h3>Nagłówek panelu</h3>
+<p>Wszystko o panelu w jednej linii. Najedź na dowolną część, żeby zobaczyć, co oznacza. <b>Help › Pane Tour</b> oprowadzi cię po nim.</p>
+<h4>Po lewej</h4>
+<ul>
+  <li><b>Status</b>: kręcący się wskaźnik, kiedy agent pracuje, pomarańczowy dzwonek, kiedy cię potrzebuje, niebieska kropka, kiedy pojawia się nowy wynik.</li>
+  <li><b>Numer i nazwa</b>: naciśnij <kbd>⌘</kbd> i numer, żeby tam przejść. Za własną nazwą widać przyciemnioną nazwę projektu.</li>
+  <li><b>Git</b>: gałąź ⑂, zmienione pliki ● (pomarańczowe), commity do wypchnięcia ↑ (zielone) i nowe commity do pobrania ↓ (niebieskie). Zobacz <a href="#git">Git w nagłówku</a>.</li>
+  <li><b>Etykiety</b>: „own branch” dla <a href="#branches">panelu na własnej gałęzi</a>, podfolder, kiedy panel jest głębiej niż katalog główny projektu, „preview” albo „notes”, kiedy są otwarte, „zoomed” i „typing in all panes”.</li>
+  <li><b>Bieżące zadanie agenta</b>, jeśli panel jest wystarczająco szeroki.</li>
+</ul>
+<h4>Po prawej</h4>
+<p>Plakietki pojawiają się tylko wtedy, gdy mają zastosowanie:</p>
+<ul>
+  <li><b>Subagenci</b> (fioletowe): agenci uruchomieni przez Claude'a, z ich modelem i effortem. Zobacz <a href="#subagents">Subagenci</a>.</li>
+  <li><b>🌐 :3000</b>: serwery, które uruchamia twój projekt. Zobacz <a href="#servers">Serwery</a>.</li>
+  <li><b>🐳</b>: kontenery Dockera w projekcie. Zobacz <a href="#docker">Docker</a>.</li>
+  <li><b>📱</b> z ilością pamięci: działający symulator iOS albo emulator Androida. Zobacz <a href="#simulators">Symulatory</a>.</li>
+  <li><b>Fazy</b> i <b>kolejka</b>: postęp faz automatycznych i czekanie na build albo symulator. Zobacz <a href="#phases">Praca w fazach</a>.</li>
+  <li>Ikona <b>telefonu</b>: <a href="#remote">Remote Control</a>, zielona, kiedy jest włączone.</li>
+  <li><b>Layout</b> (przy 2 albo 3 panelach) i <b>zoom</b> ⤢.</li>
+</ul>
+<p>Na wybranym panelu masz też <b>⋯</b> (menu panelu: edytor, zmiany, podgląd, notatki, własna gałąź i więcej), przycisk <b>ustawień panelu</b>, <b>mikrofon</b>, <b>+</b> i <b>✕</b>. Na końcu jest <b>znaczek konta</b>.</p>
+<h4>Menu pod prawym przyciskiem</h4>
+<p>Kliknij nagłówek prawym przyciskiem albo kliknij ⋯, żeby dostać całą resztę: zmianę nazwy, boczny czat, parkowanie, panel główny, Remote Control, <b>Restart Claude (Keep Conversation)</b>, <b>Copy the Message You're Typing</b>, przenoszenie, <b>Open in</b> dla edytora albo Findera, ulubione, <b>Show Changes</b>, <b>Open Pull Request</b>, <b>Open on GitHub</b>, podgląd, notatki, panele na gałęziach, ustawienia panelu i zamykanie.</p>
+</section>
+
+<section class="topic" id="pane-settings">
+<h3>Ustawienia panelu</h3>
+<p>Naciśnij <kbd>⌘I</kbd> albo kliknij przycisk ustawień w nagłówku. Te ustawienia dotyczą tylko tego panelu, działają od razu i zapisują się razem z układem i profilami.</p>
+<div class="table"><table>
+<thead><tr><th>Ustawienie</th><th>Co robi</th></tr></thead>
+<tbody>
+<tr><td>Name</td><td>Wyświetla się w nagłówku zamiast nazwy projektu.</td></tr>
+<tr><td>Text size</td><td>Własny rozmiar tekstu w tym panelu, od 8 do 40 pt, albo <b>Follow window</b>.</td></tr>
+<tr><td>Color</td><td>Barwi nagłówek: czerwony, pomarańczowy, żółty, zielony, morski, niebieski, fioletowy albo różowy.</td></tr>
+<tr><td>This project's main pane</td><td>Zobacz <a href="#arrange">panele główne</a>.</td></tr>
+<tr><td>Run on start</td><td>Polecenie wpisywane do panelu za każdym razem, gdy Mulembe otwiera go ponownie, na przykład <code>claude --continue</code>.</td></tr>
+<tr><td>This pane only</td><td>Własny motyw, Keep alive, Start Claude, Resume Claude, Offer to continue, alerty „Needs you”, efekty po najechaniu, Remote Control i język głosu. Każde z nich ma wartość Default (ustawienie aplikacji), On albo Off.</td></tr>
+</tbody></table></div>
+<p>Opcje sesji i startu działają przy następnym uruchomieniu panelu. <b>All Settings…</b> otwiera ustawienia aplikacji.</p>
+</section>
+
+<section class="topic" id="windows">
+<h3>Okna i ekrany</h3>
+<ul>
+  <li><b>New Window</b> (<kbd>⌘N</kbd>) otwiera się z czterema panelami, na ekranie, który nie ma jeszcze okna Mulembe.</li>
+  <li><b>New Window on Every Screen</b> (<kbd>⌥⌘N</kbd>) wypełnia każdy z twoich ekranów.</li>
+  <li><b>Close Window</b> (<kbd>⇧⌘W</kbd>) najpierw pyta, jeśli działają programy. Czerwony przycisk w ostatnim oknie tylko je ukrywa, a jego shelle działają dalej. Przywrócisz je z ikony na pasku menu albo z Docka.</li>
+  <li><b>Window › Move Window to Screen</b>, <b>Show All Windows</b> (<kbd>⌥⌘0</kbd>) i pełny ekran (<kbd>⌃⌘F</kbd>). W <b>Settings › General</b> możesz ustawić, żeby Mulembe za każdym razem otwierał się na pełnym ekranie.</li>
+</ul>
+<p>Przesunięcie panelu za krawędź okna przez <kbd>⌃⌘</kbd> ze strzałką przenosi go do okna na następnym ekranie.</p>
+</section>
+
+<section class="topic" id="parking">
+<h3>Parkowanie paneli</h3>
+<p>Panel na razie niepotrzebny, ale nie na zawsze? Zaparkuj go. Kliknij nagłówek prawym przyciskiem i wybierz <b>Park Pane</b> albo przeciągnij panel na pasek na dole okna.</p>
+<ul>
+  <li>Panel opuszcza siatkę i staje się kartą na dole po lewej, na przykład „💤 2 Project”. Kliknij kartę, żeby go przywrócić.</li>
+  <li>Zaparkowany panel nie wysyła alertów. Jego Remote Control wyłącza się do czasu powrotu.</li>
+  <li>Jeśli jego Claude pracuje, najpierw kończy. Gdy jest bezczynny, Claude zamyka się, żeby zwolnić pamięć, i wraca z tą samą rozmową po kliknięciu karty. Wyłączysz to w menu ikony na pasku menu: <b>Performance › Parked Panes Free Claude's Memory</b>.</li>
+  <li>Docker projektu też się zatrzymuje, chyba że pracuje w nim inny panel. Startuje znowu, kiedy przywracasz panel.</li>
+</ul>
+<h4>Foldery</h4>
+<p>Przeciągnij jedną zaparkowaną kartę na drugą, a powstanie z nich folder. Możesz też wybrać <b>Park in Folder › New Folder…</b> albo kliknąć pasek prawym przyciskiem. Menu folderu ma <b>Bring All Back</b>, <b>Rename Folder…</b>, <b>Take Out of Folder</b> i <b>Delete Folder</b> (jego panele zostają). Przeciągaj karty, żeby zmienić ich kolejność. Panel pamięta swój folder, więc po ponownym zaparkowaniu wraca właśnie tam.</p>
+<p>Każda zaparkowana karta nadal pokazuje liczniki gita i przełącznik Remote Control. Gdy projekt z działającym Dockerem leży nieużywany przez dwie godziny, pojawia się kafelek z propozycją zatrzymania Dockera.</p>
+</section>
+
+<section class="topic" id="overview">
+<h3>Znajdowanie agentów</h3>
+<h4>Plakietka agentów</h4>
+<p>Na dole po prawej w każdym oknie, na przykład „3 agents: 1 needs you · 2 working”. Kliknij ją, żeby na żywo podejrzeć ekran dowolnego agenta, odświeżany co sekundę, bez wychodzenia ze swojego panelu. <b>Show Pane</b>, <kbd>Return</kbd> albo dwuklik przenosi cię do niego.</p>
+<h4>Agents Overview</h4>
+<p><kbd>⌘O</kbd> pokazuje listę wszystkich paneli we wszystkich oknach: projekt, co robi agent, konto i kiedy ostatnio coś się działo. Agenci, którzy cię potrzebują, są na górze. <kbd>Return</kbd> przechodzi do zaznaczonego.</p>
+<figure><picture><source type="image/webp" srcset="../assets/overview-800.webp 800w, ../assets/overview-1600.webp 1600w" sizes="(max-width: 808px) calc(100vw - 48px), 760px"><img src="../assets/overview.jpg" width="1600" height="800" alt="Przegląd agentów z listą wszystkich paneli, ich projektem, zadaniem, kontem i ostatnią aktywnością." loading="lazy" decoding="async"></picture></figure>
+<h4>Find Pane</h4>
+<p><kbd>⌘J</kbd> albo 🔍 na pasku zaparkowanych. Wpisz część nazwy, folderu, projektu albo zadania. <kbd>Return</kbd> przechodzi do panelu, a jeśli jest zaparkowany, najpierw go przywraca.</p>
+</section>
+
+<section class="topic" id="profiles">
+<h3>Profile</h3>
+<p>Profil to zapisany zestaw okien i paneli: ich folderów, kont, nazw, kolorów i układu. Używaj osobnego profilu na każdy rodzaj pracy, na przykład „Client” i „Side projects”.</p>
+<ul>
+  <li><b>Zapisywanie</b>: <b>Shell › Save as Profile…</b> (<kbd>⌥⌘S</kbd>). Zaznacz <b>Start claude --continue in every pane</b>, żeby po otwarciu profilu wrócić do ostatnich rozmów.</li>
+  <li><b>Otwieranie, aktualizacja, zmiana nazwy, usuwanie</b>: <b>Profiles</b> w menu ikony na pasku menu albo <b>Settings › Profiles</b>.</li>
+  <li><b>New Profile from Project Folders…</b> pozwala wybrać kilka folderów i tworzy panel dla każdego z nich.</li>
+  <li><b>Save changes to the current profile automatically</b> jest w Settings › Profiles.</li>
+</ul>
+<p>Przełączenie profilu nie zatrzymuje niczego, co jest utrzymywane przy życiu: te panele tylko się rozłączają i działają dalej. Bieżący układ zapisuje się też sam co kilka sekund, więc nigdy go nie stracisz.</p>
+</section>
+</div>
+
+<!-- ============================================================ AGENTS -->
+<div class="part">
+<p class="eyebrow">Część 3</p>
+<h2>Praca z agentami</h2>
+<p class="intro">Pisanie, mówienie i śledzenie tego, co robi każdy agent.</p>
+
+<section class="topic" id="typing">
+<h3>Pisanie i edycja</h3>
+<h4>Pole wiadomości Claude'a działa jak edytor tekstu</h4>
+<ul>
+  <li><kbd>⌘A</kbd> zaznacza całą twoją wiadomość, a nie cały ekran.</li>
+  <li><kbd>⇧</kbd> ze strzałkami zaznacza po znaku, <kbd>⇧⌥</kbd> po słowie, <kbd>⇧⌘←</kbd> <kbd>⇧⌘→</kbd> do początku lub końca linii.</li>
+  <li>Gdy coś jest zaznaczone, <kbd>⌫</kbd> to usuwa, a pisanie to zastępuje.</li>
+  <li><kbd>⇧↩</kbd> lub <kbd>⌥↩</kbd> zaczyna nową linię zamiast wysyłać.</li>
+  <li><kbd>⌥←</kbd> <kbd>⌥→</kbd> przeskakują o słowo, <kbd>⌘←</kbd> <kbd>⌘→</kbd> idą na początek lub koniec, <kbd>⌥⌫</kbd> usuwa słowo, a <kbd>⌘⌫</kbd> całą linię. <kbd>⌘Z</kbd> przywraca to, co przed chwilą zostało usunięte.</li>
+</ul>
+<h4>Kopiowanie i wklejanie</h4>
+<ul>
+  <li><kbd>⌘C</kbd> bez zaznaczenia kopiuje wiadomość, którą właśnie piszesz. Etykiety wklejonego tekstu zamieniają się z powrotem w prawdziwy tekst.</li>
+  <li><kbd>⌘V</kbd> wkleja całość jako jeden blok. Gdy w schowku jest obraz, Claude dostaje obraz.</li>
+  <li>Przytrzymaj <kbd>⌥</kbd> lub <kbd>⇧</kbd> podczas przeciągania, żeby zaznaczyć tekst tam, gdzie program sam obsługuje mysz.</li>
+  <li>Upuść pliki na panel, a wpiszą się ich ścieżki.</li>
+</ul>
+<h4>Linki, pliki i obrazy</h4>
+<p>Kliknij adres strony lub <code>localhost:3000</code>, żeby go otworzyć. Jeśli tekst linku ukrywa, dokąd naprawdę prowadzi, Mulembe najpierw pyta. Kliknij nazwę pliku, żeby pokazać go w Finderze. Kliknij <code>[Image #1]</code>, żeby zobaczyć wklejony obraz.</p>
+<h4>Historia, wyszukiwanie i czyszczenie</h4>
+<ul>
+  <li>Przewijaj wstecz gładzikiem. Pisanie przenosi cię z powrotem do bieżącego widoku.</li>
+  <li><kbd>⌘F</kbd> szuka tekstu w panelu, <kbd>⌘G</kbd> i <kbd>⇧⌘G</kbd> przechodzą do następnego i poprzedniego wyniku.</li>
+  <li><kbd>⌘K</kbd> czyści ekran i jego historię.</li>
+  <li>W Claudzie <kbd>↑</kbd> przechodzi przez twoje wcześniejsze prompty, z licznikiem nad polem.</li>
+</ul>
+<h4>Zrzut ekranu do panelu</h4>
+<p><b>Shell › Screenshot to Pane</b>: zaznacz fragment ekranu, a ścieżka do obrazka trafi do panelu. Za pierwszym razem macOS prosi o zgodę na nagrywanie ekranu. Bez niej zrób zrzut skrótem <kbd>⇧⌘4</kbd> i przeciągnij miniaturkę na panel.</p>
+<h4>Pisanie we wszystkich panelach</h4>
+<p><b>Shell › Type in All Panes</b> (<kbd>⌥⌘I</kbd>) wysyła to, co piszesz, do każdego panelu w oknie. Dopóki to działa, wszystkie panele świecą na czerwono. Naciśnij <kbd>⌥⌘I</kbd> jeszcze raz, żeby wyłączyć.</p>
+</section>
+
+<section class="topic" id="voice">
+<h3>Głos</h3>
+<p><b>Przytrzymaj <kbd>Control</kbd>, mów, puść.</b> Twoje słowa pojawiają się w wybranym panelu na bieżąco i same się poprawiają. Mulembe nigdy nie naciska za ciebie Return, więc możesz najpierw sprawdzić tekst. Każdy inny klawisz anuluje. Krótkie stuknięcie w Control albo skrót w rodzaju <kbd>⌃C</kbd> nigdy go nie uruchamia.</p>
+<p>Nie chcesz trzymać klawisza? Kliknij mikrofon w nagłówku albo naciśnij <kbd>⇧⌘D</kbd>. Dyktowanie kończy się po krótkiej pauzie albo po ponownym kliknięciu. <kbd>Esc</kbd> anuluje.</p>
+<figure><picture><source type="image/webp" srcset="../assets/voice-800.webp 800w, ../assets/voice-1500.webp 1500w" sizes="(max-width: 808px) calc(100vw - 48px), 760px"><img src="../assets/voice.jpg" width="1500" height="706" alt="Słowa pojawiające się w panelu, gdy Control jest przytrzymany." loading="lazy" decoding="async"></picture></figure>
+<h4>Konfiguracja</h4>
+<ol class="steps">
+  <li>Za pierwszym razem macOS prosi o dostęp do mikrofonu i rozpoznawania mowy. Zezwól na oba.</li>
+  <li>Wybierz język w <b>Settings › Mouse &amp; Voice</b>: System Language, Polski, English (US), English (UK), Deutsch, Español lub Français. Każdy panel może mieć własny w <a href="#pane-settings">ustawieniach panelu</a>.</li>
+  <li>Tam też wybierz mikrofon albo zostaw Automatic.</li>
+</ol>
+<ul>
+  <li><b>Listen on this Mac</b> (domyślnie włączone) używa modeli mowy Apple działających na urządzeniu. Model danego języka pobiera się raz. Języki, których twój Mac nie rozpozna sam, korzystają z rozpoznawania mowy Apple.</li>
+  <li><b>Improve dictated prompts</b> (domyślnie wyłączone) prosi Apple Intelligence, żeby zamieniło to, co mówisz, w jasny prompt. Wymaga macOS 26 i Apple Intelligence.</li>
+  <li>Wyłącz <b>Hold Control to talk</b>, żeby oddać Control dyktowaniu w macOS.</li>
+  <li>Jedno dyktowanie trwa najwyżej dwie minuty.</li>
+</ul>
+</section>
+
+<section class="topic" id="compose">
+<h3>Compose i snippety</h3>
+<p>Przy dłuższym prompcie naciśnij <kbd>⌘E</kbd>. W tym oknie <kbd>Return</kbd> robi nową linię, a <kbd>⌘Return</kbd> wysyła. <b>Send to</b> wybiera jeden panel albo wszystkie panele w oknie.</p>
+<p><b>Snippets</b> to prompty, których często używasz. Mulembe ma na start „Review and fix”, „Run tests and fix”, „Explain this project” i „Commit”. Własne dodasz przez <b>Save Current Text as Snippet…</b>. Okno ma też mikrofon.</p>
+</section>
+
+<section class="topic" id="btw">
+<h3>btw · rozmowa na boku</h3>
+<p>Chcesz o coś zapytać Claude'a, nie wybijając go z pracy? Naciśnij <kbd>⇧⌘B</kbd> albo wpisz w Claudzie <code>/btw</code> i <kbd>Return</kbd>. Otwiera się rozmowa na boku z kopią rozmowy panelu. Wie wszystko, co wie główny Claude, działa, gdy główny jest zajęty, a nic, o co tam pytasz, nie trafia do głównej rozmowy.</p>
+<p>Rozmowa na boku może pływać, stać obok terminala lub pod nim albo wypełniać cały panel. Kliknij dwukrotnie jej pasek, żeby wypełniła panel. Jej miejsce i rozmiar są zapamiętywane. Zamknięcie jej kończy rozmowę na boku.</p>
+</section>
+
+<section class="topic" id="alerts">
+<h3>Alerty</h3>
+<h4>Kiedy panel cię woła</h4>
+<ul>
+  <li>Claude zatrzymuje się po kilku sekundach pracy, bo skończył albo ma pytanie.</li>
+  <li>Codex prosi o zgodę albo kończy.</li>
+  <li>Kończy się polecenie, które działało 10 sekund lub dłużej, na przykład build albo <code>npm install</code>.</li>
+  <li>Program używa dzwonka terminala.</li>
+</ul>
+<p>Dostajesz pomarańczowy nagłówek, dźwięk, plakietkę na ikonie w Docku i powiadomienie, jeśli jesteś w innej aplikacji. Spojrzenie na panel to kasuje. Nie dostajesz alertów z panelu, na który właśnie patrzysz, a zaparkowane panele nigdy nie alarmują.</p>
+<h4>Wybór dźwięku</h4>
+<p>Wybierz jeden z dziesięciu dźwięków albo żaden w <b>Settings › Claude › “Needs you” alerts</b> lub w <b>Alerts</b> w menu ikony na pasku menu. Alerty dla jednego panelu wyłączysz w jego <a href="#pane-settings">ustawieniach</a>.</p>
+<h4>Godziny wiadomości</h4>
+<p>Włącz <b>Show the time of each message</b> w Settings › Claude, a przy każdej odpowiedzi pojawi się dyskretnie godzina, o której przyszła.</p>
+<p>Każdy panel pokazuje też status, więc od razu widać, które możesz zamknąć. Zobacz <a href="#statuses">Statusy paneli</a>.</p>
+</section>
+
+<section class="topic" id="statuses">
+<h3>Statusy paneli</h3>
+<p>Każdy panel z agentem pokazuje status w linii tuż nad polem wiadomości: co robi i czy możesz go zamknąć. W panelu Claude'a status stoi na lewym końcu linii nad polem wiadomości. W panelu Codex jest na linii oddzielającej, którą Mulembe tam rysuje.</p>
+<div class="term" aria-label="Panel Claude'a ze statusem nad polem wiadomości">
+<div class="out">⏺ Done. The login screen is committed (a41c2e0).</div>
+<div class="out">&nbsp;&nbsp;You can close this pane.</div>
+<div class="rule">─<span class="badge" style="color:#a7c080"> Safe to close </span>──────────────────────────────────────────────────────────────────────────</div>
+<div class="out">&gt; <span class="caret">▌</span></div>
+<div class="rule">────────────────────────────────────────────────────────────────────────────────────────</div>
+</div>
+<p>Większość statusów bierze się z ostatniej linii ostatniej odpowiedzi agenta, więc agent musi kończyć odpowiedzi jedną z trzech linii. Dodaj je raz do zasad projektu, tak jak w <a href="#last-line">Liniach statusu panelu</a>.</p>
+<div class="table"><table>
+<thead><tr><th>Status</th><th>Co oznacza</th></tr></thead>
+<tbody>
+<tr><td><span class="badge" style="color:#dbbc7f">Working</span></td><td>Agent pracuje. Zostaw go w spokoju.</td></tr>
+<tr><td><span class="badge" style="color:#e69875">Needs your attention</span></td><td>Na ekranie jest pytanie albo odpowiedź kończy się na „Needs your attention: …”: zgoda, decyzja, coś do sprawdzenia. Także wtedy, gdy panel fazy nie dostał swojego promptu.</td></tr>
+<tr><td><span class="badge" style="color:#e69875">Needs your attention · Waiting</span></td><td>Jedno i drugie: potrzebuje ciebie i do tego na coś czeka, na przykład na build.</td></tr>
+<tr><td><span class="badge" style="color:#c39ac9">Keep open: waiting</span></td><td>Odpowiedź kończy się na „Keep this pane open: it waits for …”. Zadanie w tle, przegląd albo inny panel. Na razie nic do zrobienia.</td></tr>
+<tr><td><span class="badge" style="color:#a7c080">Safe to close</span></td><td>Odpowiedź kończy się na „You can close this pane.” Można zamknąć: gotowe, zacommitowane, nic nie działa.</td></tr>
+</tbody></table></div>
+<h4>Panel główny</h4>
+<p>Panel oznaczony jako <a href="#pane-settings">panel główny</a> projektu nigdy nie jest zamykany, więc nigdy nie pokazuje Safe to close.</p>
+<div class="table"><table>
+<tbody>
+<tr><td><span class="badge" style="color:#dbbc7f">Main pane · Working</span></td><td>Pracuje.</td></tr>
+<tr><td><span class="badge" style="color:#859289">Main pane · Idle</span></td><td>Nic się nie dzieje. Tam, gdzie inny panel pokazałby Safe to close albo Keep open.</td></tr>
+<tr><td><span class="badge" style="color:#c39ac9">Main pane · Waiting</span></td><td>Jego odpowiedź mówi, że na coś czeka.</td></tr>
+<tr><td><span class="badge" style="color:#e69875">Main pane · Needs your attention</span></td><td>Potrzebuje ciebie.</td></tr>
+</tbody></table></div>
+<h4>Buildy i symulatory</h4>
+<p>Gdy panele <a href="#turns">czekają na swoją kolej</a> do buildów i symulatorów, status po własnej części mówi, gdzie panel jest w kolejce:</p>
+<div class="table"><table>
+<tbody>
+<tr><td><span class="badge" style="color:#83c092">Working · Has simulator, 25m left</span></td><td>Jego kolej: używa teraz symulatora, jeszcze przez około 25 minut.</td></tr>
+<tr><td><span class="badge" style="color:#c39ac9">Working · Waits for simulator, ~25m</span></td><td>Symulator ma inny panel. Jego kolej przyjdzie za około 25 minut.</td></tr>
+<tr><td><span class="badge" style="color:#83c092">Working · Has the Mac</span></td><td>Uruchamia coś, co potrzebuje Maca na wyłączność, na przykład benchmark.</td></tr>
+<tr><td><span class="badge" style="color:#c39ac9">Working · Waits for the Mac</span></td><td>Inny panel ma Maca na wyłączność.</td></tr>
+<tr><td><span class="badge" style="color:#dbbc7f">Working · Waits to build</span></td><td>Najpierw idą inne buildy.</td></tr>
+<tr><td><span class="badge" style="color:#dbbc7f">Working · Building, 4m left</span></td><td>Jego build trwa. Jego buildy zwykle potrzebują jeszcze około 4 minut.</td></tr>
+<tr><td><span class="badge" style="color:#c39ac9">Working · Simulator paused</span></td><td>Kolejka tego panelu do symulatora jest przez ciebie wstrzymana.</td></tr>
+</tbody></table></div>
+<p>Czasy biorą się z tego, ile według agenta potrzebuje symulatora, gdy prosi o swoją kolej, a jeśli tego nie poda, z tego, ile zwykle trwają kolejki tego panelu. Wyglądają tak: <b>1:30h</b>, <b>30m</b> albo <b>5m</b>. Powyżej 10 minut zmieniają się co 5 minut, potem co minutę. Panel, który nie wie, ile mu to zajmie, nie pokazuje czasu, tak samo jak wszyscy czekający za nim.</p>
+<h4>Faza, która przekazała pracę</h4>
+<p><a href="#auto-phases">Faza</a>, która skończyła i przekazała pracę następnej fazie, często kończy się linią „Keep this pane open: it waits for the next phase”. Gdy następny panel ma już swój prompt, nic tam już nie czeka, więc panel pokazuje Safe to close.</p>
+<div class="tip"><p><b>Niech zamykają się same.</b> Włącz <b>Close phase panes once they're safe to close</b> (Settings › Claude). Panel fazy, który od minuty pokazuje Safe to close, zamyka się sam. <kbd>⇧⌘T</kbd> przywraca zamknięty panel.</p></div>
+</section>
+
+<section class="topic" id="subagents">
+<h3>Subagenci</h3>
+<p>Gdy Claude uruchamia własnych agentów, pokazuje ich fioletowa plakietka w nagłówku, na przykład „design-critic · Opus · high effort”, albo „3 agents”, gdy brakuje miejsca. Kliknij ją, żeby zobaczyć każdego z nich i jak długo działa. Pokazuje ich też przegląd (<kbd>⌘O</kbd>).</p>
+</section>
+</div>
+
+<!-- ============================================================ ACCOUNTS -->
+<div class="part">
+<p class="eyebrow">Część 4</p>
+<h2>Konta i limity</h2>
+<p class="intro">Kilka kont obok siebie i co się dzieje, gdy na jednym skończy się limit.</p>
+
+<section class="topic" id="accounts">
+<h3>Konta</h3>
+<p>Są trzy rodzaje. Konta <b>Claude</b> uruchamiają Claude Code. Konta <b>ChatGPT (Codex)</b> uruchamiają Codex. Jedno konto <b>Google (Antigravity)</b> na Maca uruchamia Antigravity CLI.</p>
+<h4>Dodawanie konta</h4>
+<ul>
+  <li>Z dowolnej znaczka konta: <b>Add Account › Claude…</b>, <b>ChatGPT (Codex)…</b> albo <b>Google (Antigravity)…</b>. Albo z <b>Settings › Accounts</b>.</li>
+  <li><b>Claude</b>: nadaj nazwę, a otworzy się panel, w którym Claude przeprowadzi cię przez logowanie. Każde dodatkowe konto dostaje własny folder, <code>~/.claude-accounts/&lt;name&gt;</code>.</li>
+  <li><b>ChatGPT</b>: pierwsze konto korzysta z logowania samego Codex. Jeśli Codex nie jest zainstalowany, Mulembe najpierw go instaluje, a potem otwiera przeglądarkę do logowania, chyba że sesja jest już aktywna. Kolejne konta ChatGPT dostają nazwę, tak jak konta Claude.</li>
+  <li><b>Google</b>: Mulembe w razie potrzeby instaluje Antigravity CLI, a ty logujesz się kontem Google w przeglądarce.</li>
+</ul>
+<h4>Przełączanie</h4>
+<p>Kliknij znaczek konta w panelu i wybierz konto. Jeśli Claude działa, wybierasz <b>Keep the Conversation</b> (Claude przenosi rozmowę i pracuje dalej) albo <b>Start Fresh</b>. <b>Switch All Panes To</b> przenosi wszystkie panele naraz i ustawia to konto jako domyślne dla nowych paneli. W <b>Settings › Accounts</b> opcja <b>New panes use</b> ustala, czy nowy panel bierze konto panelu, z którego go otwarto, czy zawsze jedno wybrane.</p>
+<h4>Jak wygląda plakietka</h4>
+<p>W menu plakietki <b>Badge Shows</b> wybiera, co na niej widać: Nickname (część adresu e-mail przed @), Full Email, Account Name, Default / Secondary, samą kropkę albo twój własny tekst. <b>Color</b> wybiera jej kolor. W wąskich panelach plakietka zmniejsza się do kropki.</p>
+<h4>Logowanie, wylogowanie, usuwanie</h4>
+<p>Wiersz każdego konta w Settings › Accounts ma <b>Log In…</b> lub <b>Log Out…</b> oraz <b>Remove</b>. Wylogowanie zachowuje twoje rozmowy i ustawienia. Usunięcie zachowuje logowanie i folder, więc możesz dodać konto z powrotem pod tą samą nazwą.</p>
+</section>
+
+<section class="topic" id="limits">
+<h3>Zużycie i limity</h3>
+<h4>Podgląd zużycia</h4>
+<p><b>Settings › Accounts</b> pokazuje dla każdego konta Claude dwa paski, <b>Session</b> i <b>Weekly</b>, które robią się pomarańczowe przy 70% i czerwone przy 90%. Mulembe odczytuje je z linii statusu Claude Code, więc wypełniają się, gdy linia statusu któregoś panelu pokaże zużycie sesji i tygodniowe. Do tego czasu widać na nich „no usage yet”.</p>
+<h4>Gdy konto dojdzie do limitu</h4>
+<p>Na dole panelu pojawia się karta z informacją, który limit się wyczerpał i kiedy się odnowi. Masz wybór:</p>
+<ul>
+  <li><b>Continue on “Other account”</b>: rozmowa przechodzi na inne konto, a Claude pracuje dalej od razu, ze wszystkim, co wiedział. Przy kilku kontach wybierasz z listy, która pokazuje zużycie każdego z nich. Gdy innych kont nie ma, przycisk brzmi <b>Add Account…</b>.</li>
+  <li><b>Continue at 15:00</b>: minutę po odnowieniu limitu Mulembe każe Claude'owi kontynuować tam, gdzie przerwał. Dzieje się to samo, gdy włączone jest <b>Continue when the usage limit resets</b> (domyślnie jest). Naciśnięcie Return w panelu albo zamknięcie karty to anuluje. Jeśli w międzyczasie coś wpiszesz, dostajesz zamiast tego alert.</li>
+</ul>
+<p>Gdy limit wyczerpie jeden model, karta proponuje przejście na model o stopień niżej, na przykład <b>Switch to Sonnet</b>, i dalszą pracę.</p>
+<p>Dwa kolejne ustawienia w Settings › General mogą zatrzymać Dockera i wyłączyć symulatory w projektach konta, gdy dojdzie ono do limitu, żeby nic nie działało bez potrzeby.</p>
+<h4>Podtrzymywanie 5-godzinnego okna</h4>
+<p>Domyślnie wyłączone. Gdy 5-godzinne okno konta się kończy, Mulembe wysyła do Haiku krótkie „hello”, żeby następne okno zaczęło się od razu. Każde takie „hello” kosztuje ułamek centa.</p>
+</section>
+
+<section class="topic" id="updates">
+<h3>Aktualizacje Claude Code</h3>
+<p>Gdy włączone jest <b>Keep Claudes updated automatically</b> (Settings › Claude › Updates, domyślnie włączone), Mulembe instaluje nowe wersje Claude Code przy starcie i co trzy godziny. Potem przenosi każdego Claude'a na nową wersję, w tej samej rozmowie.</p>
+<p>Nigdy nie przerywa. Claude, który pracuje, o coś cię pyta, ma w polu niedokończoną wiadomość albo wykonuje pracę w tle, czeka, aż będzie wolny. Przed restartem na panelu pojawia się notka odliczająca pięć sekund, a jej przycisk <b>Stop</b> zostawia tego Claude'a na razie przy obecnej wersji.</p>
+<ul>
+  <li><b>Update Idle Claudes</b> (w Settings i w menu ikony na pasku menu) robi to od razu dla każdego bezczynnego Claude'a.</li>
+  <li>Kliknij nagłówek prawym przyciskiem i wybierz <b>Restart Claude (Keep Conversation)</b>, żeby zrestartować jednego ręcznie.</li>
+  <li>Działa to dla Claude Code zainstalowanego jego własnym instalatorem.</li>
+</ul>
+</section>
+
+<section class="topic" id="remote">
+<h3>Remote Control</h3>
+<p>Korzystaj z Claude'a z panelu przez aplikację Claude na telefonie albo przez claude.ai/code, podczas gdy praca toczy się na twoim Macu.</p>
+<ul>
+  <li><b>Jeden panel</b>: kliknij ikonę telefonu w jego nagłówku. Gdy funkcja jest włączona, ikona robi się zielona. Albo kliknij nagłówek prawym przyciskiem.</li>
+  <li><b>Wszystkie panele</b>: przełącznik <b>Remote Control</b> na górze menu ikony na pasku menu włącza ją dla każdego Claude'a teraz i dla nowych. <b>Remote Control per Pane</b> pokazuje listę paneli z opcjami <b>Turn On in Active Panes</b>, <b>Turn On in All Panes (Parked Too)</b> i <b>Turn Off in All Panes</b>.</li>
+  <li><b>Settings › Claude › Phone</b>: <b>Use Claude from your phone</b> oraz <b>Also for parked panes</b>.</li>
+</ul>
+<p>Każdy panel pojawia się w telefonie pod własną nazwą. Zaparkowanie panelu usuwa go z telefonu, dopóki go nie przywrócisz. Jeśli właśnie piszesz, gdy ją włączasz, funkcja włączy się, gdy tylko pole wiadomości będzie puste.</p>
+</section>
+</div>
+
+<!-- ============================================================ PROJECTS -->
+<div class="part">
+<p class="eyebrow">Część 5</p>
+<h2>Twoje projekty</h2>
+<p class="intro">Git, serwery, Docker i symulatory, wprost w każdym panelu.</p>
+
+<section class="topic" id="git">
+<h3>Git w nagłówku</h3>
+<p>W projekcie z gitem nagłówek pokazuje:</p>
+<ul>
+  <li><b>⑂ branch</b>: bieżącą gałąź.</li>
+  <li><b>● 4</b> (pomarańczowe): pliki z niezacommitowanymi zmianami. Kliknij, żeby otworzyć <a href="#changes">panel zmian</a>.</li>
+  <li><b>↑ 2</b> (zielone): commity jeszcze niewypchnięte.</li>
+  <li><b>↓ 3</b> (niebieskie): nowe commity na GitHubie, których jeszcze nie masz. Kliknij, żeby je pobrać.</li>
+</ul>
+<p>Pobieranie działa tylko jako fast-forward. Jeśli nowe commity są i u ciebie, i na GitHubie, Mulembe pyta: <b>Pull and Merge</b>, <b>Ask Claude</b> (Claude robi merge i mówi, co się stało) albo <b>Cancel</b>. Jeśli merge dałby konflikt, zostaje cofnięty i nic się nie zmienia.</p>
+<p>Jak często Mulembe sprawdza GitHuba pod kątem nowych commitów, ustawisz w <b>Settings › General › Git</b>: od co 15 minut do raz w tygodniu albo nigdy. Domyślnie co godzinę. Łączy się tylko z twoim własnym repozytorium, tak jak zrobiłby to git.</p>
+<figure><picture><source type="image/webp" srcset="../assets/git-800.webp 800w, ../assets/git-1600.webp 1600w" sizes="(max-width: 808px) calc(100vw - 48px), 760px"><img src="../assets/git.jpg" width="1600" height="900" alt="Nagłówek panelu z gałęzią i liczbą zmian oraz panel zmian pokazujący diff." loading="lazy" decoding="async"></picture></figure>
+</section>
+
+<section class="topic" id="changes">
+<h3>Panel zmian</h3>
+<p>Kliknij ● w nagłówku, wybierz <b>Show Changes</b> z menu panelu albo wpisz w Claudzie <code>/diff</code> i <kbd>Return</kbd>. Panel otwiera się obok terminala: pliki po lewej, diff po prawej. Przeciągnij jego krawędź, żeby zmienić rozmiar, albo kliknij dwukrotnie jego tytuł, żeby wypełnił cały panel. <b>Show Changes in Window</b> otwiera go w osobnym oknie, z <b>Copy Diff</b>.</p>
+<ul>
+  <li><b>Pytanie do Claude'a</b>: zaznacz linie, wpisz pytanie w pasku poniżej i kliknij <b>Ask</b>. Trafi do Claude'a z tego panelu.</li>
+  <li><b>Kliknij plik prawym przyciskiem</b>, żeby go otworzyć, pokazać w Finderze, skopiować jego ścieżkę, użyć <b>Discard Changes…</b> (bieżąca wersja trafia do Kosza) albo <b>Add to .gitignore</b> (sam plik, wszystkie pliki tego typu albo jego folder).</li>
+</ul>
+</section>
+
+<section class="topic" id="branches">
+<h3>Gałąź na każdy panel</h3>
+<p>Pozwól agentowi pracować na własnej gałęzi, we własnej kopii projektu, bez ruszania twojego głównego folderu.</p>
+<ol class="steps">
+  <li><b>Shell › New Pane on Its Own Branch…</b> (<kbd>⌥⌘B</kbd>). Nazwij gałąź (Mulembe podpowiada vibe-1, vibe-2 i tak dalej). Jeśli chcesz, zaznacz <b>Start claude in the new pane</b>.</li>
+  <li>Otwiera się panel w nowym git worktree obok twojego projektu, z fioletową plakietką „own branch”.</li>
+  <li>Gdy praca jest gotowa, wybierz <b>Merge “branch” into main…</b> z menu panelu. Mulembe robi merge, usuwa kopię i zamyka panel. Jeśli są niezacommitowane zmiany albo konflikty, nic się nie dzieje.</li>
+  <li>Albo wybierz <b>Discard Branch “branch”…</b>, żeby ją wyrzucić. Tego nie da się cofnąć.</li>
+</ol>
+</section>
+
+<section class="topic" id="servers">
+<h3>Serwery i podgląd</h3>
+<p>Gdy twój projekt coś serwuje, port pojawia się w nagłówku, na przykład <b>🌐 :3000</b>. Bez konfiguracji: Mulembe znajduje serwery uruchomione w panelu, przez jego agenta albo działające w folderze projektu.</p>
+<ul>
+  <li><b>Kliknij</b> go, żeby otworzyć aplikację w przeglądarce.</li>
+  <li><b>Prawy przycisk</b> (albo <kbd>⌥</kbd> i kliknięcie) pokazuje wszystkie adresy, <b>Preview :3000 in This Pane</b>, <b>Stop :3000</b> i <b>Stop All Servers</b>.</li>
+  <li><b>Set Link for This Project…</b> daje projektowi własny adres, na przykład <code>app.myproject.localhost</code>.</li>
+  <li><b>Only Servers Started in This Pane</b> ukrywa serwery działające gdzie indziej w folderze.</li>
+</ul>
+<p>Serwer, który został po pracy od dwóch godzin i milczy od 30 minut, jest zatrzymywany albo Mulembe proponuje jego zatrzymanie, zależnie od ustawienia <b>Docker and leftover servers</b> w Settings › General.</p>
+<h4>Podgląd w panelu</h4>
+<p><b>Shell › Preview…</b> (<kbd>⇧⌘P</kbd>) pokazuje małą przeglądarkę w miejscu terminala, który dalej działa pod spodem. Proponuje adresy znalezione na ekranie albo <code>http://localhost:3000</code>. Jeśli nic jeszcze nie odpowiada, czeka i próbuje ponownie co dwie sekundy. Naciśnij <kbd>⇧⌘P</kbd> jeszcze raz, żeby wrócić.</p>
+<figure><picture><source type="image/webp" srcset="../assets/servers-800.webp 800w, ../assets/servers-1600.webp 1600w" sizes="(max-width: 808px) calc(100vw - 48px), 760px"><img src="../assets/servers.jpg" width="1800" height="760" alt="Nagłówek panelu z portem serwera i kontenerami Dockera, z otwartym menu Dockera." loading="lazy" decoding="async"></picture></figure>
+</section>
+
+<section class="topic" id="docker">
+<h3>Docker</h3>
+<p>Plakietka 🐳 pokazuje, ile kontenerów projektu działa, albo „off”. Kliknij ją, żeby zobaczyć każdy kontener z jego portami i użyć <b>Stop</b>, <b>Start</b> albo <b>Restart Docker for This Project</b>. Start przywraca tylko to, co zostało zatrzymane.</p>
+<p>Zaparkowanie panelu zatrzymuje Dockera jego projektu, a przywrócenie panelu uruchamia go ponownie. Projekt nieużywany od dwóch godzin dostaje kartę z propozycją zatrzymania. Wybierz, jak Mulembe ma to obsługiwać, w <b>Settings › General › Docker and leftover servers</b>: <b>Ask to stop it</b>, <b>Stop it</b> albo <b>Leave it running</b>. Twoje dane zostają w każdym przypadku.</p>
+</section>
+
+<section class="topic" id="simulators">
+<h3>Symulatory</h3>
+<p>Działający symulator iOS widać jako <b>📱</b> z jego zużyciem pamięci, na pomarańczowo, gdy jest zajęty. Emulatory Androida mają własną plakietkę. Kliknij, żeby go wyłączyć albo pokazać.</p>
+<p><b>Shut down simulators agents leave running</b> (Settings › General) wyłącza symulatory bezczynne od pięciu minut. Kilku agentów na jednym Macu może korzystać z symulatora po kolei. Zobacz <a href="#turns">Czekanie na swoją kolej</a>.</p>
+</section>
+
+<section class="topic" id="notes">
+<h3>Notatki</h3>
+<p><b>Shell › Notes</b> (<kbd>⇧⌘N</kbd>) otwiera stronę notatek projektu w miejscu terminala. Jeden plik Markdown na projekt, zapisywany na bieżąco podczas pisania. <b>Back to Terminal</b> albo <kbd>⇧⌘N</kbd> wraca.</p>
+</section>
+</div>
+
+<!-- ============================================================ PHASES -->
+<div class="part">
+<p class="eyebrow">Część 6</p>
+<h2>Praca w fazach</h2>
+<p class="intro">Duże zadania idą lepiej krok po kroku, każdy krok w nowej rozmowie. Mulembe przekazuje pracę z jednego panelu do następnego, ręcznie albo całkiem samo.</p>
+
+<section class="topic" id="phases">
+<h3>Następna faza</h3>
+<p>Gdy rozmowa skończy jedną część planu, zacznij następną część w nowym panelu, z czystym kontekstem.</p>
+<ol class="steps">
+  <li>Kliknij <b>⏭</b> w nagłówku wybranego panelu albo wybierz <b>Shell › Start Next Phase in New Pane</b>.</li>
+  <li>Mulembe prosi Claude'a, żeby napisał prompt dla następnej fazy. Jeśli Claude jest zajęty, najpierw kończy swoją pracę. Podczas czekania przycisk ⏭ jest fioletowy.</li>
+  <li>Arkusz pokazuje nazwę i cele następnej fazy, z listami <b>Model</b> i <b>Effort</b>. Po 15 sekundach faza startuje sama. Kliknij cokolwiek w arkuszu, żeby zatrzymać odliczanie.</li>
+  <li>Obok starego panelu otwiera się nowy, w tym samym folderze i na tym samym koncie, z numerem podpanelu (5-1, 5-2). Uruchamia Claude'a z tym modelem i effortem i daje mu prompt. Prompt jest też w twoim schowku.</li>
+</ol>
+<p>Nie musisz niczego ustawiać. Mulembe mówi Claude'owi, jak napisać przekazanie, a Claude kończy swoją wiadomość takim blokiem:</p>
+<pre><code>&lt;next-phase phase="2" title="2 - Login screen" goals="Form|Validation|Tests" model="opus" effort="high"&gt;
+The full prompt for the next phase.
+&lt;/next-phase&gt;</code></pre>
+<p>Linia <code>&lt;phase-done/&gt;</code> oznacza, że następnej fazy nie ma. Jeśli nie ma żadnej z nich, Claude czeka na twoją odpowiedź na pytanie i nic się nie dzieje.</p>
+</section>
+
+<section class="topic" id="auto-phases">
+<h3>Fazy automatyczne</h3>
+<p>Pozwól, żeby cały plan wykonał się sam: każda faza commituje swoją pracę i uruchamia następną w nowym panelu.</p>
+<h4>Dwa sposoby na start</h4>
+<ul>
+  <li><b>Shell › Continue Automatically in New Panes</b>: przełącznik. Gdy Claude skończy tę fazę, następna startuje w nowym panelu i tak dalej, aż Claude powie, że następnej fazy nie ma. Możesz go włączyć w każdej chwili, nawet gdy Claude pracuje.</li>
+  <li><b>Shell › Start Automatic Phases…</b>: Mulembe najpierw pyta Claude'a, która to faza planu i co jeszcze zostało. Potem arkusz pokazuje każdą fazę z jej modelem i effortem, już wypełnionymi na podstawie planu. Zmień, co chcesz, wybierz <b>last phase</b>, czyli ostatnią fazę do uruchomienia, i kliknij <b>Start</b>. Jeśli planu jeszcze nie ma, Claude najpierw go pisze.</li>
+</ul>
+<h4>W trakcie przebiegu</h4>
+<ul>
+  <li>Plakietka w nagłówku pokazuje postęp, np. „4/12 done”, a gdy wszystko jest gotowe, robi się zielona. Kliknij ją, żeby zobaczyć każdą fazę i to, gdzie jest przebieg.</li>
+  <li>Panel ukończonej fazy dostaje zieloną ramkę. Wszystkie panele zostają otwarte.</li>
+  <li>Faza, która musi czekać (na wdrożenie, na twoją zgodę), mówi, na co czeka, i się zatrzymuje. Gdy przyjdzie pora, każ jej kontynuować, a przebieg ruszy dalej.</li>
+  <li>Jeśli nowy panel nie dostał promptu, kliknij ⏭ prawym przyciskiem i wybierz <b>Start … Again</b> albo wklej prompt przez <kbd>⌘V</kbd>.</li>
+</ul>
+<h4>Zmiana lub zatrzymanie przebiegu</h4>
+<ul>
+  <li><b>Shell › Models and Effort for Next Phases…</b> zmienia modele i effort następnych faz albo kończy przebieg wcześniej, gdy wybierzesz wcześniejszą ostatnią fazę.</li>
+  <li>Kliknij fioletowy ⏭ i wybierz <b>Stop</b>. Claude kończy to, co robi, i żadna nowa faza nie startuje. Nic nie zostaje cofnięte.</li>
+</ul>
+<h4>Zamykanie ukończonych paneli</h4>
+<p>Włącz <b>Close phase panes once they're safe to close</b> (Settings › Claude albo menu faz). Panel fazy, który od minuty mówi, że można go zamknąć, zamyka się sam. Nigdy nie zamyka się panel główny, panel, w którym jesteś, ani ostatni panel przebiegu. <kbd>⇧⌘T</kbd> przywraca zamknięty panel.</p>
+</section>
+
+<section class="topic" id="last-line">
+<h3>Linie statusu panelu</h3>
+<p><a href="#alerts">Status panelu</a> czyta ostatnią linię ostatniej odpowiedzi agenta. Dodaj te linie do <code>CLAUDE.md</code> swojego projektu (albo do <code>AGENTS.md</code> dla Codexa), a każdy panel powie ci, czy możesz go zamknąć:</p>
+<pre><code>When your work in a pane ends, make the last line of your final message one of these:
+- "You can close this pane." Done, committed, nothing running or waiting.
+- "Keep this pane open: it waits for &lt;what&gt;." A background job, a review, another phase.
+- "Needs your attention: &lt;what&gt;." A go, a decision, something to run or check.</code></pre>
+<p>Zostaw te linie po angielsku: Mulembe czyta je dokładnie w tej formie.</p>
+<div class="table"><table>
+<thead><tr><th>Ostatnia linia</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>You can close this pane.</td><td><span class="dot" style="background:#a7c080"></span>Safe to close</td></tr>
+<tr><td>Keep this pane open: it waits for …</td><td><span class="dot" style="background:#b48ead"></span>Keep open: waiting</td></tr>
+<tr><td>Needs your attention: …</td><td><span class="dot" style="background:#e69875"></span>Needs your attention</td></tr>
+</tbody></table></div>
+<p>Wszystkie statusy, także te dla panelu głównego oraz dla buildów i symulatorów: <a href="#statuses">Statusy paneli</a>.</p>
+<div class="tip"><p><b>Warto dodać też to.</b> Poproś agenta, żeby wpisywał do planu model i effort każdej fazy i nazywał fazy w stylu „2.3 - Login screen”. Wtedy arkusz faz automatycznych wypełnia się sam, a panele dostają czytelne nazwy. <button class="why prompt" popovertarget="prompt-plan">Prompt</button></p><p>Możesz też zrobić z tego zasadę w <code>CLAUDE.md</code> swojego projektu (<code>AGENTS.md</code> dla Codexa), żeby każdy plan miał to od początku. <button class="why prompt" popovertarget="prompt-rule">Prompt dla zasady</button></p></div>
+<div class="why-pop" id="prompt-plan" popover>
+<button class="why-close" popovertarget="prompt-plan" popovertargetaction="hide" aria-label="Zamknij">×</button>
+<h4>Prompt: model, effort i nazwa każdej fazy planu</h4>
+<p>Wklej to do panelu, który napisał plan.</p>
+<pre><code>Przejdź przez plan tej pracy. Dla każdej fazy zapisz, na jakim modelu i z jakim effortem ma działać, z uzasadnieniem w kilku słowach. Używaj mocniejszego modelu i wysokiego effortu tam, gdzie błędy dużo kosztują, na przykład przy projektowaniu, trudnym kodzie albo wszystkim, co dotyka danych użytkowników, a szybszego modelu do prostej, mechanicznej pracy. Nazwij każdą fazę "&lt;numer&gt; - &lt;co robi&gt;": numer z planu i kilka prostych angielskich słów, na przykład "2.3 - Login screen". Jeśli faza nie zmieści się w jednej sesji, podziel ją i daj każdej części własny model i effort. Nie zaczynaj jeszcze żadnej fazy.</code></pre>
+<button class="copy" onclick="navigator.clipboard.writeText(this.previousElementSibling.innerText).then(() => { this.textContent = 'Skopiowano'; setTimeout(() => this.textContent = 'Kopiuj', 1600) })">Kopiuj</button>
+</div>
+<div class="why-pop" id="prompt-rule" popover>
+<button class="why-close" popovertarget="prompt-rule" popovertargetaction="hide" aria-label="Zamknij">×</button>
+<h4>Prompt: zasada dla każdego planu</h4>
+<p>Wklej to raz do dowolnego panelu w projekcie. Od tej pory każdy plan ma model, effort i nazwę każdej fazy.</p>
+<pre><code>Dodaj tę zasadę do CLAUDE.md tego projektu (do AGENTS.md, jeśli jesteś Codexem), pod nagłówkiem "Planowanie". Resztę pliku zostaw bez zmian.
+
+- Gdy planujesz pracę w fazach, zapisz model i effort każdej fazy, z uzasadnieniem w kilku słowach, zanim zacznie się pierwsza faza. Faza bez nich nie jest jeszcze zaplanowana. Używaj mocniejszego modelu i wysokiego effortu tam, gdzie błędy dużo kosztują, na przykład przy projektowaniu, trudnym kodzie albo wszystkim, co dotyka danych użytkowników, a szybszego modelu do prostej, mechanicznej pracy.
+- Nazywaj każdą fazę "&lt;numer&gt; - &lt;co robi&gt;": numer z planu i kilka prostych angielskich słów, na przykład "2.3 - Login screen".
+- Faza musi zmieścić się w jednej sesji. Zbyt dużą podziel i daj każdej części własny model i effort.</code></pre>
+<button class="copy" onclick="navigator.clipboard.writeText(this.previousElementSibling.innerText).then(() => { this.textContent = 'Skopiowano'; setTimeout(() => this.textContent = 'Kopiuj', 1600) })">Kopiuj</button>
+</div>
+</section>
+
+<section class="topic" id="tracks">
+<h3>Ścieżki</h3>
+<p>Niektóre plany mają części, które od siebie nie zależą. Ścieżki uruchamiają je jednocześnie, każdą w osobnym git worktree.</p>
+<ol class="steps">
+  <li>Wybierz <b>Shell › Start Automatic Phases…</b> w projekcie git. Claude grupuje fazy w ścieżki, np. „auth” i „menu”, i mówi, które z nich potrzebują symulatora, a które muszą czekać na inną.</li>
+  <li>W arkuszu pole <b>Run the tracks at the same time, each in its own git worktree</b> jest zaznaczone. Wybierz, ile ścieżek działa naraz: <b>No Limit</b> albo <b>At Most N at Once</b>.</li>
+  <li>Mulembe tworzy worktree dla każdej ścieżki obok folderu projektu, na gałęzi <code>track/&lt;name&gt;</code>, i otwiera dla każdej panel.</li>
+  <li>Każda ścieżka wykonuje swoje fazy jedna po drugiej. Gdy faza jest zacommitowana, ścieżka scala main do swojej gałęzi, sprawdza, czy projekt się buduje i czy testy przechodzą, a potem scala swoją gałąź do main.</li>
+</ol>
+<ul>
+  <li>Fazy, które nie należą do żadnej ścieżki, działają w ścieżce o nazwie „rest”.</li>
+  <li>Ścieżka może czekać na inne: startuje, gdy one są gotowe i scalone do main.</li>
+  <li>Ścieżki czekają też, gdy działa już tyle, ile pozwalasz, albo gdy symulator jest zajęty. Każda startuje sama, gdy tylko może. <b>Start Next Waiting Track Now</b> w menu faz uruchamia jedną od razu.</li>
+  <li>Kliknij plakietkę postępu, żeby zobaczyć każdą ścieżkę: jej bieżącą fazę, ile faz jest gotowych i na co czeka.</li>
+</ul>
+<p>Odznacz to pole, żeby zamiast tego uruchamiać wszystkie fazy jedna po drugiej.</p>
+</section>
+
+<section class="topic" id="turns">
+<h3>Kolejka</h3>
+<p>Dziesięciu agentów, którzy naraz budują i testują, potrafi rzucić Maca na kolana. Dzięki kolejce fazy czekają na swoją kolej przy tym, co obciąża Maca: buildach, testach i symulatorach. Pracować może naraz dowolna liczba faz, czekają tylko ciężkie części.</p>
+<h4>Ustawianie limitów</h4>
+<p><b>Settings › Claude › Phases sharing this Mac</b>. Mulembe poleca wartości dla twojego Maca, oznaczone „(Recommended)”.</p>
+<div class="table"><table>
+<thead><tr><th>Ustawienie</th><th>Co ogranicza</th></tr></thead>
+<tbody>
+<tr><td>Phases using simulators at once</td><td>Ile faz może naraz mieć swoją kolej na symulator.</td></tr>
+<tr><td>Simulators one phase runs at once</td><td>Ile symulatorów może uruchomić jedna faza.</td></tr>
+<tr><td>Builds and test runs at once</td><td>Ile buildów i testów działa jednocześnie.</td></tr>
+<tr><td>One build at a time while the Mac is short of memory</td><td>Zwalnia do jednego buildu, gdy macOS zgłasza, że brakuje pamięci.</td></tr>
+<tr><td>Phases test only what they changed while they work</td><td>Fazy uruchamiają tylko testy, których dotyczy ich zmiana, a wszystkie testy raz, przed commitem.</td></tr>
+</tbody></table></div>
+<h4>Jak agenci czekają na swoją kolej</h4>
+<p>Mulembe każe każdej fazie automatycznej uruchamiać buildy i symulatory przez polecenie <code>mulembe-turn</code>. Panele uruchomione ręcznie nie dostają tej informacji, ale polecenie działa w każdym panelu Mulembe, więc możesz dodać je do zasad swojego projektu:</p>
+<pre><code>~/.config/mulembe/bin/mulembe-turn build -- xcodebuild test …   # build albo testy, gdy jest miejsce
+~/.config/mulembe/bin/mulembe-turn simulator --for 15           # czekaj na symulator, około 15 minut
+~/.config/mulembe/bin/mulembe-turn expect 10                    # "Będę go potrzebować jeszcze 10 minut"
+~/.config/mulembe/bin/mulembe-turn alone -- ./benchmark.sh      # czekaj, aż nic innego nie działa
+~/.config/mulembe/bin/mulembe-turn done                         # oddaj kolej
+~/.config/mulembe/bin/mulembe-turn status                       # kto ma kolej, kto czeka</code></pre>
+<p>Kolej wzięta dla polecenia kończy się razem z nim. Kolej zatrzymana na dłużej kończy się po <code>done</code>, gdy faza się kończy albo gdy panel jest bezczynny przez 10 minut.</p>
+<h4>Podgląd i zmiana kolejki</h4>
+<ul>
+  <li>Plakietka z klepsydrą pokazuje <b>Waits to build</b> lub <b>Waits for simulator</b> (fioletowa), <b>Has simulator</b> (zielona) albo <b>Simulator paused</b> (pomarańczowa).</li>
+  <li><a href="#statuses">Status</a> panelu też to mówi, razem z czasem: <span class="badge" style="color:#83c092">Has simulator, 25m left</span>, <span class="badge" style="color:#c39ac9">Waits for simulator, ~40m</span>, <span class="badge" style="color:#dbbc7f">Waits to build</span> albo <span class="badge" style="color:#dbbc7f">Building, 4m left</span>. Czasy powyżej 10 minut zmieniają się co 5 minut, potem co minutę.</li>
+  <li>Kliknięcie otwiera kolejkę. Przeciągnij czekający panel w górę lub w dół, żeby zmienić kolejność. Każdy wiersz mówi, ile czasu ten panel będzie potrzebować: to, co podał jego agent, albo ile zwykle mu to zajmuje.</li>
+  <li><b>Shortest First</b> sortuje kolejkę do symulatora według przewidywanego czasu. <b>Ask How Long</b> pyta każdego czekającego agenta, który jeszcze tego nie podał.</li>
+  <li>Możesz wstrzymać kolej panelu na symulator: panel zachowuje swoje miejsce, a panele za nim wchodzą przed niego.</li>
+  <li>Kliknij plakietkę prawym przyciskiem, żeby zwolnić kolej panelu, przesunąć panel na początek albo zmienić limity.</li>
+</ul>
+</section>
+</div>
+
+<!-- ============================================================ CODEX -->
+<div class="part">
+<p class="eyebrow">Część 7</p>
+<h2>Codex</h2>
+<p class="intro">Agent do kodowania od OpenAI, na twoim koncie ChatGPT, obok twoich Claude'ów.</p>
+
+<section class="topic" id="codex">
+<h3>Panele Codexa</h3>
+<ol class="steps">
+  <li>Dodaj konto ChatGPT: <b>Settings › Accounts › Add ChatGPT Account…</b> albo <b>Add Account › ChatGPT (Codex)…</b> z dowolnej znaczka konta. Mulembe instaluje Codexa, jeśli go brakuje, i w razie potrzeby otwiera logowanie.</li>
+  <li>Każdy panel na koncie ChatGPT uruchamia Codexa zamiast Claude'a. <b>Shell › New Terminal Codex Pane…</b> od razu otwiera taki panel.</li>
+</ol>
+<p>Panele Codexa mają prawie wszystko, co panele Claude'a:</p>
+<ul>
+  <li>Status pracy, pytania i końca, z alertami i powiadomieniami.</li>
+  <li>Każdy panel ma własną rozmowę i wznawia ją po restarcie.</li>
+  <li>Parkowanie: bezczynny zaparkowany Codex się zamyka i wraca w tej samej rozmowie.</li>
+  <li>Następną fazę i fazy automatyczne, z modelami Codexa.</li>
+  <li>Głos, git, panel zmian, serwery i Docker.</li>
+</ul>
+<p>Mulembe dodaje stopkę pod promptem Codexa: model i effort, folder, gałąź, zapełnienie kontekstu, tygodniowe zużycie i tryb uprawnień. Gdy przewijasz wstecz, prompt, do którego należy czytana odpowiedź, zostaje przypięty na górze. <kbd>⌘V</kbd> wkleja obrazy, a <kbd>⇧↩</kbd> zaczyna nową linię.</p>
+<p>Jeszcze nie dla Codexa: karta limitu zużycia i kontynuowanie po resecie, przenoszenie rozmowy na inne konto, Remote Control i boczny czat.</p>
+</section>
+
+<section class="topic" id="native-codex">
+<h3>Natywny Codex (preview)</h3>
+<p>Natywne panele Codexa to wczesna wersja preview. Zamiast terminala pokazują własny widok rozmowy Mulembe i pole wiadomości, połączone bezpośrednio z Codexem. Włącz je w <b>Settings › Accounts › Codex › Enable new native Codex panes</b>, a potem wybierz <b>Shell › New Native Codex Pane…</b>. Wymagają konkretnej wersji Codex CLI, a panel powie ci, jeśli twoja się nie zgadza.</p>
+<ul>
+  <li>Pole wiadomości z maksymalnie trzema załączonymi obrazami, tryb <b>Plan</b> albo <b>Implementation</b> oraz wybór modelu i effortu. Gdy Codex pracuje, <b>Steer</b> wysyła wiadomość do trwającej tury, a <b>Stop</b> ją zatrzymuje.</li>
+  <li>Prośby o zgodę i pytania pojawiają się jako karty: <b>Allow once</b>, <b>Decline</b> i tak dalej.</li>
+  <li><b>Shell › Codex Conversations…</b> znajduje i ponownie otwiera każdą zapisaną rozmowę. <b>Reopen in Terminal Codex</b> przenosi rozmowę z powrotem do panelu z terminalem.</li>
+  <li><b>Shell › Codex Schedules…</b> wysyła zapisany prompt codziennie o ustalonej porze, gdy Mulembe jest otwarte.</li>
+  <li><b>Open Project Terminal</b> otwiera zwykłą powłokę obok panelu.</li>
+</ul>
+<p>Na razie pewniejszym wyborem są terminalowe panele Codexa.</p>
+</section>
+</div>
+
+<!-- ============================================================ MAC -->
+<div class="part">
+<p class="eyebrow">Część 8</p>
+<h2>Twój Mac</h2>
+<p class="intro">Sesje, które przeżywają aplikację, zasilanie, wygląd i prywatność.</p>
+
+<section class="topic" id="sessions">
+<h3>Sesje, które przetrwają</h3>
+<p>Gdy <b>Keep sessions alive across restarts</b> jest włączone (Settings › General, domyślnie włączone), każdy panel działa w sesji w tle, niezależnie od aplikacji. tmux jest wbudowany w Mulembe, więc nie trzeba niczego instalować.</p>
+<div class="table"><table>
+<thead><tr><th>Co się dzieje</th><th>Twoi agenci</th></tr></thead>
+<tbody>
+<tr><td>Zamykasz Mulembe</td><td>Pracują dalej. Każdy panel łączy się ponownie, gdy znowu otworzysz aplikację.</td></tr>
+<tr><td>Mulembe się aktualizuje albo ulega awarii</td><td>Pracują dalej, tak samo.</td></tr>
+<tr><td>Twój Mac się restartuje</td><td>Sesje się kończą, ale Mulembe ma zapisany układ. Każdy panel wraca i wznawia swoją rozmowę.</td></tr>
+</tbody></table></div>
+<p>Po restarcie karta na panelu proponuje podjęcie pracy tam, gdzie się zatrzymała: <b>Claude was working when Mulembe closed</b> z przyciskiem <b>Continue</b> albo <b>This was running when Mulembe closed</b> z przyciskiem <b>Run Again</b>. Jeśli sesja kiedyś sama się zatrzyma, <b>Start Again</b> wznawia jej rozmowę. Wyłączysz to opcjami <b>Resume conversations after a restart</b> i <b>Offer to continue unfinished work</b> w Settings › Claude.</p>
+<p><b>Mulembe › Restart Mulembe</b> restartuje aplikację. Agenci w zachowanych sesjach tego nie zauważają.</p>
+<div class="tip warm"><p><b>Nie wyłączaj elementu w tle.</b> Sesje działają jako element w tle o nazwie Mulembe w <b>Ustawienia systemowe › Ogólne › Rzeczy otwierane podczas logowania i rozszerzenia</b>. Jeśli jest wyłączony, Mulembe to powie i zaproponuje otwarcie tej strony.</p></div>
+</section>
+
+<section class="topic" id="power">
+<h3>Czuwanie i uśpienie</h3>
+<p>Wszystko w <b>Settings › General › Power</b> i w ikonie na pasku menu.</p>
+<ul>
+  <li><b>Keep Mac awake</b>: Off, While Mulembe Is Open albo While Agents Are Working. <b>Keep the screen on too</b> nie pozwala ekranowi się zablokować.</li>
+  <li><b>Keep working with the lid closed</b>: agenci pracują dalej przy zamkniętej klapie. Za pierwszym razem instaluje małego pomocnika, po podaniu hasła. Nie w torbie: Mac się nagrzewa. <b>Quit other apps while the lid is closed</b> oszczędza energię.</li>
+  <li><b>Sleep Mac when agents finish</b>: gdy wszyscy agenci skończą, Mulembe odlicza minutę (z Cancel i Sleep Now) i usypia Maca. Potem ta opcja sama się wyłącza.</li>
+  <li><b>Screen Off While Agents Work</b>: ekran od razu gaśnie, a Mac nie śpi. Dowolny klawisz go budzi. Jeśli wszystko skończy się wcześniej, Mac zasypia.</li>
+  <li><b>Parked panes free Claude's memory</b>, <b>Shut down simulators agents leave running</b> i <b>Docker and leftover servers</b> odciążają bezczynnego Maca.</li>
+</ul>
+</section>
+
+<section class="topic" id="themes">
+<h3>Motywy</h3>
+<p>Sześć motywów do długich sesji: Midnight, Night Shift (ciepły, mało niebieskiego światła), Soft Focus (łagodny kontrast), Dracula, Nord i Catppuccin. Wybierz jeden w <b>View › Theme</b> albo z ikony na pasku menu. Lista zostaje otwarta, więc możesz je po kolei przeklikać.</p>
+<p><b>Change theme at dusk and dawn</b> (Settings › Appearance) przełącza między motywem dziennym i nocnym o zachodzie i wschodzie słońca, wyliczonych z twojej strefy czasowej, albo o godzinach, które ustawisz. Nie potrzebuje dostępu do lokalizacji. Każdy panel może mieć własny motyw w swoich ustawieniach.</p>
+<figure><picture><source type="image/webp" srcset="../assets/night-shift-800.webp 800w, ../assets/night-shift-1600.webp 1600w" sizes="(max-width: 808px) calc(100vw - 48px), 760px"><img src="../assets/night-shift.jpg" width="1600" height="960" alt="Mulembe w ciepłym motywie Night Shift." loading="lazy" decoding="async"></picture></figure>
+<h4>Rozmiar tekstu</h4>
+<p><kbd>⌘+</kbd>, <kbd>⌘−</kbd> i <kbd>⌘0</kbd>. <b>View › Text Size Changes Apply To</b> decyduje, czy zmiana dotyczy wszystkich paneli, tego okna, czy tylko wybranego panelu.</p>
+</section>
+
+<section class="topic" id="streamer">
+<h3>Tryb streamera</h3>
+<p><b>View › Streamer Mode</b> (<kbd>⌃⌘P</kbd>) ukrywa adresy e-mail i dane logowania wszędzie, gdzie Mulembe je pokazuje: na plakietkach, w podpowiedziach, menu, przeglądzie i powiadomieniach. Włącza się sam, gdy działa OBS albo Streamlabs, i wyłącza się, gdy zostaną zamknięte. Znajdziesz go w <b>Settings › Privacy</b>.</p>
+</section>
+
+<section class="topic" id="menubar">
+<h3>Ikona na pasku menu</h3>
+<p>Mała siatka na pasku menu trzyma rzeczy, po które sięgasz bez przełączania się na okno. Kliknięcie prawym przyciskiem ikony Mulembe w Docku pokazuje to samo menu.</p>
+<ul>
+  <li><b>Remote Control</b> dla wszystkich twoich Claude'ów.</li>
+  <li><b>Work</b>: Agents Overview, Open Project, Profiles, Panes i Windows.</li>
+  <li><b>Claude</b>: Update Idle Claudes, Remote Control dla każdego panelu, Continue When the Limit Resets, Alerts.</li>
+  <li><b>Mac</b>: Keep Mac Awake, Sleep Mac When Agents Finish, Screen Off While Agents Work i Performance (użycie pamięci i przełączniki, które odciążają Maca).</li>
+  <li><b>Look</b>: motyw, rozmiar tekstu, tryb streamera.</li>
+  <li>Settings, Help i Quit.</li>
+</ul>
+</section>
+
+<section class="topic" id="touchbar">
+<h3>Touch Bar</h3>
+<p>Na MacBooku Pro z Touch Barem: kropka dla każdego panelu (pomarańczowa, gdy panel pyta, zielona, gdy skończył), <b>Continue</b>, <b>Yes, do it</b>, <b>Push</b>, Esc do zatrzymania, <b>/model</b>, przełącznik konta, twoje zużycie i mikrofon. Więcej dodasz przez <b>View › Customize Touch Bar…</b>, np. /compact, /clear, Commit, Review albo Overview.</p>
+</section>
+</div>
+
+<!-- ============================================================ REFERENCE -->
+<div class="part">
+<p class="eyebrow">Część 9</p>
+<h2>Szczegóły</h2>
+<p class="intro">Każde ustawienie, każdy skrót klawiszowy i miejsca, w których Mulembe trzyma swoje pliki.</p>
+
+<section class="topic" id="settings">
+<h3>Ustawienia, strona po stronie</h3>
+<p>Otwórz je przez <kbd>⌘,</kbd>. Większość ustawień Claude'a możesz zmienić dla jednego panelu w jego <a href="#pane-settings">ustawieniach panelu</a>.</p>
+<div class="table"><table>
+<thead><tr><th>Strona</th><th>Co na niej jest</th></tr></thead>
+<tbody>
+<tr><td>General</td><td>Pełny ekran na starcie, otwieranie przy logowaniu, ulubione foldery, podtrzymywanie sesji, zasilanie (czuwanie, ekran, klapa, uśpienie po zakończeniu, Docker i pozostawione serwery, zaparkowane panele, symulatory, co zatrzymać przy limicie zużycia), jak często sprawdzać GitHub oraz <b>Open Config File</b>.</td></tr>
+<tr><td>Claude</td><td>Uruchamianie Claude'a w nowych panelach, wznawianie po restarcie, propozycja kontynuacji, alerty „Needs you” i dźwięk, dokładne alerty od Claude'a, godziny wiadomości, zamykanie paneli faz, które można zamknąć, kontynuacja po resecie limitu, podtrzymywanie 5-godzinnego okna, kolejka faz na tym Macu, Remote Control i aktualizacje.</td></tr>
+<tr><td>Accounts</td><td>Każde konto z jego zużyciem, plakietką, logowaniem, wylogowaniem i usuwaniem. Którego konta używają nowe panele. Dodawanie kont Claude, ChatGPT i Antigravity. Opcje Codexa.</td></tr>
+<tr><td>Profiles</td><td>Twoje profile: otwieranie, aktualizacja, zmiana nazwy, usuwanie. Zapisywanie bieżącego układu, tworzenie profilu z folderów projektów, automatyczne zapisywanie zmian.</td></tr>
+<tr><td>Appearance</td><td>Motyw, motywy dzienny i nocny, domyślne układy dla 2 i 3 paneli, animacja aktywności Codexa, przyciemnianie pozostałych paneli, rozmiar tekstu i to, czego dotyczy.</td></tr>
+<tr><td>Mouse &amp; Voice</td><td>Efekty po najechaniu kursorem. Mówienie z przytrzymanym Control, rozpoznawanie mowy na tym Macu, ulepszanie dyktowanych promptów, język i mikrofon.</td></tr>
+<tr><td>Privacy</td><td>Tryb streamera i jego automatyczne włączanie, gdy działa OBS.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="topic" id="shortcuts">
+<h3>Skróty klawiszowe</h3>
+<p>Naciśnij <kbd>⌘/</kbd> w Mulembe, żeby zobaczyć tę listę na jednej stronie.</p>
+<div class="table keys"><table>
+<thead><tr><th>Klawisze</th><th>Akcja</th></tr></thead>
+<tbody>
+<tr><td><kbd>⌘D</kbd> lub <kbd>⌘T</kbd></td><td>Nowy panel</td></tr>
+<tr><td><kbd>⌘W</kbd></td><td>Zamknij panel</td></tr>
+<tr><td><kbd>⇧⌘T</kbd></td><td>Przywróć zamknięty panel</td></tr>
+<tr><td><kbd>⇧⌘R</kbd></td><td>Zmień nazwę panelu</td></tr>
+<tr><td><kbd>⌘I</kbd></td><td>Ustawienia panelu</td></tr>
+<tr><td><kbd>⌘1</kbd> … <kbd>⌘9</kbd></td><td>Przejdź do panelu o danym numerze</td></tr>
+<tr><td><kbd>⌘]</kbd> <kbd>⌘[</kbd></td><td>Następny lub poprzedni panel</td></tr>
+<tr><td><kbd>⌥⌘</kbd> + strzałka</td><td>Wybierz panel w tym kierunku</td></tr>
+<tr><td><kbd>⌃⌘</kbd> + strzałka</td><td>Przenieś panel w tym kierunku</td></tr>
+<tr><td><kbd>⇧⌘↩</kbd></td><td>Powiększ panel i wróć</td></tr>
+<tr><td><kbd>⌘O</kbd></td><td>Przegląd agentów</td></tr>
+<tr><td><kbd>⌘J</kbd></td><td>Znajdź panel</td></tr>
+<tr><td><kbd>⌘P</kbd></td><td>Otwórz projekt</td></tr>
+<tr><td><kbd>⌥⌘B</kbd></td><td>Nowy panel na własnej gałęzi</td></tr>
+<tr><td><kbd>⌥⌘S</kbd></td><td>Zapisz jako profil</td></tr>
+<tr><td><kbd>⌘E</kbd></td><td>Napisz prompt</td></tr>
+<tr><td>Przytrzymaj <kbd>⌃</kbd></td><td>Mów do wybranego panelu</td></tr>
+<tr><td><kbd>⇧⌘D</kbd></td><td>Dyktuj</td></tr>
+<tr><td><kbd>⇧⌘B</kbd></td><td>btw · boczny czat</td></tr>
+<tr><td><kbd>⌥⌘I</kbd></td><td>Pisz we wszystkich panelach</td></tr>
+<tr><td><kbd>⇧⌘P</kbd></td><td>Podgląd</td></tr>
+<tr><td><kbd>⇧⌘N</kbd></td><td>Notatki</td></tr>
+<tr><td><kbd>⌘F</kbd> <kbd>⌘G</kbd> <kbd>⇧⌘G</kbd></td><td>Znajdź, następny, poprzedni</td></tr>
+<tr><td><kbd>⌘K</kbd></td><td>Wyczyść ekran</td></tr>
+<tr><td><kbd>⌘+</kbd> <kbd>⌘−</kbd> <kbd>⌘0</kbd></td><td>Rozmiar tekstu</td></tr>
+<tr><td><kbd>⌘N</kbd></td><td>Nowe okno</td></tr>
+<tr><td><kbd>⌥⌘N</kbd></td><td>Okno na każdym ekranie</td></tr>
+<tr><td><kbd>⇧⌘W</kbd></td><td>Zamknij okno</td></tr>
+<tr><td><kbd>⌥⌘0</kbd></td><td>Pokaż wszystkie okna</td></tr>
+<tr><td><kbd>⌃⌘F</kbd></td><td>Pełny ekran</td></tr>
+<tr><td><kbd>⌃⌘P</kbd></td><td>Tryb streamera</td></tr>
+<tr><td><kbd>⌘,</kbd></td><td>Ustawienia</td></tr>
+<tr><td><kbd>⇧⌘?</kbd></td><td>Samouczek</td></tr>
+<tr><td><kbd>⌘/</kbd></td><td>Skróty klawiszowe</td></tr>
+</tbody></table></div>
+<p>Mysz i gładzik: dwuklik w nagłówek powiększa panel, a przeciągnięcie nagłówka zamienia panele miejscami. Przeciągnij przegrodę, żeby zmienić rozmiar, albo kliknij ją dwukrotnie, żeby wyrównać rozmiary. Dwukrotne stuknięcie dwoma palcami albo uszczypnięcie powiększa panel. Upuszczone pliki wklejają swoje ścieżki.</p>
+</section>
+
+<section class="topic" id="files">
+<h3>Gdzie są zapisane dane</h3>
+<p>Wszystko to zwykłe pliki na twoim Macu. Usuń aplikację i te foldery, a nic nie zostanie.</p>
+<div class="table"><table>
+<thead><tr><th>Co</th><th>Gdzie</th></tr></thead>
+<tbody>
+<tr><td>Układ i ustawienia</td><td><code>~/.config/mulembe/config.json</code></td></tr>
+<tr><td>Kopie zapasowe układu</td><td><code>~/.config/mulembe/backups</code></td></tr>
+<tr><td>Dodatkowe konta Claude</td><td><code>~/.claude-accounts/&lt;name&gt;</code></td></tr>
+<tr><td>Notatki</td><td><code>~/Library/Application Support/Mulembe/Notes</code></td></tr>
+<tr><td>Kolejka</td><td><code>~/Library/Application Support/Mulembe/Turns</code></td></tr>
+<tr><td>Polecenie kolejki</td><td><code>~/.config/mulembe/bin/mulembe-turn</code></td></tr>
+<tr><td>Log debugowania</td><td><code>~/Library/Logs/Mulembe/debug.log</code></td></tr>
+</tbody></table></div>
+<p>Mulembe nigdy nigdzie nie wysyła twojego kodu, plików ani rozmów. O kilku rzeczach, które sprawdza online, przeczytasz w <a href="../privacy.html">polityce prywatności</a>.</p>
+</section>
+
+<section class="topic" id="license">
+<h3>Licencja, okres próbny i aktualizacje</h3>
+<ul>
+  <li><b>Okres próbny</b>: 14 dni ze wszystkimi funkcjami. Ikona na pasku menu pokazuje, ile dni zostało.</li>
+  <li><b>Subskrypcję</b> wykupisz w sekcji <a href="../#pricing">cennik</a>. Klucz licencyjny dostajesz e-mailem. Wklej go w <b>Mulembe › License…</b> i kliknij <b>Activate</b>. Klucz działa na maksymalnie 3 Macach. <b>Deactivate This Mac</b> zwalnia jedno miejsce.</li>
+  <li>Klucz jest sprawdzany mniej więcej raz w tygodniu i działa offline nawet do miesiąca.</li>
+  <li>Gdy kończy się okres próbny lub subskrypcja, okna przykrywa karta. Twoje panele działają pod nią dalej.</li>
+  <li><b>Aktualizacje</b>: Mulembe sprawdza je raz dziennie i instaluje jednym kliknięciem. <b>Mulembe › Check for Updates…</b> sprawdza od razu. Zobacz, <a href="../changelog.html">co nowego</a>.</li>
+</ul>
+</section>
+
+<section class="topic" id="help">
+<h3>Pomoc</h3>
+<ul>
+  <li><b>Help › Mulembe Tutorial</b> (<kbd>⇧⌘?</kbd>) i <b>Help › Pane Tour</b> pokazują samouczki jeszcze raz.</li>
+  <li>Najedź kursorem na cokolwiek w nagłówku, a podpowiedź powie, do czego to służy.</li>
+  <li>Coś nie działa albo masz pytanie, na które ta strona nie odpowiada? Napisz na <a href="mailto:mulembeapp@icloud.com">mulembeapp@icloud.com</a>.</li>
+</ul>
+</section>
+</div>
+</article>
+</div>
+
+<footer class="bottom">
+  <div class="wrap">
+    <span>© 2026 Mulembe</span>
+    <span class="spacer"></span>
+    <a href="guide.html">Przewodnik</a>
+    <a href="../install.html">Instalacja</a>
+    <a href="../changelog.html">Nowości</a>
+    <a href="../privacy.html">Prywatność</a>
+    <a href="../terms.html">Regulamin</a>
+    <a href="../refunds.html">Zwroty</a>
+    <a href="mailto:mulembeapp@icloud.com">mulembeapp@icloud.com</a>
+  </div>
+</footer>
+<script>
+  // Spis treści: zamknięty na telefonie, a sekcja, którą czytasz, jest zaznaczona.
+  (function () {
+    var toc = document.querySelector('.guide .toc');
+    if (window.matchMedia('(max-width: 920px)').matches) toc.open = false;
+    toc.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A' && window.matchMedia('(max-width: 920px)').matches) toc.open = false;
+    });
+    var links = {};
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+    var current = null;
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var link = links[entry.target.id];
+        if (!link || link === current) return;
+        if (current) current.classList.remove('here');
+        link.classList.add('here');
+        current = link;
+        if (!window.matchMedia('(max-width: 920px)').matches) { var top = link.offsetTop - toc.offsetTop, box = toc.clientHeight; if (top < toc.scrollTop || top > toc.scrollTop + box - 40) toc.scrollTop = top - box / 3; }
+      });
+    }, { rootMargin: '-80px 0px -70% 0px' });
+    document.querySelectorAll('.guide section.topic').forEach(function (s) { seen.observe(s); });
+  })();
+</script>
+</body>
+</html>
