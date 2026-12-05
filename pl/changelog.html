@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nowości w Mulembe: każde wydanie, od najnowszego.">
+  <title>Nowości · Mulembe</title>
+  <link rel="canonical" href="https://mulembe-app.github.io/pl/changelog.html">
+  <link rel="alternate" hreflang="en" href="https://mulembe-app.github.io/changelog.html">
+  <link rel="alternate" hreflang="pl" href="https://mulembe-app.github.io/pl/changelog.html">
+  <link rel="alternate" hreflang="x-default" href="https://mulembe-app.github.io/changelog.html">
+  <link rel="icon" href="../assets/favicon.png">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mulembe">
+  <meta property="og:title" content="Nowości w Mulembe">
+  <meta property="og:description" content="Nowości w Mulembe: każde wydanie, od najnowszego.">
+  <meta property="og:url" content="https://mulembe-app.github.io/pl/changelog.html">
+  <meta property="og:image" content="https://mulembe-app.github.io/assets/og-preview.jpg?v=2">
+  <meta property="og:image:secure_url" content="https://mulembe-app.github.io/assets/og-preview.jpg?v=2">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mulembe: wszyscy twoi agenci AI obok siebie. Spokojny, natywny terminal na Maca dla Claude Code i Codex.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nowości w Mulembe">
+  <meta name="twitter:description" content="Spokojny, natywny terminal na Maca dla Claude Code i Codex. 14 dni za darmo, potem od $2.99 miesięcznie.">
+  <meta name="twitter:image" content="https://mulembe-app.github.io/assets/og-preview.jpg?v=2">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="../assets/icon-88.png" width="30" height="30" alt="">Mulembe</a>
+    <nav class="links">
+      <a href="./#features">Funkcje</a>
+      <a href="./#pricing">Cennik</a>
+      <a href="./#faq">Pytania</a>
+      <a href="guide.html">Przewodnik</a>
+      <a href="install.html">Instalacja</a>
+      <a class="lang" href="../changelog.html" hreflang="en" lang="en" title="English" aria-label="English"><img src="../assets/flag-pl.svg" width="24" height="16" alt=""></a>
+      <a class="button small" href="../download/Mulembe.dmg">Pobierz</a>
+    </nav>
+    <details class="menu">
+      <summary aria-label="Menu"><span class="bars" aria-hidden="true"></span></summary>
+      <nav class="menu-links">
+        <a onclick="this.closest('details').open = false" href="./#features">Funkcje</a>
+        <a onclick="this.closest('details').open = false" href="./#pricing">Cennik</a>
+        <a onclick="this.closest('details').open = false" href="./#faq">Pytania</a>
+        <a onclick="this.closest('details').open = false" href="guide.html">Przewodnik</a>
+        <a onclick="this.closest('details').open = false" href="install.html">Instalacja</a>
+        <a class="lang-row" href="../changelog.html" hreflang="en" lang="en"><img src="../assets/flag-gb.svg" width="24" height="16" alt="">English</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main class="page changelog">
+<h1>Nowości</h1>
+<p class="lead">Każde wydanie Mulembe, od najnowszego. Mulembe aktualizuje się samo, więc zawsze masz najnowszą wersję.</p>
+<section class="release" id="v1.2.0">
+  <h2>Mulembe 1.2.0</h2>
+  <time datetime="2026-12-04">4 grudnia 2026</time>
+  <ul>
+    <li>Fazy automatyczne mogą realizować plan jako kilka ścieżek naraz. Każda ścieżka pracuje we własnym git worktree obok projektu, uruchamia swoje fazy jedna po drugiej i po zakończeniu fazy scala jej pracę z main.</li>
+    <li>Ty decydujesz, ile ścieżek działa naraz. Pozostałe czekają, a każda rusza, gdy jedna z działających ścieżek się skończy albo gdy uruchomisz ją z menu.</li>
+    <li>Fazy czekają na swoją kolej z tym, co obciąża Maca. Buildy i testy czekają na wolne miejsce, z symulatorów korzysta jedna faza naraz, a faza, która mierzy szybkość, może mieć Maca tylko dla siebie. Status panelu pokazuje, czy panel ma symulator, czeka na niego, czeka na build, czy buduje.</li>
+    <li>Limity dla faz, które dzielą Maca, są w Settings › Claude i w menu faz. Przy każdym jest wybór zalecany dla rdzeni i pamięci twojego Maca, a gdy Macowi brakuje pamięci, buildy idą po jednym.</li>
+    <li>Plan wskazuje ścieżki, które potrzebują symulatora. Działa ich tylko tyle, ile faz może naraz korzystać z symulatorów, a na ich miejsce ruszają ścieżki, które tylko piszą kod.</li>
+    <li>Fazy dostają polecenie, by w trakcie pracy testować tylko to, co zmieniają, i uruchomić wszystkie testy przed commitem. Możesz to wyłączyć.</li>
+    <li>Plakietka symulatora ostrzega, gdy faza uruchamia więcej symulatorów, niż wolno, albo używa symulatora poza swoją kolejką.</li>
+    <li>Plakietka postępu w nagłówku panelu pokazuje, jak daleko są fazy, na przykład 12/37 done. Kliknij ją, by zobaczyć, które ścieżki działają, gdzie jest każda z nich i jakie ma fazy po kolei. Każde uruchomienie faz ma własny licznik.</li>
+    <li>Zmień model i effort kolejnych faz w trakcie ich działania, przez Models and Effort for Next Phases.</li>
+    <li>Fazy zachowują nazwy nadane w planie, więc krok podzielony na 2a i 2b uruchamia obie części, a każda ma własny model i effort.</li>
+    <li>Fazy uruchamiają najnowszy model Fable, Opus lub Sonnet zamiast stałej wersji.</li>
+    <li>Faza, której nie udało się uruchomić, może ruszyć ponownie z tym samym modelem i effort, z menu kontekstowego przycisku Next Phase. Polecenie startu nie ginie już, gdy powłoka jest zajęta.</li>
+    <li>Fazy przetrwają limity zużycia i czekanie. Faza przekazana dalej przed limitem nie wykona się drugi raz po resecie, prompt, który już dotarł, nie zostanie wklejony ponownie, a faza, która musi czekać, uruchomi następną później.</li>
+    <li>Faza dodana do planu w trakcie jego działania albo wcześniej pominięta uruchamia się, nie zakłócając reszty. Nowy panel fazy otwiera się tuż za panelem, po którym następuje.</li>
+    <li>Panele Claude i Codex pokazują swój status nad polem wiadomości: Working, Needs your attention, Safe to close albo Keep open: waiting.</li>
+    <li>Panele faz mogą zamykać się same, gdy mają status Safe to close (Settings › Claude, domyślnie wyłączone). Panel główny, panel, w którym jesteś, i ostatni panel uruchomienia zostają otwarte, a ⇧⌘T przywraca zamknięty panel.</li>
+    <li>Oznacz panel jako panel główny w jego ustawieniach. Nigdy nie pokazuje Safe to close, a przed jego zamknięciem Mulembe pyta.</li>
+    <li>Codex: dodaj konto ChatGPT w Settings › Accounts, a jego panele uruchomią Codex. Panele Codex pokazują pracę, pytania i zakończenie, po restarcie zachowują własną rozmowę, parkują się jak panele Claude, uruchamiają fazy automatyczne i informują, gdy Codex czeka albo prosi o zgodę.</li>
+    <li>Panele Codex mają stopkę, linię statusu i przypięty prompt od Mulembe.</li>
+    <li>Wczesna wersja natywnych paneli Codex, domyślnie wyłączona. Włączysz je w Settings › Accounts.</li>
+    <li>Antigravity CLI: dodaj swoje konto Google, a jego panele uruchomią Antigravity, z alertami i linią statusu.</li>
+    <li>Konta można wylogować i usunąć w Settings › Accounts.</li>
+    <li>Terminal only na karcie nowego panelu (⌘D) otwiera ten sam folder tylko z powłoką i tak zostaje także po restarcie.</li>
+    <li>Zaparkowane panele trafiają do folderów. Przeciągnij zaparkowaną kartę na folder albo inną kartę, przeciągaj foldery, by ustawić ich kolejność, a otwarty panel przeciągnij za nagłówek na folder, by go tam zaparkować.</li>
+    <li>Find Pane (⌘J) znajduje panel po nazwie, folderze, projekcie albo zadaniu.</li>
+    <li>Upuść przeciągany panel na lewą lub prawą stronę innego panelu, by go tam umieścić.</li>
+    <li>Zaparkowanie panelu zatrzymuje Dockera jego projektu, a przywrócenie panelu uruchamia ponownie to, co parkowanie zatrzymało. Zaparkowany Claude zamyka się, gdy jest bezczynny, i wraca ze swoją rozmową. Zaparkować można też powiększony panel.</li>
+    <li>Panele Claude wracają z własną rozmową po restarcie Maca, także gdy kilka paneli dzieli jeden folder.</li>
+    <li>Quit Other Apps While the Lid Is Closed (Settings › Power): gdy zamykasz pokrywę, a agent pracuje, inne aplikacje się zamykają i otwierają ponownie razem z pokrywą. Aplikacje z niezapisanymi zmianami zostają.</li>
+    <li>Show in Device Hub otwiera okno symulatora w Xcode 27. Symulatory działają dalej, dopóki korzysta z nich jakiś program.</li>
+    <li>Kontenery Dockera uruchomione przez programy panelu pokazują się na jego plakietce 🐳 z przyciskiem Stop.</li>
+    <li>Lokalny serwer pokazuje się na panelu folderu, który serwuje.</li>
+    <li>W polu wiadomości Claude zaznaczaj ⇧← ⇧→ po znaku i ⇧⌥← ⇧⌥→ po słowie, jak w Notatkach. ⌘A zaznacza całą wiadomość po długim wklejeniu, a ⌫ usuwa ją razem z wklejonym tekstem i obrazkami.</li>
+    <li>Zaznaczanie tekstu znów działa w panelach powłoki: przeciągnij, by zaznaczyć i skopiować. Przeciąganie z ⌥ lub ⇧ zaznacza tam, gdzie Claude przejmuje mysz.</li>
+    <li>⌘V wkleja obrazek, gdy w schowku jest tylko obrazek. Kliknięcie w panel powłoki nie opróżnia już schowka, a ⌘C bez zaznaczenia go nie zmienia.</li>
+    <li>Kliknięte nazwy plików są wyszukiwane obok projektu i w całym folderze domowym, także nazwy ze spacjami.</li>
+    <li>Mulembe zużywa około jednej czwartej procesora w porównaniu z wcześniejszą wersją. Przy 23 panelach to spadek z 31% rdzenia do 8%.</li>
+    <li>Pamięć Mulembe nie rośnie już o około 230 MB dziennie.</li>
+    <li>Przy wielu otwartych panelach Mulembe nie wyczerpuje już limitu otwartych plików, przez który panele traciły status.</li>
+    <li>Liczniki gita w nagłówkach paneli już się nie zawieszają.</li>
+    <li>Tekst w tabelach trafia w swoje kolumny i nie wchodzi już na obramowania.</li>
+    <li>Po restarcie Mulembe zawsze wraca. Zaparkowane karty od razu dopasowują się do nowej szerokości okna.</li>
+    <li>Aktualizacje Claude Code nie restartują już sesji Claude, która na coś czeka albo ma pracę w tle.</li>
+    <li>Program wstrzymany przez Ctrl-Z nie jest już liczony jako to, co działa w panelu.</li>
+    <li>Poprawki bezpieczeństwa po audycie: nazwy folderów nie mogą uruchamiać poleceń, wklejony tekst traci znaki sterujące, Show Changes pyta przed otwarciem pliku, który uruchamia kod, a ukryte linki pokazują swój adres.</li>
+    <li>Wiele innych poprawek niezawodności, szybkości i czasu pracy na baterii.</li>
+  </ul>
+</section>
+<section class="release" id="v1.1.0">
+  <h2>Mulembe 1.1.0</h2>
+  <time datetime="2026-10-26">26 października 2026</time>
+  <ul>
+    <li>Plany od $2.99 miesięcznie: Personal dla ciebie, Team z miejscem dla każdej osoby. Subscribe otwiera plany na stronie.</li>
+    <li>Next Phase: jedno kliknięcie prosi Claude o prompt następnej fazy i uruchamia ją w nowym panelu obok tego, z modelem i effort, które wskaże. Fazy mogą też działać automatycznie, jedna po drugiej, a każda commituje własną pracę.</li>
+    <li>Panele faz są numerowane według panelu, z którego pochodzą (5-1, 5-2), a Close Sub-Panes zamyka je wszystkie naraz.</li>
+    <li>Kliknij [Image #N], by zobaczyć wklejony zrzut ekranu. Zsuń palce na gładziku albo naciśnij Control + i Control −, by powiększyć.</li>
+    <li>Kopiowanie z panelu daje pełny tekst długiego wklejenia zamiast [Pasted text #1].</li>
+    <li>Zatrzymaj lokalny serwer z jego plakietki 🌐. Serwery zostawione przez zakończone sesje zatrzymują się, gdy nic z nich już nie korzysta, tak jak Docker projektu, który opuszczasz.</li>
+    <li>Plakietka 📱 pokazuje aplikację twojego projektu w symulatorze iOS, a symulatory zostawione przez agentów wyłączają się same.</li>
+    <li>Zaparkowane panele zwalniają pamięć Claude i po powrocie podejmują tę samą rozmowę. Możesz też pracować dalej z zamkniętą pokrywą.</li>
+    <li>W polu wiadomości Claude ⌘A oraz ⌘⇧ ze strzałkami zaznaczają wiadomość jak w Notatkach, a ⌘Z przywraca usunięty tekst.</li>
+    <li>Okno wyboru folderu mieści się w małych panelach, a ikona na pasku menu wraca po zmianach ekranów.</li>
+    <li>Wiele poprawek niezawodności, szybkości i czasu pracy na baterii.</li>
+  </ul>
+</section>
+<section class="release" id="v1.0.5">
+  <h2>Mulembe 1.0.5</h2>
+  <time datetime="2026-10-18">18 października 2026</time>
+  <ul>
+    <li>Notaryzowane przez Apple: Mulembe otwiera się teraz bez ostrzeżenia o bezpieczeństwie.</li>
+    <li>Dba o aktualność Claude Code: po instalacji nowej wersji każdy Claude, który czeka na ciebie, restartuje się na niej w tej samej rozmowie. Notka na panelu pozwala to zatrzymać.</li>
+    <li>Update Idle Claudes w menu ikony na pasku menu instaluje najnowszy Claude Code i restartuje wolne sesje Claude.</li>
+    <li>Kliknij nazwę pliku w panelu, by pokazać go w Finderze.</li>
+    <li>Naciśnij ⌘C bez zaznaczenia, by skopiować całą wiadomość, którą piszesz do Claude.</li>
+    <li>Opcjonalna godzina przy każdej odpowiedzi Claude (Settings → Claude).</li>
+    <li>Proponuje zatrzymanie Dockera projektu, gdy parkujesz jego panel albo zostawiasz go na dwie godziny.</li>
+    <li>Przyciski w nagłówku panelu działają za pierwszym kliknięciem, a Mulembe nigdy nie pisze do Claude, gdy masz szkic albo otwarte jest pytanie.</li>
+    <li>Wiele poprawek niezawodności, szybkości i czasu pracy na baterii.</li>
+  </ul>
+</section>
+<section class="release" id="v1.0.4">
+  <h2>Mulembe 1.0.4</h2>
+  <time datetime="2026-10-09">9 października 2026</time>
+  <ul>
+    <li>Przełącz wszystkie panele naraz na inne konto (plakietka konta → Switch All Panes To).</li>
+    <li>Bezpieczniejsze linki: zwykłym kliknięciem otwierają się tylko linki do stron i poczty, wszystko inne najpierw pyta. Programy nie mogą już pisać do twojego schowka.</li>
+    <li>Plik ustawień nigdy nie zostanie nadpisany, jeśli nie da się go odczytać, i jest zapisywany bezpiecznie.</li>
+    <li>Type in All Panes przekazuje tylko to, co piszesz. Przełączanie profili nie przenosi już paneli do starego profilu.</li>
+    <li>Mniej pracy w bezczynności: rzadsze odczyty ekranu, wolniejsze skanowanie portów i Dockera w tle.</li>
+    <li>Karta limitu zużycia mieści się w wąskich panelach. Shift+Return robi nową linię tylko w Claude i Codex.</li>
+  </ul>
+</section>
+<section class="release" id="v1.0.3">
+  <h2>Mulembe 1.0.3</h2>
+  <time datetime="2026-10-06">6 października 2026</time>
+  <ul>
+    <li>Nowy samouczek z obrazkami i Pane Tour, który wskazuje każdą ikonę w nagłówku panelu (Help → Pane Tour).</li>
+    <li>Wybierz mikrofon do dyktowania, na przykład wbudowany w MacBooka, gdy masz podłączone AirPods (Settings → Mouse &amp; Voice).</li>
+    <li>Karta limitu zużycia: mówi, który limit został osiągnięty i kiedy się resetuje, z osobnym przyciskiem Continue at reset. Dismiss naprawdę go anuluje.</li>
+  </ul>
+</section>
+<section class="release" id="v1.0.2">
+  <h2>Mulembe 1.0.2</h2>
+  <time datetime="2026-10-05">5 października 2026</time>
+  <ul>
+    <li>Wybierz kolor dla każdego konta. Konta nigdy nie dostają tego samego koloru, także w Night Shift.</li>
+    <li>Dodatkowe konta Claude też pokazują zużycie i kontekst w swojej linii statusu.</li>
+    <li>Zaparkowane panele, które się nie mieszczą, pokazują się jako "+N more", z listą do ich przywrócenia.</li>
+    <li>Koniec z fałszywym ostrzeżeniem "hit its limit" po kontynuowaniu rozmowy na innym koncie.</li>
+    <li>Keep the Screen On Too, teraz także w menu Keep Mac Awake na pasku menu.</li>
+    <li>Show Mulembe pojawia się na pasku menu tylko wtedy, gdy jakieś okno jest ukryte.</li>
+  </ul>
+</section>
+<section class="release" id="v1.0.1">
+  <h2>Mulembe 1.0.1</h2>
+  <time datetime="2026-10-05">5 października 2026</time>
+  <ul>
+    <li>Wszystko jest wbudowane, nic nie trzeba instalować: twoi agenci działają dalej, gdy Mulembe się restartuje albo aktualizuje.</li>
+    <li>Agenci działają dalej nawet po awarii Mulembe.</li>
+    <li>Naprawiono awarię przy uruchamianiu dyktowania.</li>
+    <li>Dyktowanie działa ze słuchawkami AirPods i innymi zestawami, które zmieniają tryb, gdy mówisz.</li>
+  </ul>
+</section>
+<section class="release" id="v1.0.0">
+  <h2>Mulembe 1.0.0</h2>
+  <time datetime="2026-10-05">5 października 2026</time>
+  <ul>
+    <li>Pierwsze wydanie Mulembe: wszyscy twoi agenci AI do programowania obok siebie, w jednym spokojnym oknie.</li>
+  </ul>
+</section>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <span>© 2026 Mulembe</span>
+    <span class="spacer"></span>
+    <a href="guide.html">Przewodnik</a>
+    <a href="install.html">Instalacja</a>
+    <a href="changelog.html">Nowości</a>
+    <a href="privacy.html">Prywatność</a>
+    <a href="terms.html">Regulamin</a>
+    <a href="refunds.html">Zwroty</a>
+    <a href="mailto:mulembeapp@icloud.com">mulembeapp@icloud.com</a>
+  </div>
+</footer>
+</body>
+</html>

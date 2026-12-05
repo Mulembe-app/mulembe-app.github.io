@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mulembe: wszyscy twoi agenci AI do kodowania obok siebie, na twoim Macu</title>
+  <meta name="description" content="Mulembe to spokojny, natywny terminal na Maca dla Claude Code, Codexa i każdego agenta, który działa w terminalu. Twoi agenci pracują obok siebie i nigdy nie stają: ani po awarii, ani po restarcie, ani na limicie zużycia. 14 dni za darmo, potem od $2.99 miesięcznie.">
+  <meta name="google-site-verification" content="awgSpBVwiy73n4SWK_MEB2o4UoAEffG2brTuxusj59I" />
+  <link rel="canonical" href="https://mulembe-app.github.io/pl/">
+  <link rel="alternate" hreflang="en" href="https://mulembe-app.github.io/">
+  <link rel="alternate" hreflang="pl" href="https://mulembe-app.github.io/pl/">
+  <link rel="alternate" hreflang="x-default" href="https://mulembe-app.github.io/">
+  <link rel="icon" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mulembe">
+  <meta property="og:title" content="Mulembe: wszyscy twoi agenci AI obok siebie">
+  <meta property="og:description" content="Spokojny, natywny terminal na Maca dla Claude Code i Codexa. 14 dni za darmo, potem od $2.99 miesięcznie.">
+  <meta property="og:url" content="https://mulembe-app.github.io/pl/">
+  <meta property="og:image" content="https://mulembe-app.github.io/assets/og-preview.jpg?v=2">
+  <meta property="og:image:secure_url" content="https://mulembe-app.github.io/assets/og-preview.jpg?v=2">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mulembe: wszyscy twoi agenci AI obok siebie. Spokojny, natywny terminal na Maca dla Claude Code i Codexa.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mulembe: wszyscy twoi agenci AI obok siebie">
+  <meta name="twitter:description" content="Spokojny, natywny terminal na Maca dla Claude Code i Codexa. 14 dni za darmo, potem od $2.99 miesięcznie.">
+  <meta name="twitter:image" content="https://mulembe-app.github.io/assets/og-preview.jpg?v=2">
+  <link rel="preload" as="image" type="image/webp" imagesrcset="../assets/app-800.webp 800w, ../assets/app-1600.webp 1600w, ../assets/app-2400.webp 2400w" imagesizes="(max-width: 1168px) calc(100vw - 48px), 1120px" fetchpriority="high">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://mulembe-app.github.io/#organization", "name": "Mulembe", "url": "https://mulembe-app.github.io/", "logo": "https://mulembe-app.github.io/assets/icon.png", "sameAs": ["https://github.com/mulembe-app"]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Mulembe", "url": "https://mulembe-app.github.io/", "publisher": {"@id": "https://mulembe-app.github.io/#organization"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Mulembe", "operatingSystem": "macOS 13 lub nowszy", "applicationCategory": "DeveloperApplication", "description": "Mulembe to spokojny, natywny terminal na Maca, w którym agenci AI do kodowania, tacy jak Claude Code i Codex, pracują obok siebie: widzisz, kto pracuje, a kto cię potrzebuje, pracujesz dalej mimo limitów zużycia, mówisz zamiast pisać i przeglądasz zmiany. 14 dni za darmo.", "url": "https://mulembe-app.github.io/", "downloadUrl": "https://mulembe-app.github.io/download/Mulembe.dmg", "image": "https://mulembe-app.github.io/assets/og-preview.jpg?v=2", "screenshot": "https://mulembe-app.github.io/assets/app.jpg", "publisher": {"@id": "https://mulembe-app.github.io/#organization"}, "softwareVersion": "1.2.0", "offers": [{"@type": "Offer", "name": "Personal", "price": "2.99", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "2.99", "priceCurrency": "USD", "billingDuration": "P1M", "unitCode": "MON"}, "url": "https://buy.polar.sh/polar_cl_j1NSCHEmMLJIsqXhncHn5I5Put7iufAb4Y8u10t20gW"}, {"@type": "Offer", "name": "Team", "price": "4.99", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "4.99", "priceCurrency": "USD", "billingDuration": "P1M", "unitCode": "MON", "unitText": "za stanowisko"}, "url": "https://buy.polar.sh/polar_cl_y8GOIpbQsggKqsuIQSVuuxRhFjFhiICpFkUSb2SRgUk", "description": "$4.99 za stanowisko miesięcznie, $3.99 od 21. stanowiska, $2.99 od 51."}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Z jakimi agentami działa?", "acceptedAnswer": {"@type": "Answer", "text": "Każda funkcja Mulembe działa z Claude Code, a Codex i Antigravity CLI dostają prawie wszystkie. Działa też każdy inny agent, który działa w terminalu, np. Gemini CLI, GitHub Copilot CLI, Cursor Agent, Aider czy OpenCode, z tym, co najważniejsze: panelami, sesjami odpornymi na awarie, dyktowaniem, gitem i panelem zmian. Zobacz „Działa z twoimi agentami”."}}, {"@type": "Question", "name": "Na jakich Macach działa?", "acceptedAnswer": {"@type": "Answer", "text": "Na każdym Macu z macOS 13 Ventura lub nowszym."}}, {"@type": "Question", "name": "Czy potrzebuję czegoś jeszcze?", "acceptedAnswer": {"@type": "Answer", "text": "Tylko Claude Code (albo Codexa). Wszystko, czego Mulembe potrzebuje, jest wbudowane, także tmux, dzięki któremu agenci pracują dalej, gdy Mulembe się restartuje albo aktualizuje."}}, {"@type": "Question", "name": "Czy zbiera jakieś dane?", "acceptedAnswer": {"@type": "Answer", "text": "Nie. Mulembe nie ma analityki ani śledzenia. Łączy się z internetem tylko po to, żeby sprawdzić klucz licencyjny, poszukać aktualizacji i aktualizować Claude Code jego własnym aktualizatorem. Na macOS 26 mowa jest rozpoznawana na twoim Macu. Na macOS od 13 do 15 oraz w językach, których twój Mac nie obsłuży sam, robi to usługa rozpoznawania mowy Apple. Zobacz politykę prywatności."}}, {"@type": "Question", "name": "Co się dzieje, gdy kończy się okres próbny?", "acceptedAnswer": {"@type": "Answer", "text": "Mulembe prosi o wykupienie subskrypcji albo wpisanie klucza licencyjnego, zanim będzie można w nim dalej pracować. Twoje sesje działają w tym czasie w tle, więc po aktywacji wszystko jest dokładnie tam, gdzie było."}}, {"@type": "Question", "name": "Jak zrezygnować?", "acceptedAnswer": {"@type": "Answer", "text": "W każdej chwili, w portalu klienta Polar, do którego link jest w potwierdzeniu płatności. Mulembe działa do końca opłaconego miesiąca, a kolejna opłata nie zostanie pobrana."}}, {"@type": "Question", "name": "Czy mój zespół może z niego korzystać?", "acceptedAnswer": {"@type": "Answer", "text": "Tak. Plan Team kosztuje $4.99 za stanowisko miesięcznie, $3.99 od 21. stanowiska i $2.99 od 51., wszystko na jednym rachunku, a każda osoba dostaje własny klucz licencyjny. Dla większej firmy: napisz do nas."}}, {"@type": "Question", "name": "Jak przenieść licencję na nowego Maca?", "acceptedAnswer": {"@type": "Answer", "text": "Na starym Macu otwórz Mulembe → License i kliknij Deactivate This Mac. Swoimi Macami możesz też zarządzać w portalu klienta Polar, do którego link jest w potwierdzeniu płatności."}}, {"@type": "Question", "name": "Czy mogę dostać zwrot pieniędzy?", "acceptedAnswer": {"@type": "Answer", "text": "Tak. Napisz do nas w ciągu 14 dni od pierwszej płatności, a zwrócimy całą kwotę. Zobacz zasady zwrotów."}}, {"@type": "Question", "name": "Czy otwieranie Mulembe jest bezpieczne?", "acceptedAnswer": {"@type": "Answer", "text": "Tak. Aplikacja jest podpisana certyfikatem Apple Developer ID i notaryzowana przez Apple, które sprawdza ją pod kątem złośliwego oprogramowania, więc macOS otwiera ją jak każdą inną pobraną aplikację. Instalacja zajmuje minutę."}}]}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="../assets/icon-88.png" width="30" height="30" alt="">Mulembe</a>
+    <nav class="links">
+      <a href="#why">Dlaczego</a>
+      <a href="#features">Funkcje</a>
+      <a href="#pricing">Cennik</a>
+      <a href="#faq">Pytania</a>
+      <a href="guide.html">Przewodnik</a>
+      <a class="lang" href="../" hreflang="en" lang="en" title="English" aria-label="English"><img src="../assets/flag-pl.svg" width="24" height="16" alt=""></a>
+      <a class="button small" href="../download/Mulembe.dmg">Pobierz</a>
+    </nav>
+    <details class="menu">
+      <summary aria-label="Menu"><span class="bars" aria-hidden="true"></span></summary>
+      <nav class="menu-links">
+        <a onclick="this.closest('details').open = false" href="#why">Dlaczego</a>
+        <a onclick="this.closest('details').open = false" href="#features">Funkcje</a>
+        <a onclick="this.closest('details').open = false" href="#pricing">Cennik</a>
+        <a onclick="this.closest('details').open = false" href="#faq">Pytania</a>
+        <a onclick="this.closest('details').open = false" href="guide.html">Przewodnik</a>
+        <a onclick="this.closest('details').open = false" href="install.html">Instalacja</a>
+        <a class="lang-row" href="../" hreflang="en" lang="en"><img src="../assets/flag-gb.svg" width="24" height="16" alt="">English</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <h1>Wszyscy twoi agenci AI, obok siebie.</h1>
+    <p class="lead">Mulembe to spokojny, natywny terminal na Maca dla Claude Code i Codexa. Widzisz, kto pracuje, kto cię potrzebuje i co się zmieniło, wszystko w jednym oknie.</p>
+    <div class="actions">
+      <a class="button" href="../download/Mulembe.dmg">Pobierz wersję próbną</a>
+      <a class="button ghost" href="#pricing">Od $2.99 miesięcznie</a>
+    </div>
+    <div class="meta">Wersja <a href="changelog.html">1.2.0</a> · 14 dni za darmo · macOS 13 Ventura lub nowszy · <a href="install.html">Jak zainstalować</a></div>
+    <div class="shot"><picture><source type="image/webp" srcset="../assets/app-800.webp 800w, ../assets/app-1600.webp 1600w, ../assets/app-2400.webp 2400w" sizes="(max-width: 1168px) calc(100vw - 48px), 1120px"><img src="../assets/app.jpg" width="1600" height="900" alt="Mulembe z czterema sesjami Claude Code obok siebie: jedna pracuje, jedna zadaje pytanie, jedna uruchamia agenta design-critic, jedna skończyła. W nagłówkach ich porty i kontenery Dockera." fetchpriority="high" decoding="async"></picture></div>
+  </div>
+
+  <!-- WHY: what it does for you -->
+  <section id="why">
+    <div class="wrap split simul">
+      <div>
+        <h2>Rób więcej naraz.</h2>
+        <p class="intro">Jeden agent naraz to ciągłe czekanie. Dziesięciu agentów w dziesięciu oknach terminala to ciągłe sprawdzanie, który z nich stanął.</p>
+        <div class="points">
+          <div><h3>Uruchom wszystkich.</h3><p>Każdy agent dostaje własny panel w jednym oknie, więc możesz rozdać tyle pracy, ile masz.</p></div>
+          <div><h3>Przestań sprawdzać.</h3><p>Panel, który cię potrzebuje, robi się pomarańczowy i daje znać dźwiękiem. Podnosisz wzrok dopiero wtedy.</p></div>
+          <div><h3>Nic nie trać.</h3><p>Awarie, restarty i limity zużycia nie przerywają pracy. Agenci działają dalej sami.</p></div>
+          <div><h3>Zachowaj spokój.</h3><p>Mulembe znaczy <i>pokój</i> w języku luhya z zachodniej Kenii. Przy dziesięciu agentach w pracy właśnie o to chodzi.</p></div>
+        </div>
+      </div>
+      <figure class="photo">
+        <img src="../assets/simul-1920.webp" srcset="../assets/simul-800.webp 800w, ../assets/simul-1920.webp 1400w" sizes="(max-width: 860px) calc(100vw - 48px), 600px" width="1400" height="1068" alt="Ośmioletni Samuel Reshevsky w marynarskim ubranku stoi przy rzędzie stołów i gra w szachy jednocześnie z kilkoma dorosłymi mężczyznami." loading="lazy" decoding="async">
+        <figcaption>To działa jak symultana. W 1920 roku ośmioletni Samuel Reshevsky grał we Francji naraz z całym rzędem mistrzów: idź wzdłuż rzędu i zatrzymuj się tylko tam, gdzie czeka ruch.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="apart">
+    <div class="wrap">
+      <h2>Wielu agentów. Jedno spokojne okno.</h2>
+      <p class="intro">Wiele aplikacji pokazuje wielu agentów naraz. Mulembe dba o to, żeby nie stawali.</p>
+      <div class="points four">
+        <div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4.5h-4.5"/><path d="M12 8v4l2.5 2"/></svg><h3>Awarie ich nie zatrzymują.</h3><p>Zamknij Mulembe, zaktualizuj go, niech nawet się wysypie: każdy agent pracuje dalej. Po restarcie Maca każda rozmowa wraca.</p></div>
+        <div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10M7 21h10"/><path d="M8 3v2.5a4 4 0 0 0 1.6 3.2L12 12l2.4-3.3A4 4 0 0 0 16 5.5V3"/><path d="M8 21v-2.5a4 4 0 0 1 1.6-3.2L12 12l2.4 3.3a4 4 0 0 1 1.6 3.2V21"/></svg><h3>Limity nie kończą dnia pracy.</h3><p>Gdy limit się odnowi, Mulembe wznawia pracę tam, gdzie Claude przerwał. Możesz też przenieść rozmowę na inne konto i działać dalej.</p></div>
+        <div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.6 14.4A4.5 4.5 0 0 1 21 19"/></svg><h3>Wszystkie konta naraz.</h3><p>Kilka kont Claude i ChatGPT obok siebie, jedno na panel, każde z zużyciem widocznym od razu.</p></div>
+        <div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><h3>Pracują, gdy cię nie ma.</h3><p>Mac nie zasypia, gdy agenci pracują, i usypia, gdy skończą. Zaglądaj do nich z telefonu przez Remote Control.</p></div>
+      </div>
+      <div class="how">
+        <h3>Jak to działa</h3>
+        <ol>
+          <li><b>Otwórz panel na każde zadanie.</b> Jeden projekt, jeden agent, obok siebie w jednym oknie.</li>
+          <li><b>Rozdaj pracę.</b> Napisz albo powiedz, a potem pozwól im działać.</li>
+          <li><b>Odpowiadaj temu, który zrobi się pomarańczowy.</b> Reszta pracuje dalej, a ty przestajesz sprawdzać.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW: the features -->
+  <section id="features">
+    <div class="wrap">
+      <h2>Wszystko, co potrafi.</h2>
+      <p class="intro">Każde pole prowadzi do szczegółów niżej. <a href="guide.html">Przewodnik</a> opisuje każdą funkcję krok po kroku.</p>
+      <div class="grid">
+        <a class="card link" href="#focus"><div class="icon"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="ig1" x1="4" y1="3" x2="28" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#cfe6a3"/><stop offset="1" stop-color="#7fc4b0"/></linearGradient></defs> <rect x="4" y="6" width="24" height="20" rx="3.5" fill="url(#ig1)" fill-opacity="0.16" stroke="url(#ig1)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/> <rect x="6.5" y="8.5" width="8.5" height="7" rx="1.6" fill="url(#ig1)" fill-opacity="0.85"/> <path d="M16 6v20M4 16h24" stroke="url(#ig1)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".7"/></svg></div><h3>Każdy agent. Jedno okno.</h3><p>Panele i układy dla 1 do 16 sesji. Zapisz zestaw projektów i otwieraj go dokładnie takim, jaki był.</p><span class="more">Czytaj dalej →</span></a>
+        <a class="card link" href="#notifications"><div class="icon"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="ig2" x1="4" y1="3" x2="28" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#cfe6a3"/><stop offset="1" stop-color="#7fc4b0"/></linearGradient></defs> <path d="M9 14a7 7 0 0 1 14 0c0 6.5 2.8 8.2 2.8 8.2H6.2S9 20.5 9 14z" fill="url(#ig2)" fill-opacity="0.22" stroke="url(#ig2)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/> <path d="M13.5 25.5a2.6 2.6 0 0 0 5 0" stroke="url(#ig2)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/> <circle cx="23.5" cy="8" r="3.2" fill="#e69875"/></svg></div><h3>Ktoś cię potrzebuje. Dowiesz się.</h3><p>Każdy panel mówi, czy pracuje, czy cię potrzebuje, czy czeka, czy można go zamknąć. Cichy dźwięk, gdy agent o coś pyta.</p><span class="more">Czytaj dalej →</span></a>
+        <a class="card link" href="#overview"><div class="icon"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="ig3" x1="4" y1="3" x2="28" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#cfe6a3"/><stop offset="1" stop-color="#7fc4b0"/></linearGradient></defs> <path d="M16 9.5v5.5M16 15l-7.5 6M16 15l7.5 6" stroke="url(#ig3)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".75"/> <circle cx="16" cy="7" r="3.6" fill="url(#ig3)" fill-opacity="0.85" stroke="url(#ig3)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/> <circle cx="7.5" cy="23" r="3.1" fill="url(#ig3)" fill-opacity="0.22" stroke="url(#ig3)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/> <circle cx="24.5" cy="23" r="3.1" fill="url(#ig3)" fill-opacity="0.22" stroke="url(#ig3)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Agenci za agentem.</h3><p>Zobacz subagentów, których uruchamia Claude, z modelem i effortem każdego z nich.</p><span class="more">Czytaj dalej →</span></a>
+        <a class="card link" href="#accounts"><div class="icon"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="ig4" x1="4" y1="3" x2="28" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#cfe6a3"/><stop offset="1" stop-color="#7fc4b0"/></linearGradient></defs> <path d="M9 4.5h14M9 27.5h14" stroke="url(#ig4)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/> <path d="M10.5 4.5v3.2a5 5 0 0 0 2 4L16 14.5l3.5-2.8a5 5 0 0 0 2-4V4.5" stroke="url(#ig4)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/> <path d="M10.5 27.5v-3.2a5 5 0 0 1 2-4L16 17.5l3.5 2.8a5 5 0 0 1 2 4v3.2" stroke="url(#ig4)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/> <path d="M12.5 26.5c.4-2.6 1.9-4.2 3.5-5.3 1.6 1.1 3.1 2.7 3.5 5.3z" fill="url(#ig4)" fill-opacity="0.85"/> <circle cx="16" cy="16" r=".9" fill="url(#ig4)"/></svg></div><h3>Limit to pauza. Ty decydujesz.</h3><p>Pracuj dalej, gdy tylko limit się odnowi, albo przenieś rozmowę na inne swoje konto.</p><span class="more">Czytaj dalej →</span></a>
+        <a class="card link" href="#accounts"><div class="icon"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="ig5" x1="4" y1="3" x2="28" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#cfe6a3"/><stop offset="1" stop-color="#7fc4b0"/></linearGradient></defs> <circle cx="20.5" cy="11" r="3.4" stroke="url(#ig5)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".7"/> <path d="M18.6 17.6c3.6-.6 7.4 1.6 8.4 6.4" stroke="url(#ig5)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".7"/> <circle cx="12" cy="10.5" r="4.2" fill="url(#ig5)" fill-opacity="0.29" stroke="url(#ig5)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/> <path d="M4.5 25.5c.8-4.6 4-7 7.5-7s6.7 2.4 7.5 7z" fill="url(#ig5)" fill-opacity="0.29" stroke="url(#ig5)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Wiele kont. Jedna aplikacja.</h3><p>Konta Claude i ChatGPT obok siebie, jedno na panel, każde z zużyciem widocznym od razu.</p><span class="more">Czytaj dalej →</span></a>
+        <a class="card link" href="#git"><div class="icon"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="ig6" x1="4" y1="3" x2="28" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#cfe6a3"/><stop offset="1" stop-color="#7fc4b0"/></linearGradient></defs> <path d="M8 4.5h11l5 5v18H8z" fill="url(#ig6)" fill-opacity="0.16" stroke="url(#ig6)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/> <path d="M19 4.5v5h5" stroke="url(#ig6)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/> <path d="M12 15.5h6M15 12.5v6" stroke="url(#ig6)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/> <path d="M12 22.5h6" stroke="#e69875" stroke-width="1.6" stroke-linecap="round"/></svg></div><h3>Każda zmiana. Jedno kliknięcie.</h3><p>Panel zmian dla każdego projektu. Otwórz plik, odrzuć jego zmiany albo dodaj go do .gitignore.</p><span class="more">Czytaj dalej →</span></a>
+        <a class="card link" href="#sessions"><div class="icon"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="ig7" x1="4" y1="3" x2="28" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#cfe6a3"/><stop offset="1" stop-color="#7fc4b0"/></linearGradient></defs> <path d="M10 11.5a4.5 4.5 0 1 0 0 9c3.6 0 8.4-9 12-9a4.5 4.5 0 1 1 0 9c-3.6 0-8.4-9-12-9z" stroke="url(#ig7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/> <circle cx="10" cy="16" r="1.6" fill="url(#ig7)" fill-opacity="0.85"/> <circle cx="22" cy="16" r="1.6" fill="url(#ig7)" fill-opacity="0.85"/></svg></div><h3>Zamykaj, kiedy chcesz. Nic nie staje.</h3><p>Agenci pracują dalej, gdy Mulembe się restartuje, aktualizuje, a nawet gdy się wysypie. Po restarcie Maca każda rozmowa wraca.</p><span class="more">Czytaj dalej →</span></a>
+        <a class="card link" href="#phone"><div class="icon"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="ig8" x1="4" y1="3" x2="28" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#cfe6a3"/><stop offset="1" stop-color="#7fc4b0"/></linearGradient></defs> <rect x="9.5" y="3.5" width="13" height="25" rx="3.4" fill="url(#ig8)" fill-opacity="0.16" stroke="url(#ig8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/> <path d="M14.5 24.8h3" stroke="url(#ig8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/> <rect x="12.5" y="9" width="7" height="4.6" rx="1.6" fill="url(#ig8)" fill-opacity="0.85"/> <rect x="12.5" y="15.4" width="5" height="3.6" rx="1.4" fill="url(#ig8)" fill-opacity="0.4"/></svg></div><h3>Twój telefon też w grze.</h3><p>Włączaj i wyłączaj Remote Control osobno dla każdego panelu i odpowiadaj z aplikacji Claude.</p><span class="more">Czytaj dalej →</span></a>
+        <a class="card link" href="#privacy"><div class="icon"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="ig9" x1="4" y1="3" x2="28" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#cfe6a3"/><stop offset="1" stop-color="#7fc4b0"/></linearGradient></defs> <path d="M16 3.8l9 3.6v6.4c0 6-3.9 10.6-9 13.2-5.1-2.6-9-7.2-9-13.2V7.4z" fill="url(#ig9)" fill-opacity="0.22" stroke="url(#ig9)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/> <path d="M12 15.8l2.8 2.8 5.4-5.6" stroke="url(#ig9)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"/></svg></div><h3>Prywatnie od początku.</h3><p>Bez analityki, bez śledzenia. Twój kod i rozmowy zostają na twoim Macu. Z internetem łączy się tylko sprawdzanie licencji i aktualizacji.</p><span class="more">Czytaj dalej →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="notifications">
+    <div class="wrap split">
+      <div>
+        <h2>Ktoś cię potrzebuje. Dowiesz się.</h2>
+        <p class="intro">Nie przegapisz agenta, który skończył albo utknął na pytaniu.</p>
+        <div class="points">
+          <div><h3>Pomarańczowy znaczy ty.</h3><p>Panel, który czeka na odpowiedź, robi się pomarańczowy, a plakietka agentów liczy, ilu z nich czeka.</p></div>
+          <div><h3>Cichy dźwięk.</h3><p>Delikatny sygnał, gdy jesteś w Mulembe. Wybierz jeden z dziesięciu albo żaden.</p></div>
+          <div><h3>W innej aplikacji? Powiadomienie.</h3><p>Kliknij je, żeby przejść prosto do panelu. Ikona w Docku pokazuje, ilu agentów na ciebie czeka.</p></div>
+          <div><h3>Kiedy przyszła każda odpowiedź.</h3><p>Włącz godziny wiadomości w ustawieniach, a przy każdej odpowiedzi Claude'a dyskretnie pojawi się jej godzina.</p></div>
+        </div>
+      </div>
+      <div class="shot plain"><picture><source type="image/webp" srcset="../assets/notifications-800.webp 800w, ../assets/notifications-1500.webp 1500w" sizes="(max-width: 860px) calc(100vw - 48px), 620px"><img src="../assets/notifications.jpg" width="1500" height="900" alt="Mulembe z jednym panelem na pomarańczowo, powiadomieniem „Pane 2, api, Claude is waiting for you” i plakietką na ikonie w Docku." loading="lazy" decoding="async"></picture></div>
+    </div>
+  </section>
+
+  <section id="statuses">
+    <div class="wrap split">
+      <div>
+        <h2>Które panele można zamknąć? Każdy to mówi.</h2>
+        <p class="intro">Nad polem wiadomości każdego agenta status mówi prostymi słowami, na jakim etapie jest panel.</p>
+        <div class="points">
+          <div><h3 style="color:#a7c080">Można zamknąć.</h3><p>Safe to close: gotowe, zacommitowane, nic nie działa. Skończone panele faz mogą zamknąć się same.</p></div>
+          <div><h3 style="color:#c39ac9">Zostaw otwarty, czeka.</h3><p>Keep open: waiting. Panel czeka na build, recenzję albo następną fazę. Na razie nic do zrobienia.</p></div>
+          <div><h3 style="color:#e69875">Potrzebuje twojej uwagi.</h3><p>Needs your attention: pytanie, zgoda albo coś do sprawdzenia.</p></div>
+          <div><h3 style="color:#83c092">Kto ma symulator i na jak długo.</h3><p>Gdy panele czekają na swoją kolej do buildów i symulatorów, każdy mówi, czy ma symulator, czeka na niego, czy czeka na build, i ile czasu zostało: 1:30h, 30m, 5m.</p></div>
+        </div>
+        <p class="sb-more"><a href="guide.html#statuses">Wszystkie statusy z wyjaśnieniem →</a></p>
+      </div>
+      <div class="statusboard" role="img" aria-label="Sześć paneli, każdy ze statusem nad polem wiadomości: panel główny potrzebuje twojej uwagi. Pracuje, ma symulator, zostało 25 minut. Pracuje, czeka na symulator, około 25 minut. Pracuje, czeka na build. Zostaw otwarty, czeka. Można zamknąć."><div class="sb-pane"><div class="sb-name">main</div><div class="sb-rule">─<b style="color:#e69875">&nbsp;Main pane · Needs your attention&nbsp;</b>──────────────────────────────────────────────────────────────────────────────────────────</div><div class="sb-field">&gt; <span>▌</span></div></div><div class="sb-pane"><div class="sb-name">api</div><div class="sb-rule">─<b style="color:#83c092">&nbsp;Working · Has simulator, 25m left&nbsp;</b>──────────────────────────────────────────────────────────────────────────────────────────</div><div class="sb-field">&gt; <span>▌</span></div></div><div class="sb-pane"><div class="sb-name">ios</div><div class="sb-rule">─<b style="color:#c39ac9">&nbsp;Working · Waits for simulator, ~25m&nbsp;</b>──────────────────────────────────────────────────────────────────────────────────────────</div><div class="sb-field">&gt; <span>▌</span></div></div><div class="sb-pane"><div class="sb-name">web</div><div class="sb-rule">─<b style="color:#dbbc7f">&nbsp;Working · Waits to build&nbsp;</b>──────────────────────────────────────────────────────────────────────────────────────────</div><div class="sb-field">&gt; <span>▌</span></div></div><div class="sb-pane"><div class="sb-name">docs</div><div class="sb-rule">─<b style="color:#c39ac9">&nbsp;Keep open: waiting&nbsp;</b>──────────────────────────────────────────────────────────────────────────────────────────</div><div class="sb-field">&gt; <span>▌</span></div></div><div class="sb-pane"><div class="sb-name">2.3 - Login screen</div><div class="sb-rule">─<b style="color:#a7c080">&nbsp;Safe to close&nbsp;</b>──────────────────────────────────────────────────────────────────────────────────────────</div><div class="sb-field">&gt; <span>▌</span></div></div></div>
+    </div>
+  </section>
+
+  <section id="focus">
+    <div class="wrap">
+      <h2>Jeden panel. Całe okno.</h2>
+      <p class="intro">Kliknij dwukrotnie nagłówek panelu albo dowolne miejsce w panelu dwoma palcami, a panel wypełni okno. Pozostali agenci pracują dalej w tle. Kliknij dwukrotnie jeszcze raz, a wszystkie panele wrócą.</p>
+      <div class="shot wide"><picture><source type="image/webp" srcset="../assets/zoom-800.webp 800w, ../assets/zoom-1600.webp 1600w, ../assets/zoom-1920.webp 1920w" sizes="(max-width: 1168px) calc(100vw - 48px), 1120px"><img src="../assets/zoom.jpg" width="1920" height="600" alt="Cztery panele Mulembe obok siebie i jeden z nich na całe okno po dwukrotnym kliknięciu w jego nagłówek." loading="lazy" decoding="async"></picture></div>
+      <div class="points three">
+        <div><h3>Dwuklik i jesteś skupiony na jednym.</h3><p>Kliknij dwukrotnie nagłówek, kliknij dwukrotnie dwoma palcami na gładziku w dowolnym miejscu panelu albo naciśnij ⇧⌘↩.</p></div>
+        <div><h3>Reszta pracuje dalej.</h3><p>Pozostali agenci działają w tle, a plakietka powie ci, gdy któryś z nich cię potrzebuje.</p></div>
+        <div><h3>Powrót jednym ruchem.</h3><p>Kliknij dwukrotnie jeszcze raz, a cała siatka wraca, dokładnie taka, jaka była.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="voice">
+    <div class="wrap split">
+      <div>
+        <h2>Przytrzymaj Control. Po prostu mów.</h2>
+        <p class="intro">Twoje słowa trafiają do promptu Claude'a, gdy mówisz. Puść klawisz i tekst jest wpisany.</p>
+        <div class="points">
+          <div><h3>Na żywo, w trakcie mówienia.</h3><p>Słowa pojawiają się, gdy je wypowiadasz, i na bieżąco same się poprawiają. Każdy inny klawisz anuluje.</p></div>
+          <div><h3>Rozpoznawane na twoim Macu.</h3><p>Modele mowy Apple działające na urządzeniu zamieniają twoje słowa na tekst w wybranym języku. Języki, których Mac nie rozpozna sam, obsługuje usługa rozpoznawania mowy Apple.</p></div>
+          <div><h3>Albo kliknij mikrofon.</h3><p>Kliknij mikrofon w nagłówku panelu, żeby mówić bez trzymania klawisza.</p></div>
+        </div>
+      </div>
+      <div class="shot"><picture><source type="image/webp" srcset="../assets/voice-800.webp 800w, ../assets/voice-1500.webp 1500w" sizes="(max-width: 860px) calc(100vw - 48px), 620px"><img src="../assets/voice.jpg" width="1500" height="706" alt="Zbliżenie panelu Mulembe podczas mówienia: czerwony mikrofon w nagłówku, czerwona plakietka „Listening, release Control” i wypowiedziane słowa już w prompcie Claude'a." loading="lazy" decoding="async"></picture></div>
+    </div>
+  </section>
+
+  <section id="servers">
+    <div class="wrap split">
+      <div class="shot plain"><picture><source type="image/webp" srcset="../assets/servers-800.webp 800w, ../assets/servers-1600.webp 1600w, ../assets/servers-1800.webp 1800w" sizes="(max-width: 860px) calc(100vw - 48px), 620px"><img src="../assets/servers.jpg" width="1800" height="760" alt="Nagłówek panelu z portem 8080 i trzema kontenerami Dockera oraz menu, które otwiera każdy z nich." loading="lazy" decoding="async"></picture></div>
+      <div>
+        <h2>Twoja aplikacja o jedno kliknięcie.</h2>
+        <p class="intro">Każdy panel pokazuje porty, na których działa jego projekt, i kontenery Dockera, które za nim stoją.</p>
+        <div class="points">
+          <div><h3>Porty znajdują się same.</h3><p>Kliknij :3000, żeby otworzyć aplikację, albo podejrzyj ją wprost w panelu. Bez konfiguracji.</p></div>
+          <div><h3>Prawdziwy adres.</h3><p>Projekty działające pod adresem w stylu app.yourproject.localhost otwierają się właśnie pod nim.</p></div>
+          <div><h3>Docker pod ręką.</h3><p>Zobacz kontenery projektu, a potem je zatrzymaj, uruchom albo zrestartuj. Start przywraca tylko to, co zostało zatrzymane.</p></div>
+          <div><h3>Odpoczywa razem z tobą.</h3><p>Zaparkuj panel, a jego Claude się zamknie, a Docker zatrzyma, dopóki go nie przywrócisz. Zostaw projekt na dwie godziny, a Mulembe zaproponuje, że go zatrzyma. Twoje dane zostają.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="git">
+    <div class="wrap">
+      <h2>Git bez wychodzenia z panelu.</h2>
+      <p class="intro">Twoja gałąź, co się zmieniło, co wypchnąć i co pobrać, wprost w każdym nagłówku.</p>
+      <div class="shot wide"><picture><source type="image/webp" srcset="../assets/git-800.webp 800w, ../assets/git-1600.webp 1600w, ../assets/git-2400.webp 2400w" sizes="(max-width: 1168px) calc(100vw - 48px), 1120px"><img src="../assets/git.jpg" width="3200" height="1800" alt="Panel Mulembe z gałęzią, 3 zmienionymi plikami i 1 commitem do wypchnięcia w nagłówku oraz z panelem zmian otwartym obok rozmowy." loading="lazy" decoding="async"></picture></div>
+      <div class="points four">
+        <div><h3>Gałąź na pierwszy rzut oka.</h3><p>Każdy nagłówek pokazuje gałąź, zmienione pliki ●, commity do wypchnięcia ↑ i nowe commity do pobrania ↓.</p></div>
+        <div><h3>Pull jednym kliknięciem.</h3><p>Kliknij ↓, żeby zrobić pull. Jeśli zmiany są po obu stronach, Claude robi merge i mówi ci, co się stało.</p></div>
+        <div><h3>Przejrzyj przed commitem.</h3><p>Panel zmian pokazuje każdy diff. Zaznacz linie i zapytaj o nie Claude'a albo otwórz plik, odrzuć jego zmiany lub dodaj go do ignorowanych.</p></div>
+        <div><h3>Gałąź dla każdego agenta.</h3><p>Otwórz panel na osobnej gałęzi, w kopii projektu, i scal ją z powrotem, gdy praca jest skończona.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="overview">
+    <div class="wrap split">
+      <div>
+        <h2>Wszyscy agenci w jednym widoku.</h2>
+        <p class="intro">Bez względu na to, ile masz otwartych okien i paneli.</p>
+        <div class="points">
+          <div><h3>⌘O i masz przegląd.</h3><p>Każdy panel w każdym oknie: projekt i gałąź, co robi Claude, konto i kiedy ostatnio coś się w nim działo.</p></div>
+          <div><h3>Czekający na górze.</h3><p>Agenci, którzy cię potrzebują, trafiają na górę listy. Return przenosi cię prosto do nich.</p></div>
+          <div><h3>Podgląd na żywo, bez przełączania.</h3><p>Kliknij plakietkę agentów, żeby na żywo zobaczyć ekran dowolnego agenta, a potem przejdź do niego jednym kliknięciem.</p></div>
+        </div>
+      </div>
+      <div class="shot plain"><picture><source type="image/webp" srcset="../assets/overview-800.webp 800w, ../assets/overview-1600.webp 1600w" sizes="(max-width: 860px) calc(100vw - 48px), 620px"><img src="../assets/overview.jpg" width="1600" height="800" alt="Okno Agents Overview z listą czterech paneli oraz lista z plakietki agentów z podglądem na żywo panelu, który cię potrzebuje." loading="lazy" decoding="async"></picture></div>
+    </div>
+  </section>
+
+  <section id="accounts">
+    <div class="wrap">
+      <div class="pair">
+        <div>
+          <h2>Zmień konto. Zachowaj rozmowę.</h2>
+          <p class="intro">Każde konto Claude i ChatGPT, za które płacisz, obok siebie.</p>
+          <div class="points">
+            <div><h3>Jedno konto na panel.</h3><p>Służbowe, prywatne, klienta. Każdy panel działa na wybranym koncie, a nowe panele startują na domyślnym.</p></div>
+            <div><h3>Logowanie po ich stronie.</h3><p>Każde konto loguje się przez własne logowanie Claude Code albo Codexa, we własnym folderze. Mulembe nigdy nie czyta twoich tokenów.</p></div>
+            <div><h3>Zmiana w trakcie rozmowy.</h3><p>Przełącz panel na inne konto, a Claude podejmie tę samą rozmowę, ze wszystkim, co już wie.</p></div>
+            <div><h3>Limit to pauza. Ty decydujesz.</h3><p>Gdy dojdziesz do limitu zużycia, Mulembe sam wznowi pracę, gdy tylko limit się odnowi. Możesz też przenieść rozmowę na inne konto i pracować dalej od razu.</p></div>
+            <div><h3>Zużycie na widoku.</h3><p>Zużycie w sesji i w tygodniu dla każdego konta Claude, wprost w ustawieniach.</p></div>
+          </div>
+        </div>
+        <div id="phone">
+          <h2>Twoi agenci w twojej kieszeni.</h2>
+          <p class="intro">Remote Control od Claude'a, jeden przełącznik na panel.</p>
+          <div class="points">
+            <div><h3>Jedno kliknięcie na panel.</h3><p>Włączaj i wyłączaj Remote Control dla dowolnego panelu w jego nagłówku albo dla wszystkich naraz z paska menu.</p></div>
+            <div><h3>Śledź pracę z każdego miejsca.</h3><p>Otwórz aplikację Claude na telefonie, żeby czytać na bieżąco i wysyłać wiadomości, gdy praca trwa na twoim Macu.</p></div>
+            <div><h3>Zaparkowany znaczy prywatny.</h3><p>Zaparkuj panel, którego na razie nie potrzebujesz, a zniknie z telefonu, dopóki go nie przywrócisz.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sessions">
+    <div class="wrap">
+      <h2>Nic nie zatrzyma twoich agentów.</h2>
+      <p class="intro">Każdy panel działa we własnej sesji w tle, niezależnie od samej aplikacji.</p>
+      <div class="points three">
+        <div><h3>Zamknięcie, aktualizacja, nawet awaria.</h3><p>Mulembe może się zamknąć, zaktualizować albo wysypać, a każdy agent pracuje dalej.</p></div>
+        <div><h3>Wszystko tam, gdzie było.</h3><p>Otwórz Mulembe ponownie, a każdy panel połączy się ze swoją działającą sesją, razem z historią.</p></div>
+        <div><h3>Także po restarcie.</h3><p>Gdy Mac się zrestartuje, Mulembe przywraca każdy panel i wznawia każdą rozmowę z Claude'em.</p></div>
+        <div><h3>Sesje, które można zapisać.</h3><p>Zapisz zestaw paneli jako profil i otwieraj go, kiedy chcesz, dokładnie takim, jaki był.</p></div>
+        <div><h3>Nie śpi, gdy pracują.</h3><p>Mac nie zasypia, gdy Claude pracuje, albo przez cały czas, gdy działa Mulembe. Ekran też może zostać włączony.</p></div>
+        <div><h3>Zasypia, gdy skończą.</h3><p>Gdy wszyscy agenci skończą, Mulembe odlicza chwilę i usypia Maca.</p></div>
+        <div><h3>Zawsze najnowszy Claude Code.</h3><p>Mulembe instaluje aktualizacje Claude Code i przenosi każdego Claude'a na nową wersję, w tej samej rozmowie.</p></div>
+        <div><h3>Nigdy w pół myśli.</h3><p>Claude, który pracuje, o coś cię pyta albo ma w polu niedokończoną wiadomość, czeka, aż będzie wolny. Notka na panelu pozwala to wstrzymać.</p></div>
+        <div><h3>Pod opieką macOS.</h3><p>Sesje działają jako element w tle, widoczny jako Mulembe w Login Items. Zostaw go tam włączonego, a sesje działają dalej.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="night-shift">
+    <div class="wrap split">
+      <div>
+        <h2>Łagodny dla oczu po zmroku.</h2>
+        <p class="intro">Sześć motywów stworzonych do długich sesji.</p>
+        <div class="points">
+          <div><h3>Ciepło w nocy.</h3><p>Night Shift to ciepły motyw z małą ilością niebieskiego światła, na późne sesje.</p></div>
+          <div><h3>Przełącza się sam.</h3><p>Wybierz motyw dzienny i nocny. Mulembe zmienia je o zachodzie i wschodzie słońca, wyliczonych z twojej strefy czasowej, bez dostępu do lokalizacji.</p></div>
+        </div>
+      </div>
+      <div class="shot"><picture><source type="image/webp" srcset="../assets/night-shift-800.webp 800w, ../assets/night-shift-1600.webp 1600w" sizes="(max-width: 860px) calc(100vw - 48px), 620px"><img src="../assets/night-shift.jpg" width="1600" height="960" alt="To samo okno Mulembe, w połowie w dziennym motywie Soft Focus, w połowie w ciepłym motywie Night Shift." loading="lazy" decoding="async"></picture></div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap">
+      <h2>Prywatnie od początku.</h2>
+      <p class="intro">Twój kod, twoje rozmowy i twoje konta zostają na twoim Macu.</p>
+      <div class="points three privacy">
+        <div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 8.5 4 9.5 6-.4.8-1.2 2-2.4 3.2"/><path d="M6.6 6.6C4.4 8 3 10 2.5 12c1 2 4.5 6 9.5 6 1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg><h3>Zero śledzenia. Nigdzie.</h3><p>Bez analityki, bez reklam i bez śledzenia, w aplikacji i na tej stronie. Bez ciasteczek też.</p></div>
+        <div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/></svg><h3>Twoja praca zostaje twoja.</h3><p>Mulembe nigdy nigdzie nie wysyła twojego kodu, plików ani rozmów. Claude Code i Codex łączą się ze swoimi usługami, jak zawsze.</p></div>
+        <div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg><h3>Kilka drobnych sprawdzeń online.</h3><p>Klucz licencyjny jest sprawdzany w naszym sklepie mniej więcej raz w tygodniu, a aplikacja szuka aktualizacji raz dziennie. Claude Code aktualizuje jego własnym aktualizatorem. Nic więcej do nas nie trafia.</p></div>
+        <div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="3.5"/><path d="M10 13l9-9"/><path d="M16 7l2 2"/><path d="M14 9l2 2"/></svg><h3>Twoje logowania nietknięte.</h3><p>Każde konto loguje się przez własne logowanie Claude Code albo Codexa. Mulembe nigdy nie czyta ani nie przechowuje twoich tokenów.</p></div>
+        <div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg><h3>Głos na twoim Macu.</h3><p>Mowa jest rozpoznawana na twoim Macu przez modele Apple działające na urządzeniu. Języki, których Mac nie obsłuży sam, rozpoznaje usługa rozpoznawania mowy Apple.</p></div>
+        <div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/><path d="M9.5 10h5"/></svg><h3>Tryb streamera, włączony od startu.</h3><p>Adresy e-mail i dane logowania są ukryte na ekranie, gotowe do udostępniania ekranu i streamowania. Tryb włącza się nawet sam, gdy startuje OBS.</p></div>
+        <div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 9.6-4.8"/><path d="M17.7 8.3c.2.5.3 1.1.3 1.7 0 5.5-6 11-6 11"/><path d="M4 4l16 16"/></svg><h3>Bez lokalizacji.</h3><p>Zachód i wschód słońca dla motywu nocnego są wyliczane ze strefy czasowej, więc Mulembe nigdy nie pyta, gdzie jesteś.</p></div>
+        <div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="7" r="2.2"/><path d="M6 8.2v7.6"/><path d="M18 9.2c0 4-6 3.5-11 7"/></svg><h3>Git rozmawia tylko z tobą.</h3><p>Sprawdzanie nowych commitów łączy się z twoim własnym repozytorium, tak samo jak git uruchomiony przez ciebie.</p></div>
+        <div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M5.5 13l2.5-8h8l2.5 8"/><path d="M7 16.5h.01"/></svg><h3>Wszystko lokalnie.</h3><p>Ustawienia, układy, notatki i sesje to zwykłe pliki na twoim Macu. Usuń aplikację i jej foldery, a nic nie zostanie.</p></div>
+      </div>
+      <p class="policy-link"><a href="privacy.html">Przeczytaj całą politykę prywatności →</a></p>
+    </div>
+  </section>
+
+  <section id="agents">
+    <div class="wrap">
+      <h2>Działa z twoimi agentami.</h2>
+      <p class="intro">Każdy panel to pełny terminal, więc każdy agent, który działa w terminalu, działa też w Mulembe. Jak daleko sięga wsparcie, zależy od agenta.</p>
+      <div class="points three agents">
+        <div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg><h3>Claude Code. Wszystko.</h3>
+          <p>Każda funkcja Mulembe: status pracy i czekania na ciebie, subagenci z modelem i effortem, praca wznawiana sama po limicie zużycia, kilka kont, Remote Control i rozmowy, które wracają po restarcie.</p></div>
+        <div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><path d="M12 8.5l3 1.75v3.5L12 15.5l-3-1.75v-3.5z"/></svg><h3>Codex i Antigravity CLI. Prawie wszystko.</h3>
+          <p>Konto na każdy panel, rozmowy, które wracają po restarcie, sesje odporne na awarie, dyktowanie, git i panel zmian. Ich status bierze się z tego, co wypisują, i z ich alertów. Antigravity loguje się twoim kontem Google, jedno konto na Maca.</p></div>
+        <div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M7 10l3 2.5-3 2.5"/><path d="M12.5 15.5h4.5"/></svg><h3>Każdy agent terminalowy. To, co najważniejsze.</h3>
+          <p>Gemini CLI, GitHub Copilot CLI, Cursor Agent, Aider, OpenCode, Amp, Droid, Kimi Code, Grok i inni dostają panele i układy, sesje odporne na awarie, dyktowanie, gita, panel zmian, porty i Dockera. Głębsze wsparcie dla nich jest w drodze.</p></div>
+      </div>
+
+      <div class="compare">
+        <table>
+          <thead><tr><th scope="col"><span class="sr">Funkcja</span></th><th scope="col">Claude Code</th><th scope="col">Codex, Antigravity</th><th scope="col">Inni agenci<span class="long"> terminalowi</span></th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Panele, układy i powiększanie</th><td class="yes"><svg viewBox="0 0 24 24" role="img" aria-label="Tak"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td class="yes"><svg viewBox="0 0 24 24" role="img" aria-label="Tak"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td class="yes"><svg viewBox="0 0 24 24" role="img" aria-label="Tak"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
+          <tr><th scope="row">Sesje, które przetrwają restarty i awarie</th><td class="yes"><svg viewBox="0 0 24 24" role="img" aria-label="Tak"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td class="yes"><svg viewBox="0 0 24 24" role="img" aria-label="Tak"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td class="yes"><svg viewBox="0 0 24 24" role="img" aria-label="Tak"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
+          <tr><th scope="row">Plakietki gita, panel zmian, porty i Docker</th><td class="yes"><svg viewBox="0 0 24 24" role="img" aria-label="Tak"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td class="yes"><svg viewBox="0 0 24 24" role="img" aria-label="Tak"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td class="yes"><svg viewBox="0 0 24 24" role="img" aria-label="Tak"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
+          <tr><th scope="row">Dyktowanie</th><td class="yes"><svg viewBox="0 0 24 24" role="img" aria-label="Tak"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td class="yes"><svg viewBox="0 0 24 24" role="img" aria-label="Tak"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td class="yes"><svg viewBox="0 0 24 24" role="img" aria-label="Tak"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
+          <tr><th scope="row">Status pracy</th><td class="yes"><svg viewBox="0 0 24 24" role="img" aria-label="Tak"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td class="part">Z tego, co wypisuje</td><td class="part">Z tego, co wypisuje</td></tr>
+          <tr><th scope="row">Alert, gdy cię potrzebuje</th><td class="yes"><svg viewBox="0 0 24 24" role="img" aria-label="Tak"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td class="part">Gdy wyśle alert</td><td class="part">Gdy wyśle alert</td></tr>
+          <tr><th scope="row">Kilka kont, jedno na panel</th><td class="yes"><svg viewBox="0 0 24 24" role="img" aria-label="Tak"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td class="yes"><svg viewBox="0 0 24 24" role="img" aria-label="Tak"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td class="no"><span role="img" aria-label="Nie"></span></td></tr>
+          <tr><th scope="row">Rozmowa wraca po restarcie Maca</th><td class="yes"><svg viewBox="0 0 24 24" role="img" aria-label="Tak"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td class="yes"><svg viewBox="0 0 24 24" role="img" aria-label="Tak"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td class="part">Otwiera się ponownie w swoim folderze</td></tr>
+          <tr><th scope="row">Praca wznawiana sama po limicie zużycia</th><td class="yes"><svg viewBox="0 0 24 24" role="img" aria-label="Tak"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td class="no"><span role="img" aria-label="Nie"></span></td><td class="no"><span role="img" aria-label="Nie"></span></td></tr>
+          <tr><th scope="row">Subagenci z modelem i effortem</th><td class="yes"><svg viewBox="0 0 24 24" role="img" aria-label="Tak"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td class="no"><span role="img" aria-label="Nie"></span></td><td class="no"><span role="img" aria-label="Nie"></span></td></tr>
+          <tr><th scope="row">Remote Control z telefonu</th><td class="yes"><svg viewBox="0 0 24 24" role="img" aria-label="Tak"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td class="no"><span role="img" aria-label="Nie"></span></td><td class="no"><span role="img" aria-label="Nie"></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT: who made it, the price, the questions -->
+  <section id="letter" aria-labelledby="letter-title">
+    <div class="letter">
+      <img src="../assets/icon-88.png" width="44" height="44" alt="">
+      <h2 id="letter-title">Dlaczego Mulembe</h2>
+      <p>Agenci do kodowania potrafią dziś pracować sami przez godzinę, więc kusi, żeby uruchomić pięciu albo dziesięciu naraz. Ale terminal powstał dla jednej osoby, która wpisuje jedno polecenie. Przy dziesięciu agentach w dziesięciu oknach cały dzień schodzi na przeklikiwaniu się między nimi w poszukiwaniu tego, który czeka.</p>
+      <p>Moim zdaniem to postawione na głowie. To agenci powinni czekać na ciebie, a nie ty na nich. Powinien odezwać się ten, który cię potrzebuje, a ty możesz przestać sprawdzać resztę.</p>
+      <p>Dlatego powstał terminal, jakiego chcę używać. Każdy agent w jednym oknie, ten, który cię potrzebuje, na pomarańczowo, i nic, co mogłoby ich zatrzymać: ani awaria, ani restart, ani limit zużycia. Nazywa się Mulembe, tak jak powitanie ludu Luhya z zachodniej Kenii. Znaczy „pokój”.</p>
+      <p>Nie zastępuje Claude Code ani Codexa, tylko je uruchamia. Nie wymaga konta i niczego nie śledzi. Daje ci jedno: <mark>dziesięciu agentów przy pracy, a w tobie wciąż spokój</mark>.</p>
+      <p class="sign"><a href="https://www.linkedin.com/in/arturperec/" target="_blank" rel="noopener">Artur Pereć</a><small><a href="mailto:mulembeapp@icloud.com">mulembeapp@icloud.com</a></small></p>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2>Wybierz plan.</h2>
+      <p class="intro">Każdy plan zaczyna się od 14 dni za darmo, ze wszystkimi funkcjami. Bez konta, bez karty.</p>
+      <div class="plans three">
+        <div class="plan">
+          <h3>Personal</h3>
+          <p class="amount">$2.99 <small>miesięcznie</small></p>
+          <p class="for">Dla ciebie, na maksymalnie 3 twoich Macach.</p>
+          <p class="inc">Każda funkcja i każda aktualizacja. Rezygnujesz, kiedy chcesz. Pełny zwrot pieniędzy w ciągu 14 dni od pierwszej płatności. Także €2.99 albo 11,99&nbsp;zł miesięcznie.</p>
+          <a class="button" href="https://buy.polar.sh/polar_cl_j1NSCHEmMLJIsqXhncHn5I5Put7iufAb4Y8u10t20gW">Subskrybuj</a>
+        </div>
+        <div class="plan">
+          <h3>Team</h3>
+          <ul class="tiers" aria-label="Cena za każde stanowisko, co miesiąc">
+            <li><span>Stanowiska od 1 do 20</span><b>$4.99</b></li>
+            <li><span>Stanowiska od 21 do 50</span><b>$3.99</b></li>
+            <li><span>Od 51. stanowiska</span><b>$2.99</b></li>
+          </ul>
+          <p class="for">Za stanowisko miesięcznie, dla twojego zespołu, na jednym rachunku.</p>
+          <p class="inc">Każda osoba dostaje własny klucz licencyjny do użytku na maksymalnie 3 Macach. Zespół 30 osób płaci $4.99 za pierwsze 20 stanowisk i $3.99 za pozostałe 10. Także €4.99, €3.99 i €2.99 albo 19,99, 15,99 i 11,99&nbsp;zł.</p>
+          <a class="button" href="https://buy.polar.sh/polar_cl_y8GOIpbQsggKqsuIQSVuuxRhFjFhiICpFkUSb2SRgUk">Subskrybuj dla zespołu</a>
+        </div>
+        <div class="plan">
+          <h3>Enterprise</h3>
+          <p class="amount words">Porozmawiajmy <small>o twojej cenie</small></p>
+          <p class="for">Dla większych firm.</p>
+          <p class="inc">Cena dla setek stanowisk, faktury, jakich potrzebuje twój dział finansów, i pomoc w przygotowaniu Mulembe dla wszystkich.</p>
+          <a class="button ghost" href="mailto:mulembeapp@icloud.com?subject=Mulembe%20for%20Enterprise">Napisz do nas</a>
+        </div>
+      </div>
+      <p class="note">Ceny zawierają podatki tam, gdzie są wymagane. Płatności obsługuje Polar, oficjalny sprzedawca (merchant of record). Chcesz tylko spróbować? <a href="../download/Mulembe.dmg">Pobierz wersję próbną</a>.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="faq-head">
+        <h2>Pytania</h2>
+        <p>Coś innego? Napisz na <a href="mailto:mulembeapp@icloud.com">mulembeapp@icloud.com</a>.</p>
+      </div>
+      <div class="qa-list">
+        <div class="qa-col">
+          <details class="qa"><summary>Z jakimi agentami działa?<i aria-hidden="true"></i></summary><p>Każda funkcja Mulembe działa z Claude Code, a Codex i Antigravity CLI dostają prawie wszystkie. Działa też każdy inny agent, który działa w terminalu, np. Gemini CLI, GitHub Copilot CLI, Cursor Agent, Aider czy OpenCode, z tym, co najważniejsze: panelami, sesjami odpornymi na awarie, dyktowaniem, gitem i panelem zmian. Zobacz <a href="#agents">Działa z twoimi agentami</a>.</p></details>
+          <details class="qa"><summary>Na jakich Macach działa?<i aria-hidden="true"></i></summary><p>Na każdym Macu z macOS 13 Ventura lub nowszym.</p></details>
+          <details class="qa"><summary>Czy potrzebuję czegoś jeszcze?<i aria-hidden="true"></i></summary><p>Tylko Claude Code (albo Codexa). Wszystko, czego Mulembe potrzebuje, jest wbudowane, także tmux, dzięki któremu agenci pracują dalej, gdy Mulembe się restartuje albo aktualizuje.</p></details>
+          <details class="qa"><summary>Czy zbiera jakieś dane?<i aria-hidden="true"></i></summary><p>Nie. Mulembe nie ma analityki ani śledzenia. Łączy się z internetem tylko po to, żeby sprawdzić klucz licencyjny, poszukać aktualizacji i aktualizować Claude Code jego własnym aktualizatorem. Na macOS 26 mowa jest rozpoznawana na twoim Macu. Na macOS od 13 do 15 oraz w językach, których twój Mac nie obsłuży sam, robi to usługa rozpoznawania mowy Apple. Zobacz <a href="privacy.html">politykę prywatności</a>.</p></details>
+        </div>
+        <div class="qa-col">
+          <details class="qa"><summary>Co się dzieje, gdy kończy się okres próbny?<i aria-hidden="true"></i></summary><p>Mulembe prosi o wykupienie subskrypcji albo wpisanie klucza licencyjnego, zanim będzie można w nim dalej pracować. Twoje sesje działają w tym czasie w tle, więc po aktywacji wszystko jest dokładnie tam, gdzie było.</p></details>
+          <details class="qa"><summary>Jak zrezygnować?<i aria-hidden="true"></i></summary><p>W każdej chwili, w portalu klienta Polar, do którego link jest w potwierdzeniu płatności. Mulembe działa do końca opłaconego miesiąca, a kolejna opłata nie zostanie pobrana.</p></details>
+          <details class="qa"><summary>Czy mój zespół może z niego korzystać?<i aria-hidden="true"></i></summary><p>Tak. Plan Team kosztuje $4.99 za stanowisko miesięcznie, $3.99 od 21. stanowiska i $2.99 od 51., wszystko na jednym rachunku, a każda osoba dostaje własny klucz licencyjny. Dla większej firmy: <a href="mailto:mulembeapp@icloud.com?subject=Mulembe%20for%20Enterprise">napisz do nas</a>.</p></details>
+          <details class="qa"><summary>Jak przenieść licencję na nowego Maca?<i aria-hidden="true"></i></summary><p>Na starym Macu otwórz Mulembe → License i kliknij Deactivate This Mac. Swoimi Macami możesz też zarządzać w portalu klienta Polar, do którego link jest w potwierdzeniu płatności.</p></details>
+          <details class="qa"><summary>Czy mogę dostać zwrot pieniędzy?<i aria-hidden="true"></i></summary><p>Tak. Napisz do nas w ciągu 14 dni od pierwszej płatności, a zwrócimy całą kwotę. Zobacz <a href="refunds.html">zasady zwrotów</a>.</p></details>
+          <details class="qa"><summary>Czy otwieranie Mulembe jest bezpieczne?<i aria-hidden="true"></i></summary><p>Tak. Aplikacja jest podpisana certyfikatem Apple Developer ID i notaryzowana przez Apple, które sprawdza ją pod kątem złośliwego oprogramowania, więc macOS otwiera ją jak każdą inną pobraną aplikację. <a href="install.html">Instalacja</a> zajmuje minutę.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="start" class="close">
+    <div class="wrap">
+      <h2>Daj swoim agentom jedno spokojne okno.</h2>
+      <div class="actions">
+        <a class="button" href="../download/Mulembe.dmg">Pobierz wersję próbną</a>
+        <a class="button ghost" href="install.html">Jak zainstalować</a>
+      </div>
+      <div class="meta">macOS 13 Ventura lub nowszy · Podpis i notaryzacja Apple</div>
+    </div>
+  </section>
+</main>
+
+<a id="back-to-features" class="back-pill" href="#features" hidden>↑ Wróć do funkcji</a>
+<script>
+  // After "Read more", a button in the corner leads back to the box you came from.
+  (function () {
+    var pill = document.getElementById("back-to-features"), from = null, shownAt = 0;
+    document.querySelectorAll('a.card.link[href^="#"]').forEach(function (card, i) {
+      card.id = card.id || "feature-" + (i + 1);
+      card.addEventListener("click", function () {
+        from = card; shownAt = Date.now(); pill.hidden = false;
+      });
+    });
+    pill.addEventListener("click", function (event) {
+      event.preventDefault();
+      if (from) from.scrollIntoView({ behavior: "smooth", block: "center" });
+      pill.hidden = true;
+    });
+    window.addEventListener("scroll", function () {
+      if (pill.hidden || Date.now() - shownAt < 1500) return;
+      var box = document.getElementById("features").getBoundingClientRect();
+      if (box.top < window.innerHeight * 0.5 && box.bottom > window.innerHeight * 0.5) pill.hidden = true;
+    }, { passive: true });
+  })();
+</script>
+
+<footer class="bottom">
+  <div class="wrap">
+    <span>© 2026 Mulembe</span>
+    <span class="spacer"></span>
+    <a href="guide.html">Przewodnik</a>
+    <a href="install.html">Instalacja</a>
+    <a href="changelog.html">Nowości</a>
+    <a href="privacy.html">Prywatność</a>
+    <a href="terms.html">Regulamin</a>
+    <a href="refunds.html">Zwroty</a>
+    <a href="mailto:mulembeapp@icloud.com">mulembeapp@icloud.com</a>
+    <p class="credits">Zdjęcie: „Chess Master, 1920”, New York Times, <a href="https://commons.wikimedia.org/wiki/File:Samuel_Reshevsky_versus_the_World.JPG">domena publiczna</a>, przez Wikimedia Commons.</p>
+  </div>
+</footer>
+</body>
+</html>
