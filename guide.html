@@ -275,6 +275,13 @@
   <li><span class="badge" style="color:#a7c080">Safe to close</span> is done and committed. It closes by itself.</li>
   <li><span class="badge" style="color:#dbbc7f">Working</span>: leave it alone.</li>
 </ul>
+<p>When phases share the Mac, a working pane also says where it stands in the line, and for how long:</p>
+<ul>
+  <li><span class="badge" style="color:#83c092">Has simulator, 25m left</span>: its turn with the simulator, about 25 more minutes.</li>
+  <li><span class="badge" style="color:#c39ac9">Waits for simulator, ~40m</span>: its turn comes in about 40 minutes.</li>
+  <li><span class="badge" style="color:#dbbc7f">Waits to build</span>: other builds run first. <span class="badge" style="color:#dbbc7f">Building, 4m left</span>: its build runs.</li>
+</ul>
+<p>So I know when a pane will move again, without opening the line.</p>
 <p>Away from the screen, notifications tell me when something needs me. With <b>Keep Mac awake</b> set to While Agents Are Working and <b>Keep working with the lid closed</b> on, the work goes on when I close the laptop. <b>Keep Claudes updated automatically</b> moves every idle Claude to the newest Claude Code without losing its conversation.</p>
 </section>
 
@@ -916,6 +923,7 @@ The full prompt for the next phase.
 <h4>Seeing and changing the line</h4>
 <ul>
   <li>An hourglass pill shows <b>Waits to build</b> or <b>Waits for simulator</b> (purple), <b>Has simulator</b> (green), or <b>Simulator paused</b> (orange).</li>
+  <li>The pane's <a href="#statuses">status</a> says it too, with how long: <span class="badge" style="color:#83c092">Has simulator, 25m left</span>, <span class="badge" style="color:#c39ac9">Waits for simulator, ~40m</span>, <span class="badge" style="color:#dbbc7f">Waits to build</span> or <span class="badge" style="color:#dbbc7f">Building, 4m left</span>. Times above 10 minutes change every 5 minutes, then every minute.</li>
   <li>Click it for the line. Drag a waiting pane up or down to change the order. Each row says how long that pane expects to need, what its agent said or what it usually takes.</li>
   <li><b>Shortest First</b> sorts the simulator line by expected time. <b>Ask How Long</b> asks each waiting agent that hasn't said.</li>
   <li>Pause a pane's simulator turns: it keeps its place and the panes behind it go first.</li>
