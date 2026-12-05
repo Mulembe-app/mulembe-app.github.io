@@ -273,7 +273,7 @@
 
 <section class="topic" id="my-statuses">
 <h3>Reading the window</h3>
-<p>I don't watch the panes. I read their <a href="#statuses">statuses</a>:</p>
+<p>I don't follow every pane while it works. When the whole piece of work is done, I read its summary: what was built, what was tested, what's left. Until then, the <a href="#statuses">statuses</a> tell me where each pane stands:</p>
 <ul>
   <li><span class="badge" style="color:#e69875">Needs your attention</span> first: a question, a go, something to check.</li>
   <li><span class="badge" style="color:#c39ac9">Keep open: waiting</span> waits for a build, a review or another phase. Nothing to do.</li>
@@ -283,7 +283,7 @@
 <p>When phases share the Mac, a working pane also says where it stands in the line, and for how long:</p>
 <ul>
   <li><span class="badge" style="color:#83c092">Has simulator, 25m left</span>: its turn with the simulator, about 25 more minutes.</li>
-  <li><span class="badge" style="color:#c39ac9">Waits for simulator, ~40m</span>: its turn comes in about 40 minutes.</li>
+  <li><span class="badge" style="color:#c39ac9">Waits for simulator (next), ~40m</span>: it goes next, in about 40 minutes.</li>
   <li><span class="badge" style="color:#dbbc7f">Waits to build</span>: other builds run first. <span class="badge" style="color:#dbbc7f">Building, 4m left</span>: its build runs.</li>
 </ul>
 <p>So I know when a pane will move again, without opening the line.</p>
@@ -647,14 +647,14 @@ working.
 <div class="table"><table>
 <tbody>
 <tr><td><span class="badge" style="color:#83c092">Working · Has simulator, 25m left</span></td><td>Its turn: it's using the simulator now, for about 25 more minutes.</td></tr>
-<tr><td><span class="badge" style="color:#c39ac9">Working · Waits for simulator, ~25m</span></td><td>Another pane has the simulator. Its turn comes in about 25 minutes.</td></tr>
+<tr><td><span class="badge" style="color:#c39ac9">Working · Waits for simulator (2nd), ~25m</span></td><td>Another pane has the simulator, and one more goes before it. Its turn comes in about 25 minutes. The place reads next, 2nd, 3rd…</td></tr>
 <tr><td><span class="badge" style="color:#83c092">Working · Has the Mac</span></td><td>It runs something that needs the Mac to itself, like a benchmark.</td></tr>
 <tr><td><span class="badge" style="color:#c39ac9">Working · Waits for the Mac</span></td><td>Another pane has the Mac to itself.</td></tr>
 <tr><td><span class="badge" style="color:#dbbc7f">Working · Waits to build</span></td><td>Other builds run first.</td></tr>
 <tr><td><span class="badge" style="color:#dbbc7f">Working · Building, 4m left</span></td><td>Its build runs. Its builds usually take about 4 more minutes.</td></tr>
 <tr><td><span class="badge" style="color:#c39ac9">Working · Simulator paused</span></td><td>You paused this pane's simulator turns.</td></tr>
 </tbody></table></div>
-<p>The times come from how long each agent said it needs the simulator when it asked for a turn, else from how long that pane's turns usually take. They read like <b>1:30h</b>, <b>30m</b> or <b>5m</b>. Above 10 minutes they change every 5 minutes, then every minute. A pane with no idea how long it takes shows no time, and neither does anyone waiting behind it.</p>
+<p>The times come from how long each agent said it needs the simulator when it asked for a turn, else from how long that pane's turns usually take. They read like <b>1:30h</b>, <b>30m</b> or <b>5m</b>. A guess from past turns has a <b>~</b> in front (<b>~15m left</b>). A time without it is what the agent said. Each command run with its own turn counts down on its own, so a pane that runs several in a row starts over with each one. Above 10 minutes they change every 5 minutes, then every minute. A pane with no idea how long it takes shows no time, and neither does anyone waiting behind it.</p>
 <h4>A phase that handed on</h4>
 <p>A <a href="#auto-phases">phase</a> that finished and handed its work to the next phase often ends with “Keep this pane open: it waits for the next phase”. Once the next pane has its prompt, nothing waits there any more, so the pane says Safe to close.</p>
 <div class="tip"><p><b>Let them close themselves.</b> Turn on <b>Close phase panes once they're safe to close</b> (Settings › Claude). A phase pane that has said Safe to close for a minute closes by itself. <kbd>⇧⌘T</kbd> brings one back.</p></div>
@@ -924,11 +924,12 @@ The full prompt for the next phase.
 ~/.config/mulembe/bin/mulembe-turn alone -- ./benchmark.sh      # wait until nothing else runs
 ~/.config/mulembe/bin/mulembe-turn done                         # give the turns back
 ~/.config/mulembe/bin/mulembe-turn status                       # who has a turn, who waits</code></pre>
-<p>A turn taken for a command ends with the command. A kept turn ends with <code>done</code>, when the phase ends, or after the pane has been idle for 10 minutes.</p>
+<p>A turn taken for a command ends with the command. A kept turn ends with <code>done</code>, when the phase ends, or after the pane has been idle for 3 minutes, so a simulator nobody uses doesn't hold the others up.</p>
+<p>Features come first. A speed measurement (<code>alone</code>) gets the whole Mac only when no other pane waits for a build or a simulator. For up to 30 minutes it lets everyone go ahead. Then it gets the next turn: what runs finishes, nothing new starts, and it has the Mac. So a measurement waits half an hour at most, and the work never stops for long.</p>
 <h4>Seeing and changing the line</h4>
 <ul>
   <li>An hourglass pill shows <b>Waits to build</b> or <b>Waits for simulator</b> (purple), <b>Has simulator</b> (green), or <b>Simulator paused</b> (orange).</li>
-  <li>The pane's <a href="#statuses">status</a> says it too, with how long: <span class="badge" style="color:#83c092">Has simulator, 25m left</span>, <span class="badge" style="color:#c39ac9">Waits for simulator, ~40m</span>, <span class="badge" style="color:#dbbc7f">Waits to build</span> or <span class="badge" style="color:#dbbc7f">Building, 4m left</span>. Times above 10 minutes change every 5 minutes, then every minute.</li>
+  <li>The pane's <a href="#statuses">status</a> says it too, with how long: <span class="badge" style="color:#83c092">Has simulator, 25m left</span>, <span class="badge" style="color:#c39ac9">Waits for simulator (next), ~40m</span>, <span class="badge" style="color:#dbbc7f">Waits to build</span> or <span class="badge" style="color:#dbbc7f">Building, 4m left</span>. Times above 10 minutes change every 5 minutes, then every minute.</li>
   <li>Click it for the line. Drag a waiting pane up or down to change the order. Each row says how long that pane expects to need, what its agent said or what it usually takes.</li>
   <li><b>Shortest First</b> sorts the simulator line by expected time. <b>Ask How Long</b> asks each waiting agent that hasn't said.</li>
   <li>Pause a pane's simulator turns: it keeps its place and the panes behind it go first.</li>

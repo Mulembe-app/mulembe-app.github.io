@@ -274,7 +274,7 @@
 
 <section class="topic" id="my-statuses">
 <h3>Czytanie okna</h3>
-<p>Nie obserwuję paneli. Czytam ich <a href="#statuses">statusy</a>:</p>
+<p>Nie śledzę każdego panelu, gdy pracuje. Kiedy cała praca jest skończona, czytam jej podsumowanie: co powstało, co przetestowano i co jeszcze zostało. Do tego czasu <a href="#statuses">statusy</a> mówią mi, na jakim etapie jest każdy panel:</p>
 <ul>
   <li><span class="badge" style="color:#e69875">Needs your attention</span> najpierw: pytanie, zielone światło, coś do sprawdzenia.</li>
   <li><span class="badge" style="color:#c39ac9">Keep open: waiting</span> czeka na build, recenzję albo inną fazę. Nic do zrobienia.</li>
@@ -284,7 +284,7 @@
 <p>Kiedy fazy dzielą jednego Maca, pracujący panel mówi też, gdzie stoi w kolejce i jak długo:</p>
 <ul>
   <li><span class="badge" style="color:#83c092">Has simulator, 25m left</span>: jego kolej na symulator, jeszcze około 25 minut.</li>
-  <li><span class="badge" style="color:#c39ac9">Waits for simulator, ~40m</span>: jego kolej przyjdzie za około 40 minut.</li>
+  <li><span class="badge" style="color:#c39ac9">Waits for simulator (next), ~40m</span>: jest następny w kolejce, jego kolej przyjdzie za około 40 minut.</li>
   <li><span class="badge" style="color:#dbbc7f">Waits to build</span>: najpierw idą inne buildy. <span class="badge" style="color:#dbbc7f">Building, 4m left</span>: jego build trwa.</li>
 </ul>
 <p>Wiem więc, kiedy panel znów ruszy, bez otwierania kolejki.</p>
@@ -648,14 +648,14 @@ working.
 <div class="table"><table>
 <tbody>
 <tr><td><span class="badge" style="color:#83c092">Working · Has simulator, 25m left</span></td><td>Jego kolej: używa teraz symulatora, jeszcze przez około 25 minut.</td></tr>
-<tr><td><span class="badge" style="color:#c39ac9">Working · Waits for simulator, ~25m</span></td><td>Symulator ma inny panel. Jego kolej przyjdzie za około 25 minut.</td></tr>
+<tr><td><span class="badge" style="color:#c39ac9">Working · Waits for simulator (2nd), ~25m</span></td><td>Symulator ma inny panel, a przed tym panelem jest jeszcze jeden. Jego kolej przyjdzie za około 25 minut. Miejsce w kolejce: next, 2nd, 3rd…</td></tr>
 <tr><td><span class="badge" style="color:#83c092">Working · Has the Mac</span></td><td>Uruchamia coś, co potrzebuje Maca na wyłączność, na przykład benchmark.</td></tr>
 <tr><td><span class="badge" style="color:#c39ac9">Working · Waits for the Mac</span></td><td>Inny panel ma Maca na wyłączność.</td></tr>
 <tr><td><span class="badge" style="color:#dbbc7f">Working · Waits to build</span></td><td>Najpierw idą inne buildy.</td></tr>
 <tr><td><span class="badge" style="color:#dbbc7f">Working · Building, 4m left</span></td><td>Jego build trwa. Jego buildy zwykle potrzebują jeszcze około 4 minut.</td></tr>
 <tr><td><span class="badge" style="color:#c39ac9">Working · Simulator paused</span></td><td>Kolejka tego panelu do symulatora jest przez ciebie wstrzymana.</td></tr>
 </tbody></table></div>
-<p>Czasy biorą się z tego, ile według agenta potrzebuje symulatora, gdy prosi o swoją kolej, a jeśli tego nie poda, z tego, ile zwykle trwają kolejki tego panelu. Wyglądają tak: <b>1:30h</b>, <b>30m</b> albo <b>5m</b>. Powyżej 10 minut zmieniają się co 5 minut, potem co minutę. Panel, który nie wie, ile mu to zajmie, nie pokazuje czasu, tak samo jak wszyscy czekający za nim.</p>
+<p>Czasy biorą się z tego, ile według agenta potrzebuje symulatora, gdy prosi o swoją kolej, a jeśli tego nie poda, z tego, ile zwykle trwają kolejki tego panelu. Wyglądają tak: <b>1:30h</b>, <b>30m</b> albo <b>5m</b>. Szacunek z poprzednich kolejek ma z przodu <b>~</b> (<b>~15m left</b>). Czas bez niego to ten, który podał agent. Każde polecenie uruchomione z własną kolejką odlicza osobno, więc panel, który uruchamia kilka po kolei, przy każdym zaczyna od nowa. Powyżej 10 minut zmieniają się co 5 minut, potem co minutę. Panel, który nie wie, ile mu to zajmie, nie pokazuje czasu, tak samo jak wszyscy czekający za nim.</p>
 <h4>Faza, która przekazała pracę</h4>
 <p><a href="#auto-phases">Faza</a>, która skończyła i przekazała pracę następnej fazie, często kończy się linią „Keep this pane open: it waits for the next phase”. Gdy następny panel ma już swój prompt, nic tam już nie czeka, więc panel pokazuje Safe to close.</p>
 <div class="tip"><p><b>Niech zamykają się same.</b> Włącz <b>Close phase panes once they're safe to close</b> (Settings › Claude). Panel fazy, który od minuty pokazuje Safe to close, zamyka się sam. <kbd>⇧⌘T</kbd> przywraca zamknięty panel.</p></div>
@@ -926,11 +926,12 @@ The full prompt for the next phase.
 ~/.config/mulembe/bin/mulembe-turn alone -- ./benchmark.sh      # czekaj, aż nic innego nie działa
 ~/.config/mulembe/bin/mulembe-turn done                         # oddaj kolej
 ~/.config/mulembe/bin/mulembe-turn status                       # kto ma kolej, kto czeka</code></pre>
-<p>Kolej wzięta dla polecenia kończy się razem z nim. Kolej zatrzymana na dłużej kończy się po <code>done</code>, gdy faza się kończy albo gdy panel jest bezczynny przez 10 minut.</p>
+<p>Kolej wzięta dla polecenia kończy się razem z nim. Kolej zatrzymana na dłużej kończy się po <code>done</code>, gdy faza się kończy albo gdy panel jest bezczynny przez 3 minuty, żeby nieużywany symulator nie blokował innych.</p>
+<p>Najpierw funkcje. Pomiar szybkości (<code>alone</code>) dostaje całego Maca tylko wtedy, gdy żaden inny panel nie czeka na build ani symulator. Przez maksymalnie 30 minut przepuszcza wszystkich. Potem dostaje następną kolej: to, co działa, się kończy, nic nowego nie rusza, a pomiar ma Maca dla siebie. Pomiar czeka więc najwyżej pół godziny, a praca nigdy nie stoi długo.</p>
 <h4>Podgląd i zmiana kolejki</h4>
 <ul>
   <li>Plakietka z klepsydrą pokazuje <b>Waits to build</b> lub <b>Waits for simulator</b> (fioletowa), <b>Has simulator</b> (zielona) albo <b>Simulator paused</b> (pomarańczowa).</li>
-  <li><a href="#statuses">Status</a> panelu też to mówi, razem z czasem: <span class="badge" style="color:#83c092">Has simulator, 25m left</span>, <span class="badge" style="color:#c39ac9">Waits for simulator, ~40m</span>, <span class="badge" style="color:#dbbc7f">Waits to build</span> albo <span class="badge" style="color:#dbbc7f">Building, 4m left</span>. Czasy powyżej 10 minut zmieniają się co 5 minut, potem co minutę.</li>
+  <li><a href="#statuses">Status</a> panelu też to mówi, razem z czasem: <span class="badge" style="color:#83c092">Has simulator, 25m left</span>, <span class="badge" style="color:#c39ac9">Waits for simulator (next), ~40m</span>, <span class="badge" style="color:#dbbc7f">Waits to build</span> albo <span class="badge" style="color:#dbbc7f">Building, 4m left</span>. Czasy powyżej 10 minut zmieniają się co 5 minut, potem co minutę.</li>
   <li>Kliknięcie otwiera kolejkę. Przeciągnij czekający panel w górę lub w dół, żeby zmienić kolejność. Każdy wiersz mówi, ile czasu ten panel będzie potrzebować: to, co podał jego agent, albo ile zwykle mu to zajmuje.</li>
   <li><b>Shortest First</b> sortuje kolejkę do symulatora według przewidywanego czasu. <b>Ask How Long</b> pyta każdego czekającego agenta, który jeszcze tego nie podał.</li>
   <li>Możesz wstrzymać kolej panelu na symulator: panel zachowuje swoje miejsce, a panele za nim wchodzą przed niego.</li>
