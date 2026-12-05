@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The Mulembe guide: a tour for your first ten minutes, then every feature explained. Panes, alerts, accounts, usage limits, git, servers, voice, automatic phases, Codex and more.">
+  <title>Guide · Mulembe</title>
+  <link rel="canonical" href="https://mulembe-app.github.io/guide.html">
+  <link rel="icon" href="assets/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mulembe">
+  <meta property="og:title" content="The Mulembe guide">
+  <meta property="og:description" content="A tour for your first ten minutes, then every feature of Mulembe explained, step by step.">
+  <meta property="og:url" content="https://mulembe-app.github.io/guide.html">
+  <meta property="og:image" content="https://mulembe-app.github.io/assets/og-preview.jpg?v=2">
+  <meta property="og:image:secure_url" content="https://mulembe-app.github.io/assets/og-preview.jpg?v=2">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mulembe: all your AI agents, side by side. A calm, native Mac terminal for Claude Code and Codex.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Mulembe guide">
+  <meta name="twitter:description" content="A tour for your first ten minutes, then every feature of Mulembe explained, step by step.">
+  <meta name="twitter:image" content="https://mulembe-app.github.io/assets/og-preview.jpg?v=2">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/icon-88.png" width="30" height="30" alt="">Mulembe</a>
+    <nav class="links">
+      <a href="./#features">Features</a>
+      <a href="./#pricing">Pricing</a>
+      <a href="./#faq">FAQ</a>
+      <a href="guide.html" aria-current="page">Guide</a>
+      <a href="install.html">Install</a>
+      <a class="button small" href="download/Mulembe.dmg">Download</a>
+    </nav>
+    <details class="menu">
+      <summary aria-label="Menu"><span class="bars" aria-hidden="true"></span></summary>
+      <nav class="menu-links">
+        <a onclick="this.closest('details').open = false" href="./#features">Features</a>
+        <a onclick="this.closest('details').open = false" href="./#pricing">Pricing</a>
+        <a onclick="this.closest('details').open = false" href="./#faq">FAQ</a>
+        <a onclick="this.closest('details').open = false" href="guide.html" aria-current="page">Guide</a>
+        <a onclick="this.closest('details').open = false" href="install.html">Install</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<div class="guide">
+<details class="toc" open>
+  <summary>Contents</summary>
+  <nav class="inner" aria-label="Contents">
+    <h2>Get started</h2>
+    <ol>
+      <li><a href="#install">Install and first launch</a></li>
+      <li><a href="#first-pane">Your first pane</a></li>
+      <li><a href="#first-account">Add your accounts</a></li>
+      <li><a href="#many-agents">Run several agents</a></li>
+      <li><a href="#needs-you">When an agent needs you</a></li>
+      <li><a href="#nothing-stops">Quit anytime</a></li>
+    </ol>
+    <h2>Panes and windows</h2>
+    <ol>
+      <li><a href="#grid">Panes and the grid</a></li>
+      <li><a href="#arrange">Move, zoom and close</a></li>
+      <li><a href="#header">The pane header</a></li>
+      <li><a href="#pane-settings">Pane settings</a></li>
+      <li><a href="#windows">Windows and screens</a></li>
+      <li><a href="#parking">Parking panes</a></li>
+      <li><a href="#overview">Finding your agents</a></li>
+      <li><a href="#profiles">Profiles</a></li>
+    </ol>
+    <h2>Working with agents</h2>
+    <ol>
+      <li><a href="#typing">Typing and editing</a></li>
+      <li><a href="#voice">Voice</a></li>
+      <li><a href="#compose">Compose and snippets</a></li>
+      <li><a href="#btw">btw · side chat</a></li>
+      <li><a href="#alerts">Alerts and status</a></li>
+      <li><a href="#subagents">Subagents</a></li>
+    </ol>
+    <h2>Accounts and limits</h2>
+    <ol>
+      <li><a href="#accounts">Accounts</a></li>
+      <li><a href="#limits">Usage and limits</a></li>
+      <li><a href="#updates">Claude Code updates</a></li>
+      <li><a href="#remote">Remote Control</a></li>
+    </ol>
+    <h2>Your projects</h2>
+    <ol>
+      <li><a href="#git">Git in the header</a></li>
+      <li><a href="#changes">The changes panel</a></li>
+      <li><a href="#branches">A branch per pane</a></li>
+      <li><a href="#servers">Servers and preview</a></li>
+      <li><a href="#docker">Docker</a></li>
+      <li><a href="#simulators">Simulators</a></li>
+      <li><a href="#notes">Notes</a></li>
+    </ol>
+    <h2>Work in phases</h2>
+    <ol>
+      <li><a href="#phases">Next phase</a></li>
+      <li><a href="#auto-phases">Automatic phases</a></li>
+      <li><a href="#last-line">Pane status lines</a></li>
+      <li><a href="#tracks">Tracks</a></li>
+      <li><a href="#turns">Taking turns</a></li>
+    </ol>
+    <h2>Codex</h2>
+    <ol>
+      <li><a href="#codex">Codex panes</a></li>
+      <li><a href="#native-codex">Native Codex (preview)</a></li>
+    </ol>
+    <h2>Your Mac</h2>
+    <ol>
+      <li><a href="#sessions">Sessions that survive</a></li>
+      <li><a href="#power">Awake and asleep</a></li>
+      <li><a href="#themes">Themes</a></li>
+      <li><a href="#streamer">Streamer mode</a></li>
+      <li><a href="#menubar">The menu bar icon</a></li>
+      <li><a href="#touchbar">Touch Bar</a></li>
+    </ol>
+    <h2>Reference</h2>
+    <ol>
+      <li><a href="#settings">Settings, page by page</a></li>
+      <li><a href="#shortcuts">Keyboard shortcuts</a></li>
+      <li><a href="#files">Where things are stored</a></li>
+      <li><a href="#license">License, trial and updates</a></li>
+      <li><a href="#help">Getting help</a></li>
+    </ol>
+  </nav>
+</details>
+
+<article>
+<header>
+  <h1>The Mulembe guide</h1>
+  <p class="lead">Start with the first part: it takes ten minutes and gets you running several agents at once. Then read about any feature when you need it. Everything Mulembe does is on this page.</p>
+</header>
+
+<!-- ============================================================ GET STARTED -->
+<div class="part">
+<p class="eyebrow">Part 1</p>
+<h2>Get started</h2>
+<p class="intro">Ten minutes from download to a window full of agents.</p>
+
+<section class="topic" id="install">
+<h3>Install and first launch</h3>
+<ol class="steps">
+  <li><a href="download/Mulembe.dmg">Download Mulembe</a>, open <code>Mulembe.dmg</code> and drag <b>Mulembe</b> into <b>Applications</b>. It needs macOS 13 Ventura or later. The <a href="install.html">install page</a> has pictures of each step.</li>
+  <li>Open it from Applications. macOS asks once whether to open an app from the internet: click <b>Open</b>. Your 14-day trial starts, with every feature and no account or card.</li>
+  <li>macOS may say Mulembe added a background item. Leave it on in <b>System Settings › General › Login Items &amp; Extensions</b>. That's what keeps your agents running when Mulembe closes.</li>
+  <li>The <b>Mulembe Tutorial</b> opens: ten short pages. Page with <kbd>←</kbd> and <kbd>→</kbd>. Its last button, <b>Show Me a Pane</b>, starts the <b>Pane Tour</b>: a bubble points at each button in a pane's header and says what it does. Both are in the <b>Help</b> menu anytime.</li>
+</ol>
+<div class="tip"><p><b>You need Claude Code or Codex.</b> Mulembe runs your agents, it doesn't replace them. If you use Claude Code, install it with its own installer and sign in once. For Codex, Mulembe can install it for you when you add a ChatGPT account.</p></div>
+</section>
+
+<section class="topic" id="first-pane">
+<h3>Your first pane</h3>
+<p>A pane is a full terminal. By default each new pane starts Claude Code in its folder.</p>
+<ol class="steps">
+  <li>Press <kbd>⌘D</kbd>, or click <b>+</b> in a pane's header. The new pane asks <b>Where should this pane start?</b></li>
+  <li>Pick a row: <b>Same folder</b>, <b>Home folder</b>, one of your favorite folders (★), or <b>Choose a folder…</b>. You can also type a path (<kbd>Tab</kbd> completes it). Use <kbd>↑</kbd> <kbd>↓</kbd> or the numbers <kbd>1</kbd> to <kbd>9</kbd>, then <kbd>Return</kbd>. <b>Terminal only</b> opens the same folder without an agent.</li>
+  <li>Claude starts in that folder. Type a task and press <kbd>Return</kbd>, like in any terminal.</li>
+</ol>
+<p>Click ☆ beside a folder in that list to make it a favorite. Favorites also live in <b>Settings › General › Favorite folders</b>. To open a project straight away, press <kbd>⌘P</kbd> (<b>Open Project…</b>): <kbd>Return</kbd> opens it in a new pane, <kbd>⌘Return</kbd> in a new window. In Finder you can right-click a folder and choose <b>Services › New Mulembe Pane Here</b>, or drop a folder on Mulembe's Dock icon.</p>
+<figure><picture><source type="image/webp" srcset="assets/app-800.webp 800w, assets/app-1600.webp 1600w" sizes="(max-width: 808px) calc(100vw - 48px), 760px"><img src="assets/app.jpg" width="1600" height="900" alt="Mulembe with four Claude Code panes side by side." loading="lazy" decoding="async"></picture><figcaption>Four panes, four agents. Each header shows the project, its branch, its servers and its account.</figcaption></figure>
+</section>
+
+<section class="topic" id="first-account">
+<h3>Add your accounts</h3>
+<p>Every pane runs on one account, and different panes can use different ones. Mulembe starts with your usual Claude login as the <b>Default</b> account.</p>
+<ol class="steps">
+  <li>Click the colored <b>account badge</b> at the right of a pane's header.</li>
+  <li>Choose <b>Add Account › Claude…</b>, <b>ChatGPT (Codex)…</b> or <b>Google (Antigravity)…</b>.</li>
+  <li>For Claude, give the account a name like “Work”. A pane opens on it and Claude walks you through logging in, in your browser.</li>
+  <li>To move a pane to another account, click its badge and pick one. Choose <b>Keep the Conversation</b> and Claude carries on where it was.</li>
+</ol>
+<p>Mulembe never reads your tokens. Each account signs in through Claude Code's or Codex's own login, in a folder of its own. <a href="#accounts">More about accounts</a>.</p>
+</section>
+
+<section class="topic" id="many-agents">
+<h3>Run several agents</h3>
+<p>Open a pane for each job, give each its task, and let them work. Panes arrange themselves: two side by side, four in a square, up to sixteen.</p>
+<ul>
+  <li><b>Go to a pane</b> with <kbd>⌘1</kbd> to <kbd>⌘9</kbd>, or <kbd>⌥⌘</kbd> and an arrow key.</li>
+  <li><b>Make one big</b>: double-click its header, or press <kbd>⇧⌘↩</kbd>. Do it again to go back.</li>
+  <li><b>Rearrange</b>: drag a header onto another pane to swap them.</li>
+  <li><b>Talk instead of typing</b>: hold <kbd>Control</kbd>, speak, let go.</li>
+</ul>
+</section>
+
+<section class="topic" id="needs-you">
+<h3>When an agent needs you</h3>
+<p>You don't have to watch the panes. Each one tells you how it's doing:</p>
+<ul>
+  <li>A <b>spinner</b> in the header: the agent is working.</li>
+  <li><b>Orange</b> and a soft chime: it needs you. It's asking a question, or it finished.</li>
+  <li>A <b>blue dot</b>: new output you haven't seen.</li>
+</ul>
+<p>In another app? A notification appears. Click it to land on the pane. The Dock icon counts how many agents wait for you, and the <b>agents pill</b> at the bottom right of the window counts who's working and who needs you.</p>
+<figure><picture><source type="image/webp" srcset="assets/notifications-800.webp 800w, assets/notifications-1500.webp 1500w" sizes="(max-width: 808px) calc(100vw - 48px), 760px"><img src="assets/notifications.jpg" width="1500" height="900" alt="A pane turned orange, a notification for it, and a badge on the Dock icon." loading="lazy" decoding="async"></picture></figure>
+</section>
+
+<section class="topic" id="nothing-stops">
+<h3>Quit anytime</h3>
+<p>Every pane runs in its own background session. Quit Mulembe, let it update, even let it crash: your agents keep working. Open it again and each pane reconnects, history and all. After a Mac restart, Mulembe brings back every pane and resumes each conversation.</p>
+<p>That's the whole idea. From here on, the guide explains each feature in detail.</p>
+</section>
+</div>
+
+<!-- ============================================================ PANES -->
+<div class="part">
+<p class="eyebrow">Part 2</p>
+<h2>Panes and windows</h2>
+<p class="intro">How to add, arrange, zoom, park and find panes, in one window or many.</p>
+
+<section class="topic" id="grid">
+<h3>Panes and the grid</h3>
+<h4>Adding panes</h4>
+<p><b>Shell › New Pane</b> (<kbd>⌘D</kbd> or <kbd>⌘T</kbd>), the <b>+</b> in the header, or the menu bar icon's <b>Panes › Add Pane</b>. The new pane opens right after the one you're in, on the same account. To set the count at once, use the menu bar icon's <b>Panes › Number of Panes</b>: 1, 2, 3, 4, 6, 9, 12 or 16. If a pane that would go still runs something, Mulembe asks first.</p>
+<h4>Selecting a pane</h4>
+<ul>
+  <li>Click it. The selected pane glows in the theme's accent color.</li>
+  <li><kbd>⌘1</kbd> to <kbd>⌘9</kbd> picks a pane by its number. The number is in the header.</li>
+  <li><kbd>⌘]</kbd> and <kbd>⌘[</kbd> go to the next and previous pane.</li>
+  <li><kbd>⌥⌘</kbd> and an arrow goes to the pane in that direction, and on to the window on the next screen at the edge.</li>
+</ul>
+<p>The panes you're not in are dimmed a little. Change how much in <b>Settings › Appearance › Dim panes you're not in</b>.</p>
+<h4>Sizes and layouts</h4>
+<p>Drag the gap between two panes to resize them. Double-click a gap to make them equal again. With two or three panes, every header has a <b>layout</b> button. Two panes go <b>Side by Side</b> or <b>Stacked</b>. Three go <b>Tall Pane on the Right</b>, <b>Tall Pane on the Left</b>, <b>Three Columns</b>, <b>Three Rows</b> or <b>Two on Top, One Below</b>. Each window remembers its own. Set the default in <b>Settings › Appearance › Layout</b>.</p>
+</section>
+
+<section class="topic" id="arrange">
+<h3>Move, zoom and close</h3>
+<h4>Moving and swapping</h4>
+<ul>
+  <li><b>Drag a header</b> (the ☰ grip or any empty part of it). Drop it on the middle of another pane to swap the two. Drop it on a pane's outer edge to place it beside. It works across windows and screens.</li>
+  <li><kbd>⌃⌘</kbd> and an arrow swaps the pane with its neighbor. At the window's edge it moves to the window on the next screen.</li>
+  <li>Right-click a header for <b>Move Left/Right/Up/Down</b>, <b>Swap With</b> and <b>Move to Window</b>. <b>Shell › Move Pane to New Window</b> gives a pane its own window.</li>
+</ul>
+<p>Whatever runs in the pane keeps running while it moves.</p>
+<h4>Zoom one pane</h4>
+<p>The pane fills the window, and the others keep working behind it. Any of these zooms in and back out:</p>
+<ul>
+  <li>Double-click the header.</li>
+  <li><kbd>⇧⌘↩</kbd>, or <b>View › Zoom Pane</b>.</li>
+  <li>The ⤢ button in the header.</li>
+  <li>Double-tap with two fingers on the trackpad, or pinch out (pinch in to go back).</li>
+</ul>
+<p>A yellow <b>zoomed</b> chip in the header reminds you. The text gets a little bigger while zoomed.</p>
+<figure><picture><source type="image/webp" srcset="assets/zoom-800.webp 800w, assets/zoom-1600.webp 1600w" sizes="(max-width: 808px) calc(100vw - 48px), 760px"><img src="assets/zoom.jpg" width="1920" height="600" alt="Four panes, and one of them filling the window after a double-click on its header." loading="lazy" decoding="async"></picture></figure>
+<h4>Closing and reopening</h4>
+<p><kbd>⌘W</kbd>, the ✕ in the header, or <b>Close Pane</b> in its menu. An idle agent or shell closes at once. If an agent is working or a program runs, Mulembe asks first. Closed the wrong one? <b>Shell › Reopen Closed Pane</b> (<kbd>⇧⌘T</kbd>) brings it back in its old spot. Within 10 minutes it comes back exactly as it was, with the agent still running. After that, the agent starts again in its last conversation. Mulembe remembers the last 10 closed panes.</p>
+<h4>Names, main panes and sub-panes</h4>
+<ul>
+  <li><b>Rename</b>: <kbd>⇧⌘R</kbd>, or the Name field in <a href="#pane-settings">pane settings</a>. Leave it empty to show the project's name.</li>
+  <li><b>Main pane</b>: right-click the header and tick <b>Main Pane</b>. Use it for the pane you keep open for a project. It never says it's safe to close, and closing it always asks.</li>
+  <li><b>Sub-panes</b>: <b>Make Sub-Pane of</b> numbers a pane after another one (5-1, 5-2) and moves it beside it. Panes that automatic phases open are sub-panes too. <b>Close Sub-Panes of Pane N</b> closes them together.</li>
+</ul>
+</section>
+
+<section class="topic" id="header">
+<h3>The pane header</h3>
+<p>Everything about a pane, in one line. Hover over any part to see what it means. <b>Help › Pane Tour</b> walks you through it.</p>
+<h4>On the left</h4>
+<ul>
+  <li><b>Status</b>: a spinner while the agent works, an orange bell when it needs you, a blue dot for new output.</li>
+  <li><b>Number and name</b>: press <kbd>⌘</kbd> and the number to go there. A custom name shows the project's name after it, dimmed.</li>
+  <li><b>Git</b>: the branch ⑂, files changed ● (orange), commits to push ↑ (green) and new commits to pull ↓ (blue). See <a href="#git">Git in the header</a>.</li>
+  <li><b>Chips</b>: “own branch” for a <a href="#branches">branch pane</a>, the subfolder when the pane is deeper than the project's root, “preview” or “notes” while those are open, “zoomed”, and “typing in all panes”.</li>
+  <li><b>The agent's current task</b>, when the pane is wide enough.</li>
+</ul>
+<h4>On the right</h4>
+<p>Pills appear only when they apply:</p>
+<ul>
+  <li><b>Subagents</b> (purple): the agents Claude started, with their model and effort. See <a href="#subagents">Subagents</a>.</li>
+  <li><b>🌐 :3000</b>: servers your project runs. See <a href="#servers">Servers</a>.</li>
+  <li><b>🐳</b>: the project's Docker containers. See <a href="#docker">Docker</a>.</li>
+  <li><b>📱</b> with a memory figure: a running iOS simulator or Android emulator. See <a href="#simulators">Simulators</a>.</li>
+  <li><b>Phases</b> and <b>turns</b>: progress of automatic phases, and waiting for a build or simulator. See <a href="#phases">Work in phases</a>.</li>
+  <li><b>Phone</b> icon: <a href="#remote">Remote Control</a>, green when it's on.</li>
+  <li><b>Layout</b> (with 2 or 3 panes) and <b>zoom</b> ⤢.</li>
+</ul>
+<p>On the selected pane you also get <b>⋯</b> (the pane's menu: editor, changes, preview, notes, own branch and more), the <b>pane settings</b> button, the <b>microphone</b>, <b>+</b> and <b>✕</b>. Last comes the <b>account badge</b>.</p>
+<h4>The right-click menu</h4>
+<p>Right-click a header, or click ⋯, for everything else: rename, side chat, park, main pane, Remote Control, <b>Restart Claude (Keep Conversation)</b>, <b>Copy the Message You're Typing</b>, moving, <b>Open in</b> your editor or Finder, favorites, <b>Show Changes</b>, <b>Open Pull Request</b>, <b>Open on GitHub</b>, preview, notes, branch panes, pane settings and close.</p>
+</section>
+
+<section class="topic" id="pane-settings">
+<h3>Pane settings</h3>
+<p>Press <kbd>⌘I</kbd>, or click the settings button in the header. The settings are for this pane only, take effect at once, and are saved with your layout and profiles.</p>
+<div class="table"><table>
+<thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Name</td><td>Shown in the header instead of the project's name.</td></tr>
+<tr><td>Text size</td><td>This pane's own size, 8 to 40 pt, or <b>Follow window</b>.</td></tr>
+<tr><td>Color</td><td>Tints the header: red, orange, yellow, green, teal, blue, purple or pink.</td></tr>
+<tr><td>This project's main pane</td><td>See <a href="#arrange">main panes</a>.</td></tr>
+<tr><td>Run on start</td><td>A command typed into the pane whenever Mulembe opens it again, for example <code>claude --continue</code>.</td></tr>
+<tr><td>This pane only</td><td>Its own theme, Keep alive, Start Claude, Resume Claude, Offer to continue, “Needs you” alerts, hover effects, Remote Control and voice language. Each is Default (the app's setting), On or Off.</td></tr>
+</tbody></table></div>
+<p>Session and start options apply the next time the pane starts. <b>All Settings…</b> opens the app's settings.</p>
+</section>
+
+<section class="topic" id="windows">
+<h3>Windows and screens</h3>
+<ul>
+  <li><b>New Window</b> (<kbd>⌘N</kbd>) opens with four panes, on a screen that has no Mulembe window yet.</li>
+  <li><b>New Window on Every Screen</b> (<kbd>⌥⌘N</kbd>) fills each of your screens.</li>
+  <li><b>Close Window</b> (<kbd>⇧⌘W</kbd>) asks first if programs run. The red button on your last window only hides it, and its shells keep running. Get it back from the menu bar icon or the Dock.</li>
+  <li><b>Window › Move Window to Screen</b>, <b>Show All Windows</b> (<kbd>⌥⌘0</kbd>) and full screen (<kbd>⌃⌘F</kbd>). <b>Settings › General</b> can open Mulembe in full screen every time.</li>
+</ul>
+<p>Moving a pane past the edge of a window with <kbd>⌃⌘</kbd> and an arrow takes it to the window on the next screen.</p>
+</section>
+
+<section class="topic" id="parking">
+<h3>Parking panes</h3>
+<p>Done with a pane for now, but not for good? Park it. Right-click the header and choose <b>Park Pane</b>, or drag the pane onto the strip at the bottom of the window.</p>
+<ul>
+  <li>The pane leaves the grid and becomes a tab at the bottom left, like “💤 2 Project”. Click the tab to bring it back.</li>
+  <li>A parked pane sends no alerts. Its Remote Control turns off until it's back.</li>
+  <li>If its Claude is working, it finishes first. Once idle, Claude closes to free its memory and comes back with the same conversation when you click the tab. Turn this off in the menu bar icon's <b>Performance › Parked Panes Free Claude's Memory</b>.</li>
+  <li>The project's Docker stops too, unless another pane is working in it. It starts again when you bring the pane back.</li>
+</ul>
+<h4>Folders</h4>
+<p>Drag one parked tab onto another and they become a folder. You can also choose <b>Park in Folder › New Folder…</b> or right-click the bar. A folder's menu has <b>Bring All Back</b>, <b>Rename Folder…</b>, <b>Take Out of Folder</b> and <b>Delete Folder</b> (its panes stay). Drag tabs to reorder them. A pane remembers its folder, so parking it again puts it back there.</p>
+<p>Each parked tab still shows its git counts and a Remote Control switch. A project you leave for two hours with Docker running gets a card offering to stop it.</p>
+</section>
+
+<section class="topic" id="overview">
+<h3>Finding your agents</h3>
+<h4>The agents pill</h4>
+<p>At the bottom right of each window, for example “3 agents: 1 needs you · 2 working”. Click it for a live look at any agent's screen, updated every second, without leaving your pane. <b>Show Pane</b>, <kbd>Return</kbd> or a double-click takes you there.</p>
+<h4>Agents Overview</h4>
+<p><kbd>⌘O</kbd> lists every pane in every window: its project, what the agent is doing, its account and when it last moved. Agents that need you come first. <kbd>Return</kbd> goes to the selected one.</p>
+<figure><picture><source type="image/webp" srcset="assets/overview-800.webp 800w, assets/overview-1600.webp 1600w" sizes="(max-width: 808px) calc(100vw - 48px), 760px"><img src="assets/overview.jpg" width="1600" height="800" alt="The agents overview, listing every pane with its project, task, account and last activity." loading="lazy" decoding="async"></picture></figure>
+<h4>Find Pane</h4>
+<p><kbd>⌘J</kbd>, or 🔍 in the parked bar. Type part of a name, folder, project or task. <kbd>Return</kbd> goes to it, and brings it back first if it's parked.</p>
+</section>
+
+<section class="topic" id="profiles">
+<h3>Profiles</h3>
+<p>A profile is a saved set of windows and panes: their folders, accounts, names, colors and layout. Use one per kind of work, like “Client” and “Side projects”.</p>
+<ul>
+  <li><b>Save</b>: <b>Shell › Save as Profile…</b> (<kbd>⌥⌘S</kbd>). Tick <b>Start claude --continue in every pane</b> to pick up the last conversations when you open it.</li>
+  <li><b>Open, update, rename, delete</b>: the menu bar icon's <b>Profiles</b>, or <b>Settings › Profiles</b>.</li>
+  <li><b>New Profile from Project Folders…</b> picks several folders and makes a pane for each.</li>
+  <li><b>Save changes to the current profile automatically</b> is in Settings › Profiles.</li>
+</ul>
+<p>Switching profiles doesn't stop anything kept alive: those panes just disconnect and keep running. Your current layout is also saved by itself every few seconds, so you never lose it.</p>
+</section>
+</div>
+
+<!-- ============================================================ AGENTS -->
+<div class="part">
+<p class="eyebrow">Part 3</p>
+<h2>Working with agents</h2>
+<p class="intro">Typing, talking, and keeping track of what each agent is doing.</p>
+
+<section class="topic" id="typing">
+<h3>Typing and editing</h3>
+<h4>Claude's message field works like a text editor</h4>
+<ul>
+  <li><kbd>⌘A</kbd> selects your whole message, not the whole screen.</li>
+  <li><kbd>⇧</kbd> with arrows selects by character, <kbd>⇧⌥</kbd> by word, <kbd>⇧⌘←</kbd> <kbd>⇧⌘→</kbd> to the start or end of the line.</li>
+  <li>With a selection, <kbd>⌫</kbd> deletes it and typing replaces it.</li>
+  <li><kbd>⇧↩</kbd> or <kbd>⌥↩</kbd> starts a new line instead of sending.</li>
+  <li><kbd>⌥←</kbd> <kbd>⌥→</kbd> jump a word, <kbd>⌘←</kbd> <kbd>⌘→</kbd> go to the start or end, <kbd>⌥⌫</kbd> deletes a word and <kbd>⌘⌫</kbd> the line. <kbd>⌘Z</kbd> brings back what you just deleted.</li>
+</ul>
+<h4>Copy and paste</h4>
+<ul>
+  <li><kbd>⌘C</kbd> with nothing selected copies the message you're typing. Pasted-text labels are expanded back to the real text.</li>
+  <li><kbd>⌘V</kbd> pastes as one block. With an image on the clipboard, Claude gets the image.</li>
+  <li>Hold <kbd>⌥</kbd> or <kbd>⇧</kbd> while dragging to select text where the program uses the mouse.</li>
+  <li>Drop files on a pane to type their paths.</li>
+</ul>
+<h4>Links, files and images</h4>
+<p>Click a web address or <code>localhost:3000</code> to open it. If a link's text hides where it really goes, Mulembe asks first. Click a file name to show it in Finder. Click <code>[Image #1]</code> to see the image you pasted.</p>
+<h4>History, find and clear</h4>
+<ul>
+  <li>Scroll back with the trackpad. Typing takes you back to the live view.</li>
+  <li><kbd>⌘F</kbd> finds text in the pane, <kbd>⌘G</kbd> and <kbd>⇧⌘G</kbd> go to the next and previous match.</li>
+  <li><kbd>⌘K</kbd> clears the screen and its history.</li>
+  <li>In Claude, <kbd>↑</kbd> walks through your earlier prompts, with a counter above the field.</li>
+</ul>
+<h4>Screenshot to Pane</h4>
+<p><b>Shell › Screenshot to Pane</b>: drag over part of the screen and the picture's path goes into the pane. The first time, macOS asks for Screen Recording permission. Without it, take a screenshot with <kbd>⇧⌘4</kbd> and drag the thumbnail onto the pane.</p>
+<h4>Type in all panes</h4>
+<p><b>Shell › Type in All Panes</b> (<kbd>⌥⌘I</kbd>) sends what you type to every pane in the window. All panes glow red while it's on. Press <kbd>⌥⌘I</kbd> again to stop.</p>
+</section>
+
+<section class="topic" id="voice">
+<h3>Voice</h3>
+<p><b>Hold <kbd>Control</kbd>, speak, let go.</b> Your words appear in the selected pane as you say them, and fix themselves as you go. Mulembe never presses Return for you, so you can check the text first. Any other key cancels. A quick tap of Control or a shortcut like <kbd>⌃C</kbd> never starts it.</p>
+<p>Prefer not to hold a key? Click the microphone in the header, or press <kbd>⇧⌘D</kbd>. Dictation stops after a short pause or when you click again. <kbd>Esc</kbd> cancels.</p>
+<figure><picture><source type="image/webp" srcset="assets/voice-800.webp 800w, assets/voice-1500.webp 1500w" sizes="(max-width: 808px) calc(100vw - 48px), 760px"><img src="assets/voice.jpg" width="1500" height="706" alt="Words appearing in a pane while Control is held." loading="lazy" decoding="async"></picture></figure>
+<h4>Setting it up</h4>
+<ol class="steps">
+  <li>The first time, macOS asks for the microphone and speech recognition. Allow both.</li>
+  <li>Pick a language in <b>Settings › Mouse &amp; Voice</b>: System Language, Polski, English (US), English (UK), Deutsch, Español or Français. Each pane can have its own in <a href="#pane-settings">pane settings</a>.</li>
+  <li>Pick a microphone there too, or leave it on Automatic.</li>
+</ol>
+<ul>
+  <li><b>Listen on this Mac</b> (on by default) uses Apple's on-device speech models. A language's model downloads once. Languages your Mac can't recognize by itself use Apple's speech recognition instead.</li>
+  <li><b>Improve dictated prompts</b> (off by default) asks Apple Intelligence to turn what you said into a clear prompt. It needs macOS 26 and Apple Intelligence.</li>
+  <li>Turn off <b>Hold Control to talk</b> to give Control back to macOS Dictation.</li>
+  <li>One dictation lasts up to two minutes.</li>
+</ul>
+</section>
+
+<section class="topic" id="compose">
+<h3>Compose and snippets</h3>
+<p>For a longer prompt, press <kbd>⌘E</kbd>. In this window <kbd>Return</kbd> makes a new line and <kbd>⌘Return</kbd> sends. <b>Send to</b> picks one pane or every pane in the window.</p>
+<p><b>Snippets</b> are prompts you use often. Mulembe comes with “Review and fix”, “Run tests and fix”, “Explain this project” and “Commit”. Add your own with <b>Save Current Text as Snippet…</b>. The window has a microphone too.</p>
+</section>
+
+<section class="topic" id="btw">
+<h3>btw · side chat</h3>
+<p>Want to ask Claude something without derailing the work? Press <kbd>⇧⌘B</kbd>, or type <code>/btw</code> and <kbd>Return</kbd> in Claude. A side chat opens with a copy of the pane's conversation. It knows everything the main Claude knows, works while the main one is busy, and nothing you ask there goes into the main conversation.</p>
+<p>The side chat can float, sit beside or below the terminal, or fill the pane. Double-click its bar to fill. Its place and size are remembered. Closing it ends the side chat.</p>
+</section>
+
+<section class="topic" id="alerts">
+<h3>Alerts and status</h3>
+<h4>When a pane asks for you</h4>
+<ul>
+  <li>Claude stops after working for a few seconds, because it's done or has a question.</li>
+  <li>Codex asks for approval or finishes.</li>
+  <li>A command that ran for 10 seconds or more ends, like a build or <code>npm install</code>.</li>
+  <li>A program rings the terminal bell.</li>
+</ul>
+<p>You get an orange header, a chime, a Dock badge, and a notification if you're in another app. Looking at the pane clears it. You aren't alerted about the pane you're watching, and parked panes never alert.</p>
+<h4>Choosing the sound</h4>
+<p>Pick one of ten sounds, or none, in <b>Settings › Claude › “Needs you” alerts</b> or the menu bar icon's <b>Alerts</b>. Turn alerts off for one pane in its <a href="#pane-settings">settings</a>.</p>
+<h4>Message times</h4>
+<p>Turn on <b>Show the time of each message</b> in Settings › Claude, and each reply shows when it came, quietly beside it.</p>
+<h4>The status badge</h4>
+<p>Above Claude's message field a small badge says where the pane stands: <b>Working</b>, <b>Safe to close</b> (green), <b>Keep open: waiting</b> (purple) or <b>Needs your attention</b> (orange). It reads the last line of Claude's last reply. To get it, tell Claude how to end its replies. See <a href="#last-line">Pane status lines</a>.</p>
+</section>
+
+<section class="topic" id="subagents">
+<h3>Subagents</h3>
+<p>When Claude starts agents of its own, a purple pill in the header shows them, for example “design-critic · Opus · high effort”, or “3 agents” when space is short. Click it to see each one and how long it has run. The overview (<kbd>⌘O</kbd>) shows them too.</p>
+</section>
+</div>
+
+<!-- ============================================================ ACCOUNTS -->
+<div class="part">
+<p class="eyebrow">Part 4</p>
+<h2>Accounts and limits</h2>
+<p class="intro">Several accounts side by side, and what happens when one runs out.</p>
+
+<section class="topic" id="accounts">
+<h3>Accounts</h3>
+<p>There are three kinds. <b>Claude</b> accounts run Claude Code. <b>ChatGPT (Codex)</b> accounts run Codex. One <b>Google (Antigravity)</b> account per Mac runs Antigravity CLI.</p>
+<h4>Adding one</h4>
+<ul>
+  <li>From any account badge: <b>Add Account › Claude…</b>, <b>ChatGPT (Codex)…</b> or <b>Google (Antigravity)…</b>. Or from <b>Settings › Accounts</b>.</li>
+  <li><b>Claude</b>: name it, and a pane opens where Claude walks you through logging in. Each extra account gets its own folder, <code>~/.claude-accounts/&lt;name&gt;</code>.</li>
+  <li><b>ChatGPT</b>: the first one uses Codex's own sign-in. If Codex isn't installed, Mulembe installs it first, then a browser opens to sign in, unless you already are. Later ChatGPT accounts get a name, like Claude ones.</li>
+  <li><b>Google</b>: Mulembe installs Antigravity CLI if needed, and you sign in with your Google account in the browser.</li>
+</ul>
+<h4>Switching</h4>
+<p>Click a pane's badge and pick an account. If Claude is running you choose <b>Keep the Conversation</b> (Claude moves the conversation over and carries on) or <b>Start Fresh</b>. <b>Switch All Panes To</b> moves every pane at once and makes that account the default for new panes. In <b>Settings › Accounts</b>, <b>New panes use</b> sets whether a new pane takes the account of the pane it was opened from, or always a set one.</p>
+<h4>How the badge looks</h4>
+<p>From the badge's menu, <b>Badge Shows</b> picks what it says: Nickname (the part of the email before the @), Full Email, Account Name, Default / Secondary, just a dot, or your own text. <b>Color</b> picks its color. In narrow panes the badge shrinks to a dot.</p>
+<h4>Log in, log out, remove</h4>
+<p>Each account's row in Settings › Accounts has <b>Log In…</b> or <b>Log Out…</b> and <b>Remove</b>. Logging out keeps your conversations and settings. Removing keeps the login and folder, so you can add it back under the same name.</p>
+</section>
+
+<section class="topic" id="limits">
+<h3>Usage and limits</h3>
+<h4>Seeing your usage</h4>
+<p><b>Settings › Accounts</b> shows two bars for each Claude account, <b>Session</b> and <b>Weekly</b>, turning orange at 70% and red at 90%. Mulembe reads them from Claude Code's status line, so they fill in once a pane's status line shows session and weekly usage. Until then they say “no usage yet”.</p>
+<h4>When an account hits its limit</h4>
+<p>A card appears at the bottom of the pane, saying which limit it hit and when it resets. You choose:</p>
+<ul>
+  <li><b>Continue on “Other account”</b>: the conversation moves to another account and Claude keeps going now, with everything it knew. With several accounts, pick from a list that shows each one's usage. With none, the button is <b>Add Account…</b>.</li>
+  <li><b>Continue at 15:00</b>: a minute after the reset, Mulembe tells Claude to continue where it left off. This happens by itself when <b>Continue when the usage limit resets</b> is on (it is by default). Pressing Return in the pane or closing the card cancels it. If you've typed something in the meantime, you get an alert instead.</li>
+</ul>
+<p>When one model hits its own limit, the card offers to switch to the next one down, like <b>Switch to Sonnet</b>, and continue.</p>
+<p>Two more settings in Settings › General can stop Docker and shut down simulators for an account's projects when it hits a limit, so nothing runs for no reason.</p>
+<h4>Keep the 5-hour window running</h4>
+<p>Off by default. When an account's 5-hour window ends, Mulembe sends a tiny “hello” to Haiku so the next window starts right away. Each hello costs a fraction of a cent.</p>
+</section>
+
+<section class="topic" id="updates">
+<h3>Claude Code updates</h3>
+<p>With <b>Keep Claudes updated automatically</b> on (Settings › Claude › Updates, on by default), Mulembe installs new versions of Claude Code at launch and every three hours. Then it moves each Claude onto the new version, in the same conversation.</p>
+<p>It never interrupts. A Claude that's working, asking you something, holding a half-typed message or running background work waits until it's free. Before restarting one, a note on the pane counts down five seconds, and its <b>Stop</b> button keeps that Claude on its version for now.</p>
+<ul>
+  <li><b>Update Idle Claudes</b> (in Settings, and in the menu bar icon) does it now for every idle Claude.</li>
+  <li>Right-click a header and choose <b>Restart Claude (Keep Conversation)</b> to restart one by hand.</li>
+  <li>This works for Claude Code installed with its own installer.</li>
+</ul>
+</section>
+
+<section class="topic" id="remote">
+<h3>Remote Control</h3>
+<p>Use a pane's Claude from the Claude app on your phone, or from claude.ai/code, while the work runs on your Mac.</p>
+<ul>
+  <li><b>One pane</b>: click the phone icon in its header. It turns green when it's on. Or right-click the header.</li>
+  <li><b>All panes</b>: the <b>Remote Control</b> switch at the top of the menu bar icon's menu turns it on for every Claude now and for new ones. <b>Remote Control per Pane</b> lists each pane, with <b>Turn On in Active Panes</b>, <b>Turn On in All Panes (Parked Too)</b> and <b>Turn Off in All Panes</b>.</li>
+  <li><b>Settings › Claude › Phone</b>: <b>Use Claude from your phone</b>, and <b>Also for parked panes</b>.</li>
+</ul>
+<p>Each pane shows up on your phone under its own name. Parking a pane takes it off your phone until you bring it back. If you're typing when you turn it on, it switches on as soon as your message field is empty.</p>
+</section>
+</div>
+
+<!-- ============================================================ PROJECTS -->
+<div class="part">
+<p class="eyebrow">Part 5</p>
+<h2>Your projects</h2>
+<p class="intro">Git, servers, Docker and simulators, right in each pane.</p>
+
+<section class="topic" id="git">
+<h3>Git in the header</h3>
+<p>In a git project the header shows:</p>
+<ul>
+  <li><b>⑂ branch</b>: the current branch.</li>
+  <li><b>● 4</b> (orange): files with uncommitted changes. Click to open the <a href="#changes">changes panel</a>.</li>
+  <li><b>↑ 2</b> (green): commits not pushed yet.</li>
+  <li><b>↓ 3</b> (blue): new commits on GitHub you don't have yet. Click to pull.</li>
+</ul>
+<p>Pulling only fast-forwards. If both you and GitHub have new commits, Mulembe asks: <b>Pull and Merge</b>, <b>Ask Claude</b> (Claude does the merge and tells you what happened) or <b>Cancel</b>. If a merge would conflict, it's undone and nothing changes.</p>
+<p>How often Mulembe checks GitHub for new commits is in <b>Settings › General › Git</b>, from every 15 minutes to once a week, or never. The default is every hour. It talks only to your own repository, as git would.</p>
+<figure><picture><source type="image/webp" srcset="assets/git-800.webp 800w, assets/git-1600.webp 1600w" sizes="(max-width: 808px) calc(100vw - 48px), 760px"><img src="assets/git.jpg" width="1600" height="900" alt="A pane's header with its branch and change counts, and the changes panel showing a diff." loading="lazy" decoding="async"></picture></figure>
+</section>
+
+<section class="topic" id="changes">
+<h3>The changes panel</h3>
+<p>Click ● in the header, choose <b>Show Changes</b> from the pane's menu, or type <code>/diff</code> and <kbd>Return</kbd> in Claude. The panel opens beside the terminal: files on the left, the diff on the right. Drag its edge to resize it, or double-click its title to fill the pane. <b>Show Changes in Window</b> opens it in a window of its own, with <b>Copy Diff</b>.</p>
+<ul>
+  <li><b>Ask Claude</b>: select lines, type a question in the bar below and click <b>Ask</b>. It goes to the pane's Claude.</li>
+  <li><b>Right-click a file</b> to open it, show it in Finder, copy its path, <b>Discard Changes…</b> (the current version goes to the Trash) or <b>Add to .gitignore</b> (the file, all files of its type, or its folder).</li>
+</ul>
+</section>
+
+<section class="topic" id="branches">
+<h3>A branch per pane</h3>
+<p>Let an agent work on its own branch, in its own copy of the project, without touching your main folder.</p>
+<ol class="steps">
+  <li><b>Shell › New Pane on Its Own Branch…</b> (<kbd>⌥⌘B</kbd>). Name the branch (Mulembe suggests vibe-1, vibe-2 and so on). Tick <b>Start claude in the new pane</b> if you want.</li>
+  <li>A pane opens in a new git worktree next to your project, with a purple “own branch” chip.</li>
+  <li>When the work is done, choose <b>Merge “branch” into main…</b> from the pane's menu. Mulembe merges it, removes the copy and closes the pane. If there are uncommitted changes or conflicts, nothing happens.</li>
+  <li>Or choose <b>Discard Branch “branch”…</b> to throw it away. This can't be undone.</li>
+</ol>
+</section>
+
+<section class="topic" id="servers">
+<h3>Servers and preview</h3>
+<p>When your project serves something, the port appears in the header, like <b>🌐 :3000</b>. No setup: Mulembe finds servers started in the pane, by its agent, or running in the project's folder.</p>
+<ul>
+  <li><b>Click</b> it to open the app in your browser.</li>
+  <li><b>Right-click</b> (or <kbd>⌥</kbd>-click) for every address, <b>Preview :3000 in This Pane</b>, <b>Stop :3000</b> and <b>Stop All Servers</b>.</li>
+  <li><b>Set Link for This Project…</b> gives the project its own address, like <code>app.myproject.localhost</code>.</li>
+  <li><b>Only Servers Started in This Pane</b> hides servers running elsewhere in the folder.</li>
+</ul>
+<p>A server left over for two hours and quiet for 30 minutes is stopped or offered to be stopped, depending on <b>Docker and leftover servers</b> in Settings › General.</p>
+<h4>Preview inside the pane</h4>
+<p><b>Shell › Preview…</b> (<kbd>⇧⌘P</kbd>) shows a small browser in place of the terminal, which keeps running underneath. It offers addresses found on screen, or <code>http://localhost:3000</code>. If nothing answers yet, it waits and tries again every two seconds. Press <kbd>⇧⌘P</kbd> again to go back.</p>
+<figure><picture><source type="image/webp" srcset="assets/servers-800.webp 800w, assets/servers-1600.webp 1600w" sizes="(max-width: 808px) calc(100vw - 48px), 760px"><img src="assets/servers.jpg" width="1800" height="760" alt="A pane's header showing its server port and Docker containers, with the Docker menu open." loading="lazy" decoding="async"></picture></figure>
+</section>
+
+<section class="topic" id="docker">
+<h3>Docker</h3>
+<p>The 🐳 pill shows how many of the project's containers run, or “off”. Click it to see each container with its ports, and to <b>Stop</b>, <b>Start</b> or <b>Restart Docker for This Project</b>. Start brings back only what you stopped.</p>
+<p>Parking a pane stops its project's Docker, and bringing it back starts it again. A project you haven't used for two hours gets a card offering to stop it. Choose how Mulembe handles this in <b>Settings › General › Docker and leftover servers</b>: <b>Ask to stop it</b>, <b>Stop it</b> or <b>Leave it running</b>. Your data stays either way.</p>
+</section>
+
+<section class="topic" id="simulators">
+<h3>Simulators</h3>
+<p>A running iOS simulator shows as <b>📱</b> with its memory use, orange when it's busy. Android emulators get a pill of their own. Click to shut it down or show it.</p>
+<p><b>Shut down simulators agents leave running</b> (Settings › General) turns off simulators left idle for five minutes. Several agents sharing one Mac can take turns with the simulator. See <a href="#turns">Taking turns</a>.</p>
+</section>
+
+<section class="topic" id="notes">
+<h3>Notes</h3>
+<p><b>Shell › Notes</b> (<kbd>⇧⌘N</kbd>) opens a notes page for the project in place of the terminal. One Markdown file per project, saved as you type. <b>Back to Terminal</b> or <kbd>⇧⌘N</kbd> returns.</p>
+</section>
+</div>
+
+<!-- ============================================================ PHASES -->
+<div class="part">
+<p class="eyebrow">Part 6</p>
+<h2>Work in phases</h2>
+<p class="intro">Big jobs go better in steps, each in a fresh conversation. Mulembe hands the work from one pane to the next, by hand or all on its own.</p>
+
+<section class="topic" id="phases">
+<h3>Next phase</h3>
+<p>When a conversation has done one part of a plan, start the next part in a new pane with a clean context.</p>
+<ol class="steps">
+  <li>Click <b>⏭</b> in the selected pane's header, or choose <b>Shell › Start Next Phase in New Pane</b>.</li>
+  <li>Mulembe asks Claude to write the prompt for the next phase. If Claude is busy, it finishes first. The ⏭ button turns purple while you wait.</li>
+  <li>A sheet shows the next phase's name and goals, with <b>Model</b> and <b>Effort</b> pop-ups. It starts by itself after 15 seconds. Click anything in it to stop the countdown.</li>
+  <li>A new pane opens beside the old one, in the same folder and account, numbered as its sub-pane (5-1, 5-2). It starts Claude with that model and effort and gives it the prompt. The prompt is also on your clipboard.</li>
+</ol>
+<p>You don't need to set anything up. Mulembe tells Claude how to write the handoff, and Claude ends its message with a block like this:</p>
+<pre><code>&lt;next-phase phase="2" title="2 - Login screen" goals="Form|Validation|Tests" model="opus" effort="high"&gt;
+The full prompt for the next phase.
+&lt;/next-phase&gt;</code></pre>
+<p>A <code>&lt;phase-done/&gt;</code> line means there's no next phase. With neither, Claude stopped to ask you something, and nothing happens.</p>
+</section>
+
+<section class="topic" id="auto-phases">
+<h3>Automatic phases</h3>
+<p>Let a whole plan run on its own: each phase commits its work and starts the next one in a new pane.</p>
+<h4>Two ways to start</h4>
+<ul>
+  <li><b>Shell › Continue Automatically in New Panes</b>: a switch. When Claude finishes this phase, the next starts in a new pane, and so on, until Claude says there's no next phase. Turn it on anytime, even while Claude works.</li>
+  <li><b>Shell › Start Automatic Phases…</b>: Mulembe first asks Claude which phase of its plan this is and what's left. A sheet then lists every phase with its model and effort, already filled in from the plan. Change any of them, pick the <b>last phase</b> to run, and click <b>Start</b>. If there's no plan yet, Claude writes one first.</li>
+</ul>
+<h4>While it runs</h4>
+<ul>
+  <li>A pill in the header shows progress, like “4/12 done”, green when everything is finished. Click it to see every phase and where the run is.</li>
+  <li>A finished phase's pane gets a green frame. Every pane stays open.</li>
+  <li>A phase that has to wait (for a deploy, for your go) says what it waits for and stops. Tell it to go on when you're ready, and the run continues.</li>
+  <li>If a new pane didn't get its prompt, right-click ⏭ and choose <b>Start … Again</b>, or paste the prompt with <kbd>⌘V</kbd>.</li>
+</ul>
+<h4>Changing or stopping a run</h4>
+<ul>
+  <li><b>Shell › Models and Effort for Next Phases…</b> changes the next phases' models and effort, or ends the run sooner by choosing an earlier last phase.</li>
+  <li>Click the purple ⏭ and choose <b>Stop</b>. Claude finishes what it's doing, and no new phase starts. Nothing is undone.</li>
+</ul>
+<h4>Closing finished panes</h4>
+<p>Turn on <b>Close phase panes once they're safe to close</b> (Settings › Claude, or the phases menu). A phase pane that has said it's safe to close for a minute closes by itself. It never closes the main pane, the pane you're in, or a run's last pane. <kbd>⇧⌘T</kbd> brings one back.</p>
+</section>
+
+<section class="topic" id="last-line">
+<h3>Pane status lines</h3>
+<p>The <a href="#alerts">status badge</a> reads the last line of the agent's last reply. Add these lines to your project's <code>CLAUDE.md</code> (or <code>AGENTS.md</code> for Codex) and every pane tells you whether you can close it:</p>
+<pre><code>When your work in a pane ends, make the last line of your final message one of these:
+- "You can close this pane." Done, committed, nothing running or waiting.
+- "Keep this pane open: it waits for &lt;what&gt;." A background job, a review, another phase.
+- "Needs your attention: &lt;what&gt;." A go, a decision, something to run or check.</code></pre>
+<div class="table"><table>
+<thead><tr><th>Last line</th><th>Badge</th></tr></thead>
+<tbody>
+<tr><td>You can close this pane.</td><td><span class="dot" style="background:#a7c080"></span>Safe to close</td></tr>
+<tr><td>Keep this pane open: it waits for …</td><td><span class="dot" style="background:#b48ead"></span>Keep open: waiting</td></tr>
+<tr><td>Needs your attention: …</td><td><span class="dot" style="background:#e69875"></span>Needs your attention</td></tr>
+</tbody></table></div>
+<div class="tip"><p><b>Good to add too.</b> Ask your agent to write each phase's model and effort into its plan, and to name phases like “2.3 - Login screen”. The automatic phases sheet then fills itself in, and the panes get readable names.</p></div>
+</section>
+
+<section class="topic" id="tracks">
+<h3>Tracks</h3>
+<p>Some plans have parts that don't depend on each other. Tracks run them at the same time, each in its own git worktree.</p>
+<ol class="steps">
+  <li>Choose <b>Shell › Start Automatic Phases…</b> in a git project. Claude groups the phases into tracks, like “auth” and “menu”, and says which ones need a simulator and which must wait for another.</li>
+  <li>In the sheet, <b>Run the tracks at the same time, each in its own git worktree</b> is ticked. Choose how many run at once: <b>No Limit</b> or <b>At Most N at Once</b>.</li>
+  <li>Mulembe makes a worktree for each track next to your project folder, on a branch <code>track/&lt;name&gt;</code>, and opens a pane for each.</li>
+  <li>Each track runs its phases one after another. When a phase is committed, it merges main into its branch, checks that it builds and its tests pass, then merges into main.</li>
+</ol>
+<ul>
+  <li>Phases not in any track run in a track called “rest”.</li>
+  <li>A track can wait for others: it starts once they're done and merged into main.</li>
+  <li>Tracks also wait while the most you allowed already run, or while the simulator is taken. Each starts by itself when it may. <b>Start Next Waiting Track Now</b> in the phases menu starts one right away.</li>
+  <li>Click the progress pill to see each track: its current phase, how many are done, and what it waits for.</li>
+</ul>
+<p>Untick the box to run all phases one after another instead.</p>
+</section>
+
+<section class="topic" id="turns">
+<h3>Taking turns</h3>
+<p>Ten agents building and testing at once can bring a Mac to its knees. With turns, phases take turns with what loads the Mac: builds, test runs and simulators. Any number of them can work at the same time, and only the heavy parts wait.</p>
+<h4>Setting the limits</h4>
+<p><b>Settings › Claude › Phases sharing this Mac</b>. Mulembe recommends values for your Mac, marked “(Recommended)”.</p>
+<div class="table"><table>
+<thead><tr><th>Setting</th><th>What it limits</th></tr></thead>
+<tbody>
+<tr><td>Phases using simulators at once</td><td>How many phases may hold the simulator turn.</td></tr>
+<tr><td>Simulators one phase runs at once</td><td>How many simulators one phase may boot.</td></tr>
+<tr><td>Builds and test runs at once</td><td>Builds and tests running together.</td></tr>
+<tr><td>One build at a time while the Mac is short of memory</td><td>Slows down to one build when macOS reports memory pressure.</td></tr>
+<tr><td>Phases test only what they changed while they work</td><td>Phases run only the tests their change touches, and all tests once before the commit.</td></tr>
+</tbody></table></div>
+<h4>How agents take a turn</h4>
+<p>Mulembe tells every automatic phase to run builds and simulators through its <code>mulembe-turn</code> command. Panes you start yourself aren't told, but the command works in any Mulembe pane, so you can add it to your project's rules:</p>
+<pre><code>~/.config/mulembe/bin/mulembe-turn build -- xcodebuild test …   # a build or test run, when there's room
+~/.config/mulembe/bin/mulembe-turn simulator --for 15           # wait for the simulator, about 15 minutes
+~/.config/mulembe/bin/mulembe-turn expect 10                    # "I'll need it for 10 more minutes"
+~/.config/mulembe/bin/mulembe-turn alone -- ./benchmark.sh      # wait until nothing else runs
+~/.config/mulembe/bin/mulembe-turn done                         # give the turns back
+~/.config/mulembe/bin/mulembe-turn status                       # who has a turn, who waits</code></pre>
+<p>A turn taken for a command ends with the command. A kept turn ends with <code>done</code>, when the phase ends, or after the pane has been idle for 10 minutes.</p>
+<h4>Seeing and changing the line</h4>
+<ul>
+  <li>An hourglass pill shows <b>Waits to build</b> or <b>Waits for simulator</b> (purple), <b>Has simulator</b> (green), or <b>Simulator paused</b> (orange).</li>
+  <li>Click it for the line. Drag a waiting pane up or down to change the order. Each row says how long that pane expects to need, what its agent said or what it usually takes.</li>
+  <li><b>Shortest First</b> sorts the simulator line by expected time. <b>Ask How Long</b> asks each waiting agent that hasn't said.</li>
+  <li>Pause a pane's simulator turns: it keeps its place and the panes behind it go first.</li>
+  <li>Right-click the pill to free a pane's turn, move one to the front, or change the limits.</li>
+</ul>
+</section>
+</div>
+
+<!-- ============================================================ CODEX -->
+<div class="part">
+<p class="eyebrow">Part 7</p>
+<h2>Codex</h2>
+<p class="intro">OpenAI's coding agent, on your ChatGPT account, beside your Claudes.</p>
+
+<section class="topic" id="codex">
+<h3>Codex panes</h3>
+<ol class="steps">
+  <li>Add a ChatGPT account: <b>Settings › Accounts › Add ChatGPT Account…</b>, or <b>Add Account › ChatGPT (Codex)…</b> from any badge. Mulembe installs Codex if it's missing and opens the sign-in if you need it.</li>
+  <li>Any pane on a ChatGPT account starts Codex instead of Claude. <b>Shell › New Terminal Codex Pane…</b> opens one directly.</li>
+</ol>
+<p>Codex panes get nearly everything Claude panes do:</p>
+<ul>
+  <li>Working, asking and done status, with alerts and notifications.</li>
+  <li>Each pane keeps its own conversation and resumes it after a restart.</li>
+  <li>Parking: an idle parked Codex quits and comes back in the same conversation.</li>
+  <li>Next phase and automatic phases, with Codex's own models.</li>
+  <li>Voice, git, the changes panel, servers and Docker.</li>
+</ul>
+<p>Mulembe adds a footer under Codex's prompt: the model and effort, folder, branch, how full the context is, weekly usage, and the permission mode. While you scroll back, the prompt that belongs to the answer you're reading stays pinned at the top. <kbd>⌘V</kbd> pastes images, and <kbd>⇧↩</kbd> starts a new line.</p>
+<p>Not for Codex yet: the usage-limit card and continuing at reset, moving a conversation to another account, Remote Control, and the side chat.</p>
+</section>
+
+<section class="topic" id="native-codex">
+<h3>Native Codex (preview)</h3>
+<p>Native Codex panes are an early preview. Instead of a terminal, they show Mulembe's own conversation view and message field, connected to Codex directly. Turn them on in <b>Settings › Accounts › Codex › Enable new native Codex panes</b>, then choose <b>Shell › New Native Codex Pane…</b>. They need a specific Codex CLI version, and the pane tells you if yours doesn't match.</p>
+<ul>
+  <li>A message field with up to three attached images, a <b>Plan</b> or <b>Implementation</b> mode, and a model and effort picker. While Codex works, <b>Steer</b> sends to the running turn and <b>Stop</b> stops it.</li>
+  <li>Approvals and questions appear as cards: <b>Allow once</b>, <b>Decline</b> and so on.</li>
+  <li><b>Shell › Codex Conversations…</b> finds and reopens any saved conversation. <b>Reopen in Terminal Codex</b> moves one back to a terminal pane.</li>
+  <li><b>Shell › Codex Schedules…</b> sends a saved prompt every day at a set time, while Mulembe is open.</li>
+  <li><b>Open Project Terminal</b> opens a plain shell beside the pane.</li>
+</ul>
+<p>Terminal Codex panes are the dependable choice for now.</p>
+</section>
+</div>
+
+<!-- ============================================================ MAC -->
+<div class="part">
+<p class="eyebrow">Part 8</p>
+<h2>Your Mac</h2>
+<p class="intro">Sessions that outlive the app, power, looks and privacy.</p>
+
+<section class="topic" id="sessions">
+<h3>Sessions that survive</h3>
+<p>With <b>Keep sessions alive across restarts</b> on (Settings › General, on by default), each pane runs in a background session apart from the app. tmux is built into Mulembe, so there's nothing to install.</p>
+<div class="table"><table>
+<thead><tr><th>What happens</th><th>Your agents</th></tr></thead>
+<tbody>
+<tr><td>You quit Mulembe</td><td>Keep working. Each pane reconnects when you open it again.</td></tr>
+<tr><td>Mulembe updates or crashes</td><td>Keep working, the same way.</td></tr>
+<tr><td>Your Mac restarts</td><td>The sessions end, but Mulembe saved the layout. Each pane comes back and resumes its own conversation.</td></tr>
+</tbody></table></div>
+<p>After a restart, a card on the pane offers to pick up where things stopped: <b>Claude was working when Mulembe closed</b> with <b>Continue</b>, or <b>This was running when Mulembe closed</b> with <b>Run Again</b>. If a session ever stops on its own, <b>Start Again</b> resumes its conversation. Turn these off with <b>Resume conversations after a restart</b> and <b>Offer to continue unfinished work</b> in Settings › Claude.</p>
+<p><b>Mulembe › Restart Mulembe</b> restarts the app. Agents in kept sessions don't notice.</p>
+<div class="tip warm"><p><b>Keep the background item on.</b> The sessions run as a background item called Mulembe in <b>System Settings › General › Login Items &amp; Extensions</b>. If it's switched off, Mulembe tells you and offers to open that page.</p></div>
+</section>
+
+<section class="topic" id="power">
+<h3>Awake and asleep</h3>
+<p>All in <b>Settings › General › Power</b> and in the menu bar icon.</p>
+<ul>
+  <li><b>Keep Mac awake</b>: Off, While Mulembe Is Open, or While Agents Are Working. <b>Keep the screen on too</b> stops the screen from locking.</li>
+  <li><b>Keep working with the lid closed</b>: agents keep going with the lid shut. It installs a small helper once, with your password. Not in a bag: it gets warm. <b>Quit other apps while the lid is closed</b> saves power.</li>
+  <li><b>Sleep Mac when agents finish</b>: when every agent is done, Mulembe counts down a minute (with Cancel and Sleep Now) and puts the Mac to sleep. It turns itself off afterwards.</li>
+  <li><b>Screen Off While Agents Work</b>: the screen goes dark now while the Mac stays awake. Any key wakes it. If everything finishes first, the Mac sleeps.</li>
+  <li><b>Parked panes free Claude's memory</b>, <b>Shut down simulators agents leave running</b> and <b>Docker and leftover servers</b> keep an idle Mac light.</li>
+</ul>
+</section>
+
+<section class="topic" id="themes">
+<h3>Themes</h3>
+<p>Six themes made for long sessions: Midnight, Night Shift (warm, low blue light), Soft Focus (soft contrast), Dracula, Nord and Catppuccin. Pick one in <b>View › Theme</b> or from the menu bar icon. The picker stays open, so you can click through them.</p>
+<p><b>Change theme at dusk and dawn</b> (Settings › Appearance) switches between a day and a night theme at sunset and sunrise, worked out from your time zone, or at times you set. No location access needed. Each pane can have its own theme in its settings.</p>
+<figure><picture><source type="image/webp" srcset="assets/night-shift-800.webp 800w, assets/night-shift-1600.webp 1600w" sizes="(max-width: 808px) calc(100vw - 48px), 760px"><img src="assets/night-shift.jpg" width="1600" height="960" alt="Mulembe in the warm Night Shift theme." loading="lazy" decoding="async"></picture></figure>
+<h4>Text size</h4>
+<p><kbd>⌘+</kbd>, <kbd>⌘−</kbd> and <kbd>⌘0</kbd>. <b>View › Text Size Changes Apply To</b> picks whether that changes all panes, this window, or only the selected pane.</p>
+</section>
+
+<section class="topic" id="streamer">
+<h3>Streamer mode</h3>
+<p><b>View › Streamer Mode</b> (<kbd>⌃⌘P</kbd>) hides emails and login details everywhere Mulembe shows them: badges, tooltips, menus, the overview and notifications. It turns on by itself while OBS or Streamlabs runs, and off again when they quit. Find it in <b>Settings › Privacy</b>.</p>
+</section>
+
+<section class="topic" id="menubar">
+<h3>The menu bar icon</h3>
+<p>The small grid in the menu bar holds the things you reach for without switching to a window. Right-clicking Mulembe's Dock icon shows the same menu.</p>
+<ul>
+  <li><b>Remote Control</b> for all your Claudes.</li>
+  <li><b>Work</b>: Agents Overview, Open Project, Profiles, Panes and Windows.</li>
+  <li><b>Claude</b>: Update Idle Claudes, Remote Control per pane, Continue When the Limit Resets, Alerts.</li>
+  <li><b>Mac</b>: Keep Mac Awake, Sleep Mac When Agents Finish, Screen Off While Agents Work, and Performance (memory use and the switches that keep the Mac light).</li>
+  <li><b>Look</b>: theme, text size, streamer mode.</li>
+  <li>Settings, Help and Quit.</li>
+</ul>
+</section>
+
+<section class="topic" id="touchbar">
+<h3>Touch Bar</h3>
+<p>On a MacBook Pro with a Touch Bar: a dot for each pane (orange when it asks, green when it finished), <b>Continue</b>, <b>Yes, do it</b>, <b>Push</b>, Esc to stop, <b>/model</b>, an account switch, your usage and the microphone. Add more with <b>View › Customize Touch Bar…</b>, like /compact, /clear, Commit, Review or Overview.</p>
+</section>
+</div>
+
+<!-- ============================================================ REFERENCE -->
+<div class="part">
+<p class="eyebrow">Part 9</p>
+<h2>Reference</h2>
+<p class="intro">Every setting, every shortcut, and where Mulembe keeps things.</p>
+
+<section class="topic" id="settings">
+<h3>Settings, page by page</h3>
+<p>Open with <kbd>⌘,</kbd>. Most Claude settings can be changed for a single pane in its <a href="#pane-settings">pane settings</a>.</p>
+<div class="table"><table>
+<thead><tr><th>Page</th><th>What's on it</th></tr></thead>
+<tbody>
+<tr><td>General</td><td>Full screen at start, open at login, favorite folders, keep sessions alive, power (awake, screen, lid, sleep when done, Docker and leftover servers, parked panes, simulators, what to stop at a usage limit), how often to check GitHub, and <b>Open Config File</b>.</td></tr>
+<tr><td>Claude</td><td>Start Claude in new panes, resume after a restart, offer to continue, “Needs you” alerts and sound, exact alerts from Claude, message times, closing safe phase panes, continue at limit reset, keep the 5-hour window running, phases sharing this Mac, Remote Control, and updates.</td></tr>
+<tr><td>Accounts</td><td>Every account with its usage, badge, log in or out and remove. Which account new panes use. Add Claude, ChatGPT and Antigravity accounts. Codex options.</td></tr>
+<tr><td>Profiles</td><td>Your profiles: open, update, rename, delete. Save the current layout, make one from project folders, save changes automatically.</td></tr>
+<tr><td>Appearance</td><td>Theme, day and night themes, default layouts for 2 and 3 panes, Codex activity animation, dimming of other panes, text size and what it applies to.</td></tr>
+<tr><td>Mouse &amp; Voice</td><td>Hover effects. Hold Control to talk, listen on this Mac, improve dictated prompts, language and microphone.</td></tr>
+<tr><td>Privacy</td><td>Streamer mode, and turning it on by itself while OBS runs.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="topic" id="shortcuts">
+<h3>Keyboard shortcuts</h3>
+<p>Press <kbd>⌘/</kbd> in Mulembe for this list on one page.</p>
+<div class="table keys"><table>
+<thead><tr><th>Keys</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><kbd>⌘D</kbd> or <kbd>⌘T</kbd></td><td>New pane</td></tr>
+<tr><td><kbd>⌘W</kbd></td><td>Close pane</td></tr>
+<tr><td><kbd>⇧⌘T</kbd></td><td>Reopen closed pane</td></tr>
+<tr><td><kbd>⇧⌘R</kbd></td><td>Rename pane</td></tr>
+<tr><td><kbd>⌘I</kbd></td><td>Pane settings</td></tr>
+<tr><td><kbd>⌘1</kbd> … <kbd>⌘9</kbd></td><td>Go to a pane by number</td></tr>
+<tr><td><kbd>⌘]</kbd> <kbd>⌘[</kbd></td><td>Next or previous pane</td></tr>
+<tr><td><kbd>⌥⌘</kbd> + arrow</td><td>Select the pane in that direction</td></tr>
+<tr><td><kbd>⌃⌘</kbd> + arrow</td><td>Move the pane in that direction</td></tr>
+<tr><td><kbd>⇧⌘↩</kbd></td><td>Zoom pane and back</td></tr>
+<tr><td><kbd>⌘O</kbd></td><td>Agents overview</td></tr>
+<tr><td><kbd>⌘J</kbd></td><td>Find a pane</td></tr>
+<tr><td><kbd>⌘P</kbd></td><td>Open a project</td></tr>
+<tr><td><kbd>⌥⌘B</kbd></td><td>New pane on its own branch</td></tr>
+<tr><td><kbd>⌥⌘S</kbd></td><td>Save as profile</td></tr>
+<tr><td><kbd>⌘E</kbd></td><td>Compose a prompt</td></tr>
+<tr><td>Hold <kbd>⌃</kbd></td><td>Talk into the selected pane</td></tr>
+<tr><td><kbd>⇧⌘D</kbd></td><td>Dictate</td></tr>
+<tr><td><kbd>⇧⌘B</kbd></td><td>btw · side chat</td></tr>
+<tr><td><kbd>⌥⌘I</kbd></td><td>Type in all panes</td></tr>
+<tr><td><kbd>⇧⌘P</kbd></td><td>Preview</td></tr>
+<tr><td><kbd>⇧⌘N</kbd></td><td>Notes</td></tr>
+<tr><td><kbd>⌘F</kbd> <kbd>⌘G</kbd> <kbd>⇧⌘G</kbd></td><td>Find, next, previous</td></tr>
+<tr><td><kbd>⌘K</kbd></td><td>Clear screen</td></tr>
+<tr><td><kbd>⌘+</kbd> <kbd>⌘−</kbd> <kbd>⌘0</kbd></td><td>Text size</td></tr>
+<tr><td><kbd>⌘N</kbd></td><td>New window</td></tr>
+<tr><td><kbd>⌥⌘N</kbd></td><td>A window on every screen</td></tr>
+<tr><td><kbd>⇧⌘W</kbd></td><td>Close window</td></tr>
+<tr><td><kbd>⌥⌘0</kbd></td><td>Show all windows</td></tr>
+<tr><td><kbd>⌃⌘F</kbd></td><td>Full screen</td></tr>
+<tr><td><kbd>⌃⌘P</kbd></td><td>Streamer mode</td></tr>
+<tr><td><kbd>⌘,</kbd></td><td>Settings</td></tr>
+<tr><td><kbd>⇧⌘?</kbd></td><td>Tutorial</td></tr>
+<tr><td><kbd>⌘/</kbd></td><td>Keyboard shortcuts</td></tr>
+</tbody></table></div>
+<p>Mouse and trackpad: double-click a header to zoom, drag a header to swap, drag a divider to resize and double-click it to make the sizes equal, double-tap with two fingers or pinch to zoom, drop files to paste their paths.</p>
+</section>
+
+<section class="topic" id="files">
+<h3>Where things are stored</h3>
+<p>Everything is a plain file on your Mac. Delete the app and these folders, and it's all gone.</p>
+<div class="table"><table>
+<thead><tr><th>What</th><th>Where</th></tr></thead>
+<tbody>
+<tr><td>Layout and settings</td><td><code>~/.config/mulembe/config.json</code></td></tr>
+<tr><td>Layout backups</td><td><code>~/.config/mulembe/backups</code></td></tr>
+<tr><td>Extra Claude accounts</td><td><code>~/.claude-accounts/&lt;name&gt;</code></td></tr>
+<tr><td>Notes</td><td><code>~/Library/Application Support/Mulembe/Notes</code></td></tr>
+<tr><td>Turns</td><td><code>~/Library/Application Support/Mulembe/Turns</code></td></tr>
+<tr><td>The turn command</td><td><code>~/.config/mulembe/bin/mulembe-turn</code></td></tr>
+<tr><td>Debug log</td><td><code>~/Library/Logs/Mulembe/debug.log</code></td></tr>
+</tbody></table></div>
+<p>Mulembe never sends your code, files or conversations anywhere. Read the <a href="privacy.html">privacy policy</a> for the few checks it makes online.</p>
+</section>
+
+<section class="topic" id="license">
+<h3>License, trial and updates</h3>
+<ul>
+  <li><b>Trial</b>: 14 days with every feature. The menu bar icon shows the days left.</li>
+  <li><b>Subscribe</b> from the <a href="./#pricing">pricing</a> section. You get a license key by email. Paste it in <b>Mulembe › License…</b> and click <b>Activate</b>. A key works on up to 3 Macs. <b>Deactivate This Mac</b> frees one.</li>
+  <li>The key is checked about once a week and keeps working offline for up to a month.</li>
+  <li>When a trial or subscription ends, a card covers the windows. Your panes keep running underneath it.</li>
+  <li><b>Updates</b>: Mulembe checks once a day and installs with one click. <b>Mulembe › Check for Updates…</b> looks now. See <a href="changelog.html">what's new</a>.</li>
+</ul>
+</section>
+
+<section class="topic" id="help">
+<h3>Getting help</h3>
+<ul>
+  <li><b>Help › Mulembe Tutorial</b> (<kbd>⇧⌘?</kbd>) and <b>Help › Pane Tour</b> show the tours again.</li>
+  <li>Hover over anything in a header for a tooltip that says what it does.</li>
+  <li>Something not working, or a question this page doesn't answer? Email <a href="mailto:mulembeapp@icloud.com">mulembeapp@icloud.com</a>.</li>
+</ul>
+</section>
+</div>
+</article>
+</div>
+
+<footer class="bottom">
+  <div class="wrap">
+    <span>© 2026 Mulembe</span>
+    <span class="spacer"></span>
+    <a href="guide.html">Guide</a>
+    <a href="install.html">Install</a>
+    <a href="changelog.html">What's new</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+    <a href="refunds.html">Refunds</a>
+    <a href="mailto:mulembeapp@icloud.com">mulembeapp@icloud.com</a>
+  </div>
+</footer>
+<script>
+  // The contents list: closed on a phone, and the section you're reading is marked.
+  (function () {
+    var toc = document.querySelector('.guide .toc');
+    if (window.matchMedia('(max-width: 920px)').matches) toc.open = false;
+    toc.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A' && window.matchMedia('(max-width: 920px)').matches) toc.open = false;
+    });
+    var links = {};
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+    var current = null;
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var link = links[entry.target.id];
+        if (!link || link === current) return;
+        if (current) current.classList.remove('here');
+        link.classList.add('here');
+        current = link;
+        if (!window.matchMedia('(max-width: 920px)').matches) { var top = link.offsetTop - toc.offsetTop, box = toc.clientHeight; if (top < toc.scrollTop || top > toc.scrollTop + box - 40) toc.scrollTop = top - box / 3; }
+      });
+    }, { rootMargin: '-80px 0px -70% 0px' });
+    document.querySelectorAll('.guide section.topic').forEach(function (s) { seen.observe(s); });
+  })();
+</script>
+</body>
+</html>
