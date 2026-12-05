@@ -454,5 +454,5 @@ footer.bottom .credits { flex-basis: 100%; margin: 6px 0 0; font-size: 13px; }
 /* The language switch in the nav (EN / PL) */
 .top .links a.lang { display: inline-flex; align-items: center; padding: 4px; border-radius: 6px; line-height: 0; opacity: .85; transition: opacity .15s, background .15s; }
 .top .links a.lang:hover { opacity: 1; background: rgba(255, 255, 255, 0.06); text-decoration: none; }
-.top a.lang img, .menu-links a.lang-row img { display: block; height: 15px; width: auto; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); }
+.top a.lang img, .menu-links a.lang-row img { display: block; width: 24px; height: 16px; object-fit: cover; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); }
 .menu-links a.lang-row { display: flex; align-items: center; gap: 10px; }
