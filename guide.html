@@ -62,6 +62,13 @@
       <li><a href="#needs-you">When an agent needs you</a></li>
       <li><a href="#nothing-stops">Quit anytime</a></li>
     </ol>
+    <h2>My workflow</h2>
+    <ol>
+      <li><a href="#my-setup">My setup</a></li>
+      <li><a href="#my-phases">Big work runs in phases</a></li>
+      <li><a href="#my-statuses">Reading the window</a></li>
+      <li><a href="#my-rules">The rules in my CLAUDE.md</a></li>
+    </ol>
     <h2>Panes and windows</h2>
     <ol>
       <li><a href="#grid">Panes and the grid</a></li>
@@ -79,7 +86,8 @@
       <li><a href="#voice">Voice</a></li>
       <li><a href="#compose">Compose and snippets</a></li>
       <li><a href="#btw">btw · side chat</a></li>
-      <li><a href="#alerts">Alerts and status</a></li>
+      <li><a href="#alerts">Alerts</a></li>
+      <li><a href="#statuses">Pane statuses</a></li>
       <li><a href="#subagents">Subagents</a></li>
     </ol>
     <h2>Accounts and limits</h2>
@@ -206,6 +214,142 @@
 <h3>Quit anytime</h3>
 <p>Every pane runs in its own background session. Quit Mulembe, let it update, even let it crash: your agents keep working. Open it again and each pane reconnects, history and all. After a Mac restart, Mulembe brings back every pane and resumes each conversation.</p>
 <p>That's the whole idea. From here on, the guide explains each feature in detail.</p>
+</section>
+</div>
+
+<!-- ============================================================ MY WORKFLOW -->
+<div class="part">
+<p class="eyebrow">My workflow</p>
+<h2>How I use Mulembe</h2>
+<p class="intro">I build Mulembe with Mulembe, and run my other projects in it all day. This is the setup that works for me. Take what fits.</p>
+
+<section class="topic" id="my-setup">
+<h3>My setup</h3>
+<ul>
+  <li><b>One window, full screen.</b> Every project I work on lives in it. Most panes are parked, and <kbd>⌘J</kbd> finds any of them by name.</li>
+  <li><b>A main pane per project.</b> It's where I talk about the project: plan, decide, ask. I mark it as the <a href="#pane-settings">main pane</a>, so it never closes and never says it's safe to close.</li>
+  <li><b>A pane per topic.</b> Beside the main pane, one pane for each thing that goes on for weeks: SEO, ads, a port to another platform, a refactor. Each keeps its own conversation, so I come back to a topic with all its context. When I'm not on it, I <a href="#parking">park</a> it.</li>
+  <li><b>Claude and Codex side by side.</b> A Codex pane in the same project audits and reviews what Claude did. Another model catches different things.</li>
+  <li><b>Two Claude accounts.</b> When one runs low, the next pane gets the other one. The <a href="#limits">usage bars</a> show which.</li>
+</ul>
+</section>
+
+<section class="topic" id="my-phases">
+<h3>Big work runs in phases</h3>
+<p>Anything bigger than one session, I don't run by hand. I plan it once and let the phases hand it from pane to pane.</p>
+<ol class="steps">
+  <li>In the main pane I describe what I want and ask for a plan in the repo: phases small enough for one session, each with its model and effort, and why.</li>
+  <li>I read the plan, fix what's off and say go. The main pane ends its reply with the first phase's block, and Mulembe opens that phase's pane by itself.</li>
+  <li>Each phase commits its work and ends with the next phase's block. Parts that don't depend on each other run as <a href="#tracks">tracks</a>, each in its own worktree, at the same time.</li>
+  <li>Builds and simulators <a href="#turns">take turns</a>, so five phases never build at once or fight over one simulator.</li>
+  <li>Anything public, like a deploy or a store upload, stops and waits for my go. The pane turns orange and says what it will do.</li>
+  <li>Finished phase panes close by themselves. Whatever is still open has something for me.</li>
+</ol>
+</section>
+
+<section class="topic" id="my-statuses">
+<h3>Reading the window</h3>
+<p>I don't watch the panes. I read their <a href="#statuses">statuses</a>:</p>
+<ul>
+  <li><span class="badge" style="color:#e69875">Needs your attention</span> first: a question, a go, something to check.</li>
+  <li><span class="badge" style="color:#c39ac9">Keep open: waiting</span> waits for a build, a review or another phase. Nothing to do.</li>
+  <li><span class="badge" style="color:#a7c080">Safe to close</span> is done and committed. It closes by itself.</li>
+  <li><span class="badge" style="color:#dbbc7f">Working</span>: leave it alone.</li>
+</ul>
+<p>Away from the screen, notifications tell me when something needs me. With <b>Keep Mac awake</b> set to While Agents Are Working and <b>Keep working with the lid closed</b> on, the work goes on when I close the laptop. <b>Keep Claudes updated automatically</b> moves every idle Claude to the newest Claude Code without losing its conversation.</p>
+</section>
+
+<section class="topic" id="my-rules">
+<h3>The rules in my CLAUDE.md</h3>
+<p>All of this works because the agents know the rules: how to plan, how to hand over, how to share one branch with other sessions, and how to end a reply. This is the block in each of my projects' <code>CLAUDE.md</code> (<code>AGENTS.md</code> for Codex). Copy it as it is.</p>
+<details class="rules"><summary>Show the rules</summary>
+<pre><code>## Automated phases (Mulembe)
+
+You run inside Mulembe, a tmux-based terminal. Planned work runs on its own there: one pane per phase, each phase
+starting the next. Several sessions share this repo and its main branch at the same time. These rules keep that
+working.
+
+**Planning**
+- When you plan work in phases (a plan doc's table, a step's sections, a next-phase block), write down each phase's
+  model and effort, with the reason in a few words, before the first phase starts. A phase without them isn't
+  planned yet.
+- A phase must fit one session. Split one that's too big first, and give each part its own model and effort.
+- Name each phase "&lt;phase&gt; - &lt;what it does&gt;", for example "23.4 - The full-screen preview". Use the plan's own
+  number (23.4, 2b, Z1) and a few plain English words. Mulembe puts the repo's name in front of the pane's name by
+  itself, so the name never starts with the repo's name.
+- Make a phase's first step rename its own pane to that name, also when the user starts it by hand:
+  `[ -n "$TMUX" ] &amp;&amp; tmux select-pane -T "23.4 - The full-screen preview"`.
+
+**Handing over to the next phase**
+- When your phase is done and committed, end your final message with the next phase's block:
+
+  ```
+  &lt;next-phase phase="23.5" title="23.5 - What the phase does" goals="first goal|second goal" model="opus" effort="high"&gt;
+  The full prompt for the next phase.
+  &lt;/next-phase&gt;
+  ```
+
+  Mulembe opens a new pane with that model and effort and starts it at once. Take the model and effort from the
+  plan, and never guess them.
+- Write the prompt so it stands on its own, because the next session can't see yours. Include:
+  - the goal,
+  - what's done, with files and commits,
+  - the rules to keep,
+  - what's left,
+  - the first step, which renames the pane.
+- If there's no next phase, end with `&lt;phase-done/&gt;`.
+- If you stop to ask the user something, leave both markers out.
+- Never ask the user to switch models or start the next phase, and never spawn your own agent to run it. The block
+  does that.
+- Running phases automatically is the user's OK for you to commit each phase's work.
+
+**Waiting**
+- If your phase must wait (for a deploy, the user's go, another phase, a build), write down what it waits for and
+  end with `&lt;phase-done/&gt;`. Say in plain words what the user should start, and when.
+- **Never end a phase with its own block.** Mulembe starts every block it sees at once, so the phase would loop.
+- Only when the user asks for it: you may wait inside your own turn, checking every few minutes with a cap (for
+  example 48 h). When the thing arrives, end with the NEXT phase's block. When the cap runs out, end with
+  `&lt;phase-done/&gt;`.
+
+**Your last line**
+- When your work in a pane ends (a phase, a task, any last message), make the final message's last line say which
+  of these holds:
+  - "You can close this pane." Done, committed, nothing running or waiting.
+  - "Keep this pane open: it waits for &lt;what&gt;." A background job, a review, another phase.
+  - "Needs your attention: &lt;what&gt;." A go, a decision, something to run or check.
+- If more than one holds, name each. A next-phase block or `&lt;phase-done/&gt;` still comes after that line.
+
+**Sharing main with other sessions**
+- Every session commits on `main`, in the same working tree. The next phase may already be running while you finish.
+- **Finish every check before your final message.** Its block starts the next phase, and after that you share main
+  with it.
+- Before you commit:
+  - check `git log -1` and `git status`,
+  - commit only your own files,
+  - leave other sessions' uncommitted files alone.
+- Never `--amend` or rebase a commit once another session could have committed. HEAD may have moved, and you would
+  rewrite their commit.
+- **Rewrite a shared file safely.** Never `open(p, 'w').write(f(open(p).read()))`, because it empties the file before
+  reading it. Instead:
+  1. Read the file into a variable.
+  2. Check it (its size, or a JSON round trip).
+  3. Write it to `p + '.tmp'`.
+  4. Keep the original's mode (`shutil.copymode`) so a script stays executable.
+  5. Swap it in with `os.replace`.
+- To commit only your part of a file that another session also has uncommitted edits in, apply your change to
+  `git show HEAD:&lt;file&gt;` and stage that alone (`git hash-object -w`, then `git update-index --cacheinfo`).
+- **Don't push** unless the user says so. When many commits pile up, remind the user they exist only on this disk,
+  and ask.
+
+**Outward steps and checks**
+- Deploys, store uploads, deleting anything live, database imports and anything users or the public see wait for
+  the user's go. When your phase reaches one, stop there, say exactly what you will do, and wait. Never assume an
+  earlier yes covers a new step.
+- Don't run or list device checks phase by phase. Add what still needs a real device to the plan's "To test before
+  the release" list, so the user tests them all in one pass.
+- When your phase is done, write a short "Done" note in the plan doc (what changed, its commit, what's left) and
+  commit it with the work.</code></pre>
+</details>
 </section>
 </div>
 
@@ -422,7 +566,7 @@
 </section>
 
 <section class="topic" id="alerts">
-<h3>Alerts and status</h3>
+<h3>Alerts</h3>
 <h4>When a pane asks for you</h4>
 <ul>
   <li>Claude stops after working for a few seconds, because it's done or has a question.</li>
@@ -435,8 +579,53 @@
 <p>Pick one of ten sounds, or none, in <b>Settings › Claude › “Needs you” alerts</b> or the menu bar icon's <b>Alerts</b>. Turn alerts off for one pane in its <a href="#pane-settings">settings</a>.</p>
 <h4>Message times</h4>
 <p>Turn on <b>Show the time of each message</b> in Settings › Claude, and each reply shows when it came, quietly beside it.</p>
-<h4>The status badge</h4>
-<p>Above Claude's message field a small badge says where the pane stands: <b>Working</b>, <b>Safe to close</b> (green), <b>Keep open: waiting</b> (purple) or <b>Needs your attention</b> (orange). It reads the last line of Claude's last reply. To get it, tell Claude how to end its replies. See <a href="#last-line">Pane status lines</a>.</p>
+<p>Each pane also shows a status, so you know at a glance which ones you can close. See <a href="#statuses">Pane statuses</a>.</p>
+</section>
+
+<section class="topic" id="statuses">
+<h3>Pane statuses</h3>
+<p>Every agent pane shows a status on the line just above its message field: what it's doing, and whether you can close it. In a Claude pane it sits at the left end of the line over the message field. In a Codex pane it's on the divider Mulembe draws there.</p>
+<div class="term" aria-label="A Claude pane with its status above the message field">
+<div class="out">⏺ Done. The login screen is committed (a41c2e0).</div>
+<div class="out">&nbsp;&nbsp;You can close this pane.</div>
+<div class="rule">─<span class="badge" style="color:#a7c080"> Safe to close </span>──────────────────────────────────────────────────────────────────────────</div>
+<div class="out">&gt; <span class="caret">▌</span></div>
+<div class="rule">────────────────────────────────────────────────────────────────────────────────────────</div>
+</div>
+<p>Most statuses come from the last line of the agent's last reply, so the agent has to end its replies with one of three lines. Add them to your project's rules once, as shown in <a href="#last-line">Pane status lines</a>.</p>
+<div class="table"><table>
+<thead><tr><th>Status</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td><span class="badge" style="color:#dbbc7f">Working</span></td><td>The agent is working. Leave it be.</td></tr>
+<tr><td><span class="badge" style="color:#e69875">Needs your attention</span></td><td>A question is on screen, or the reply ended with “Needs your attention: …”: a go, a decision, something to check. Also when a phase pane didn't get its prompt.</td></tr>
+<tr><td><span class="badge" style="color:#e69875">Needs your attention · Waiting</span></td><td>Both: it needs you, and it also waits for something, like a build.</td></tr>
+<tr><td><span class="badge" style="color:#c39ac9">Keep open: waiting</span></td><td>The reply ended with “Keep this pane open: it waits for …”. A background job, a review or another pane. Nothing to do yet.</td></tr>
+<tr><td><span class="badge" style="color:#a7c080">Safe to close</span></td><td>The reply ended with “You can close this pane.” Done, committed, nothing running.</td></tr>
+</tbody></table></div>
+<h4>The main pane</h4>
+<p>A pane marked as the project's <a href="#pane-settings">main pane</a> is never closed, so it never says Safe to close.</p>
+<div class="table"><table>
+<tbody>
+<tr><td><span class="badge" style="color:#dbbc7f">Main pane · Working</span></td><td>It's working.</td></tr>
+<tr><td><span class="badge" style="color:#859289">Main pane · Idle</span></td><td>Nothing going on. Where another pane would say Safe to close or Keep open.</td></tr>
+<tr><td><span class="badge" style="color:#c39ac9">Main pane · Waiting</span></td><td>Its reply said it waits for something.</td></tr>
+<tr><td><span class="badge" style="color:#e69875">Main pane · Needs your attention</span></td><td>It needs you.</td></tr>
+</tbody></table></div>
+<h4>Builds and simulators</h4>
+<p>When panes <a href="#turns">take turns</a> with builds and simulators, the status says where the pane stands in the line, after its own status:</p>
+<div class="table"><table>
+<tbody>
+<tr><td><span class="badge" style="color:#83c092">Working · Has simulator</span></td><td>Its turn: it's using the simulator now.</td></tr>
+<tr><td><span class="badge" style="color:#c39ac9">Working · Waits for simulator</span></td><td>Another pane has the simulator. It goes next.</td></tr>
+<tr><td><span class="badge" style="color:#83c092">Working · Has the Mac</span></td><td>It runs something that needs the Mac to itself, like a benchmark.</td></tr>
+<tr><td><span class="badge" style="color:#c39ac9">Working · Waits for the Mac</span></td><td>Another pane has the Mac to itself.</td></tr>
+<tr><td><span class="badge" style="color:#dbbc7f">Working · Waits to build</span></td><td>Other builds run first.</td></tr>
+<tr><td><span class="badge" style="color:#dbbc7f">Working · Building</span></td><td>Its build runs.</td></tr>
+<tr><td><span class="badge" style="color:#c39ac9">Working · Simulator paused</span></td><td>You paused this pane's simulator turns.</td></tr>
+</tbody></table></div>
+<h4>A phase that handed on</h4>
+<p>A <a href="#auto-phases">phase</a> that finished and handed its work to the next phase often ends with “Keep this pane open: it waits for the next phase”. Once the next pane has its prompt, nothing waits there any more, so the pane says Safe to close.</p>
+<div class="tip"><p><b>Let them close themselves.</b> Turn on <b>Close phase panes once they're safe to close</b> (Settings › Claude). A phase pane that has said Safe to close for a minute closes by itself. <kbd>⇧⌘T</kbd> brings one back.</p></div>
 </section>
 
 <section class="topic" id="subagents">
@@ -641,6 +830,7 @@ The full prompt for the next phase.
 <tr><td>Keep this pane open: it waits for …</td><td><span class="dot" style="background:#b48ead"></span>Keep open: waiting</td></tr>
 <tr><td>Needs your attention: …</td><td><span class="dot" style="background:#e69875"></span>Needs your attention</td></tr>
 </tbody></table></div>
+<p>Every status, with the ones for the main pane and for builds and simulators: <a href="#statuses">Pane statuses</a>.</p>
 <div class="tip"><p><b>Good to add too.</b> Ask your agent to write each phase's model and effort into its plan, and to name phases like “2.3 - Login screen”. The automatic phases sheet then fills itself in, and the panes get readable names.</p></div>
 </section>
 

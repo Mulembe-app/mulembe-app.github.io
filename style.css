@@ -408,3 +408,14 @@ footer.bottom .credits { flex-basis: 100%; margin: 6px 0 0; font-size: 13px; }
   .guide .toc .inner { padding: 0 10px 8px; }
   .guide td:first-child { white-space: normal; }
 }
+
+/* Pane statuses in the guide: the badge as the app draws it, over the line above the message field */
+.guide .badge { font: 600 14px/1.4 "SF Mono", ui-monospace, Menlo, monospace; white-space: nowrap; }
+.guide td .badge { font-size: 13.5px; }
+.guide .term { background: #151a1c; border-radius: 12px; padding: 14px 16px; margin: 18px 0; box-shadow: 0 0 0 1px var(--line); font: 14px/1.6 "SF Mono", ui-monospace, Menlo, monospace; color: #d3c6aa; overflow: hidden; }
+.guide .term .out { white-space: pre; }
+.guide .term .rule { white-space: nowrap; overflow: hidden; color: #4f5b58; }
+.guide .term .caret { color: var(--muted); }
+.guide details.rules { margin: 18px 0; }
+.guide details.rules summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.guide details.rules pre { margin-top: 12px; white-space: pre-wrap; }
