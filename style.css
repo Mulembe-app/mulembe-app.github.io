@@ -419,3 +419,13 @@ footer.bottom .credits { flex-basis: 100%; margin: 6px 0 0; font-size: 13px; }
 .guide details.rules { margin: 18px 0; }
 .guide details.rules summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 .guide details.rules pre { margin-top: 12px; white-space: pre-wrap; }
+
+/* Home page: pane statuses as the app draws them */
+.statusboard { display: grid; gap: 12px; }
+.sb-pane { background: #151a1c; border-radius: 12px; padding: 10px 14px; box-shadow: 0 0 0 1px var(--line); font: 14px/1.55 "SF Mono", ui-monospace, Menlo, monospace; overflow: hidden; }
+.sb-name { color: var(--muted); font: 600 12.5px/1.4 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; margin-bottom: 4px; }
+.sb-rule { white-space: nowrap; overflow: hidden; color: #4f5b58; }
+.sb-rule b { font-weight: 700; }
+.sb-field { color: #d3c6aa; }
+.sb-field span { color: var(--muted); }
+.sb-more { margin-top: 22px; font-weight: 600; }

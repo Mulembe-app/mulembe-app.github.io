@@ -615,14 +615,15 @@ working.
 <p>When panes <a href="#turns">take turns</a> with builds and simulators, the status says where the pane stands in the line, after its own status:</p>
 <div class="table"><table>
 <tbody>
-<tr><td><span class="badge" style="color:#83c092">Working · Has simulator</span></td><td>Its turn: it's using the simulator now.</td></tr>
-<tr><td><span class="badge" style="color:#c39ac9">Working · Waits for simulator</span></td><td>Another pane has the simulator. It goes next.</td></tr>
+<tr><td><span class="badge" style="color:#83c092">Working · Has simulator, 25m left</span></td><td>Its turn: it's using the simulator now, for about 25 more minutes.</td></tr>
+<tr><td><span class="badge" style="color:#c39ac9">Working · Waits for simulator, ~25m</span></td><td>Another pane has the simulator. Its turn comes in about 25 minutes.</td></tr>
 <tr><td><span class="badge" style="color:#83c092">Working · Has the Mac</span></td><td>It runs something that needs the Mac to itself, like a benchmark.</td></tr>
 <tr><td><span class="badge" style="color:#c39ac9">Working · Waits for the Mac</span></td><td>Another pane has the Mac to itself.</td></tr>
 <tr><td><span class="badge" style="color:#dbbc7f">Working · Waits to build</span></td><td>Other builds run first.</td></tr>
-<tr><td><span class="badge" style="color:#dbbc7f">Working · Building</span></td><td>Its build runs.</td></tr>
+<tr><td><span class="badge" style="color:#dbbc7f">Working · Building, 4m left</span></td><td>Its build runs. Its builds usually take about 4 more minutes.</td></tr>
 <tr><td><span class="badge" style="color:#c39ac9">Working · Simulator paused</span></td><td>You paused this pane's simulator turns.</td></tr>
 </tbody></table></div>
+<p>The times come from how long each agent said it needs the simulator when it asked for a turn, else from how long that pane's turns usually take. They read like <b>1:30h</b>, <b>30m</b> or <b>5m</b>. Above 10 minutes they change every 5 minutes, then every minute. A pane with no idea how long it takes shows no time, and neither does anyone waiting behind it.</p>
 <h4>A phase that handed on</h4>
 <p>A <a href="#auto-phases">phase</a> that finished and handed its work to the next phase often ends with “Keep this pane open: it waits for the next phase”. Once the next pane has its prompt, nothing waits there any more, so the pane says Safe to close.</p>
 <div class="tip"><p><b>Let them close themselves.</b> Turn on <b>Close phase panes once they're safe to close</b> (Settings › Claude). A phase pane that has said Safe to close for a minute closes by itself. <kbd>⇧⌘T</kbd> brings one back.</p></div>
