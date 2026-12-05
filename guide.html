@@ -240,11 +240,13 @@
 <ol class="steps">
   <li>In the main pane I describe what I want and ask for a plan in the repo: phases small enough for one session, each with its model and effort, and why.</li>
   <li>I read the plan, fix what's off and say go. The main pane ends its reply with the first phase's block, and Mulembe opens that phase's pane by itself.</li>
-  <li>Each phase runs in a new pane, with a new conversation. It commits its work and ends with the next phase's block. Parts that don't depend on each other run as <a href="#tracks">tracks</a>, each in its own worktree, at the same time.</li>
-  <li>Builds and simulators <a href="#turns">take turns</a>, so five phases never build at once or fight over one simulator. Why that matters is below.</li>
+  <li>Each phase runs in a new pane, with a new conversation. It commits its work and ends with the next phase's block. Parts that don't depend on each other run as <a href="#tracks">tracks</a>, each in its own worktree, at the same time. <button class="why" popovertarget="why-new-conversation">Why a new conversation?</button></li>
+  <li>Builds and simulators <a href="#turns">take turns</a>, so five phases never build at once or fight over one simulator. <button class="why" popovertarget="why-turns">Why take turns?</button></li>
   <li>Anything public, like a deploy or a store upload, stops and waits for my go. The pane turns orange and says what it will do.</li>
   <li>Finished phase panes close by themselves. Whatever is still open has something for me.</li>
 </ol>
+<div class="why-pop" id="why-new-conversation" popover>
+<button class="why-close" popovertarget="why-new-conversation" popovertargetaction="hide" aria-label="Close">×</button>
 <h4>Why each phase starts a new conversation</h4>
 <p>An agent's conversation is its memory, and that memory has a limit. Everything said so far goes along with every new message: every file it read, every command's output, every idea it dropped. A long session gets slower, costs more of your usage, and gets worse, because what matters now is buried under what mattered an hour ago. When the conversation is full, Claude compacts it into a summary, and details get lost on the way.</p>
 <p>So I don't keep one conversation going. Each phase starts clean, with a prompt that says what the goal is, what's done (files and commits), the rules to keep and what's left. The project's real memory is in the repo: the plan, the commits, the notes each phase writes down. A new conversation reads what it needs and nothing else, so it starts sharp.</p>
@@ -254,10 +256,14 @@
   <li><b>The right model for each part.</b> A careful phase gets a stronger model and more effort, a simple one a faster model.</li>
   <li><b>Easy to redo.</b> If one phase goes wrong, I redo that phase, not the whole day's work.</li>
 </ul>
+</div>
+<div class="why-pop" id="why-turns" popover>
+<button class="why-close" popovertarget="why-turns" popovertargetaction="hide" aria-label="Close">×</button>
 <h4>Why builds and simulators take turns</h4>
 <p>One build keeps several cores busy and takes a few gigabytes of memory. A simulator with its app takes about 2 GB more. With five phases running, they all build and test at the same moment, more often than you'd think. Then the Mac runs out of memory and starts swapping: every build takes far longer, tests time out, and agents start "fixing" failures that are really just a slow Mac.</p>
 <p>Simulators have a second problem. Two agents in one simulator install over each other's apps, tap each other's screens and read each other's results. Their tests fail for reasons neither of them can see.</p>
 <p>So agents run their builds and simulator work through <a href="#turns"><code>mulembe-turn</code></a>. A few builds run at once, as many as the Mac handles well. One pane has the simulator at a time, and the others wait their turn. Each pane's status says who has it, who waits, and for how long.</p>
+</div>
 </section>
 
 <section class="topic" id="my-statuses">
