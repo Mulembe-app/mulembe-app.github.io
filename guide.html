@@ -851,7 +851,25 @@ The full prompt for the next phase.
 <tr><td>Needs your attention: …</td><td><span class="dot" style="background:#e69875"></span>Needs your attention</td></tr>
 </tbody></table></div>
 <p>Every status, with the ones for the main pane and for builds and simulators: <a href="#statuses">Pane statuses</a>.</p>
-<div class="tip"><p><b>Good to add too.</b> Ask your agent to write each phase's model and effort into its plan, and to name phases like “2.3 - Login screen”. The automatic phases sheet then fills itself in, and the panes get readable names.</p></div>
+<div class="tip"><p><b>Good to add too.</b> Ask your agent to write each phase's model and effort into its plan, and to name phases like “2.3 - Login screen”. The automatic phases sheet then fills itself in, and the panes get readable names. <button class="why prompt" popovertarget="prompt-plan">Prompt</button></p><p>Or make it a rule in your project's <code>CLAUDE.md</code> (<code>AGENTS.md</code> for Codex), so every plan has it from the start. <button class="why prompt" popovertarget="prompt-rule">Prompt for a rule</button></p></div>
+<div class="why-pop" id="prompt-plan" popover>
+<button class="why-close" popovertarget="prompt-plan" popovertargetaction="hide" aria-label="Close">×</button>
+<h4>Prompt: models, efforts and names for a plan</h4>
+<p>Paste this into the pane that wrote the plan.</p>
+<pre><code>Go through the plan for this work. For every phase, write down the model and effort it should run on, with the reason in a few words. Use a stronger model and high effort where mistakes are costly, like design, tricky code or anything that touches users' data, and a faster model for simple, mechanical work. Name every phase "&lt;number&gt; - &lt;what it does&gt;": the plan's own number and a few plain English words, for example "2.3 - Login screen". If a phase won't fit in one session, split it, and give each part its own model and effort. Don't start any phase yet.</code></pre>
+<button class="copy" onclick="navigator.clipboard.writeText(this.previousElementSibling.innerText).then(() => { this.textContent = 'Copied'; setTimeout(() => this.textContent = 'Copy', 1600) })">Copy</button>
+</div>
+<div class="why-pop" id="prompt-rule" popover>
+<button class="why-close" popovertarget="prompt-rule" popovertargetaction="hide" aria-label="Close">×</button>
+<h4>Prompt: a rule for every plan</h4>
+<p>Paste this into any pane in the project, once. From then on every plan comes with models, efforts and names.</p>
+<pre><code>Add this rule to this project's CLAUDE.md (AGENTS.md if you're Codex), under a heading "Planning". Keep the rest of the file as it is.
+
+- When you plan work in phases, write down each phase's model and effort, with the reason in a few words, before the first phase starts. A phase without them isn't planned yet. Use a stronger model and high effort where mistakes are costly, like design, tricky code or anything that touches users' data, and a faster model for simple, mechanical work.
+- Name each phase "&lt;number&gt; - &lt;what it does&gt;": the plan's own number and a few plain English words, for example "2.3 - Login screen".
+- A phase must fit one session. Split one that's too big, and give each part its own model and effort.</code></pre>
+<button class="copy" onclick="navigator.clipboard.writeText(this.previousElementSibling.innerText).then(() => { this.textContent = 'Copied'; setTimeout(() => this.textContent = 'Copy', 1600) })">Copy</button>
+</div>
 </section>
 
 <section class="topic" id="tracks">
