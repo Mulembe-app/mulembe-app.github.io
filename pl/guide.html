@@ -651,6 +651,7 @@ working.
 <tr><td><span class="badge" style="color:#83c092">Working · Has simulator, 25m left</span></td><td>Jego kolej: używa teraz symulatora, jeszcze przez około 25 minut.</td></tr>
 <tr><td><span class="badge" style="color:#c39ac9">Working · Waits for simulator (2nd), ~25m</span></td><td>Symulator ma inny panel, a przed tym panelem jest jeszcze jeden. Jego kolej przyjdzie za około 25 minut. Miejsce w kolejce: next, 2nd, 3rd…</td></tr>
 <tr><td><span class="badge" style="color:#83c092">Working · Has the Mac</span></td><td>Uruchamia coś, co potrzebuje Maca na wyłączność, na przykład benchmark.</td></tr>
+<tr><td><span class="badge" style="color:#83c092">Working · Has the Mac, 20m left · 9h in all</span></td><td>Ten etap potrwa jeszcze około 20 minut. Agent napisał, że cała jego praca z kolejkami zajmie jeszcze około 9 godzin. Między etapami widać tylko <b>9h in all</b>.</td></tr>
 <tr><td><span class="badge" style="color:#c39ac9">Working · Waits for the Mac</span></td><td>Inny panel ma Maca na wyłączność.</td></tr>
 <tr><td><span class="badge" style="color:#dbbc7f">Working · Waits to build</span></td><td>Najpierw idą inne buildy.</td></tr>
 <tr><td><span class="badge" style="color:#dbbc7f">Working · Building, 4m left</span></td><td>Jego build trwa. Jego buildy zwykle potrzebują jeszcze około 4 minut.</td></tr>
@@ -918,6 +919,7 @@ The full prompt for the next phase.
 <tr><td>Builds and test runs at once</td><td>Ile buildów i testów działa jednocześnie.</td></tr>
 <tr><td>One build at a time while the Mac is short of memory</td><td>Zwalnia do jednego buildu, gdy macOS zgłasza, że brakuje pamięci.</td></tr>
 <tr><td>Phases test only what they changed while they work</td><td>Fazy uruchamiają tylko testy, których dotyczy ich zmiana, a wszystkie testy raz, przed commitem.</td></tr>
+<tr><td>Whole-Mac turns last the whole phase</td><td>Faza, która bierze całego Maca, trzyma go do końca fazy, a nie tylko przez jeden etap. Domyślnie wyłączone, bo buildy i symulatory innych paneli czekają tak samo długo.</td></tr>
 </tbody></table></div>
 <h4>Jak agenci czekają na swoją kolej</h4>
 <p>Mulembe każe każdej fazie automatycznej uruchamiać buildy i symulatory przez polecenie <code>mulembe-turn</code>. Panele uruchomione ręcznie nie dostają tej informacji, ale polecenie działa w każdym panelu Mulembe, więc możesz dodać je do zasad swojego projektu:</p>
@@ -925,9 +927,10 @@ The full prompt for the next phase.
 ~/.config/mulembe/bin/mulembe-turn simulator --for 15           # czekaj na symulator, około 15 minut
 ~/.config/mulembe/bin/mulembe-turn expect 10                    # "Będę go potrzebować jeszcze 10 minut"
 ~/.config/mulembe/bin/mulembe-turn alone -- ./benchmark.sh      # czekaj, aż nic innego nie działa
+~/.config/mulembe/bin/mulembe-turn left 9h                      # cała moja praca z kolejkami zajmie jeszcze około 9 godzin
 ~/.config/mulembe/bin/mulembe-turn done                         # oddaj kolej
 ~/.config/mulembe/bin/mulembe-turn status                       # kto ma kolej, kto czeka</code></pre>
-<p>Kolej wzięta dla polecenia kończy się razem z nim. Kolej zatrzymana na dłużej kończy się po <code>done</code>, gdy faza się kończy albo gdy panel jest bezczynny przez 3 minuty, żeby nieużywany symulator nie blokował innych.</p>
+<p>Kolej wzięta dla polecenia kończy się razem z nim. Kolej zatrzymana na dłużej kończy się po <code>done</code>, gdy faza się kończy albo gdy panel jest bezczynny przez 3 minuty, żeby nieużywany symulator nie blokował innych. Gdy włączone jest <b>Whole-Mac turns last the whole phase</b>, cały Mac zostaje przy fazie między jej etapami i gdy jest bezczynna, aż do <code>done</code> albo końca fazy.</p>
 <p>Najpierw funkcje. Pomiar szybkości (<code>alone</code>) dostaje całego Maca tylko wtedy, gdy żaden inny panel nie czeka na build ani symulator. Przez maksymalnie 30 minut przepuszcza wszystkich. Potem dostaje następną kolej: to, co działa, się kończy, nic nowego nie rusza, a pomiar ma Maca dla siebie. Pomiar czeka więc najwyżej pół godziny, a praca nigdy nie stoi długo.</p>
 <h4>Podgląd i zmiana kolejki</h4>
 <ul>

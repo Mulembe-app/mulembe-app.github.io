@@ -650,6 +650,7 @@ working.
 <tr><td><span class="badge" style="color:#83c092">Working · Has simulator, 25m left</span></td><td>Its turn: it's using the simulator now, for about 25 more minutes.</td></tr>
 <tr><td><span class="badge" style="color:#c39ac9">Working · Waits for simulator (2nd), ~25m</span></td><td>Another pane has the simulator, and one more goes before it. Its turn comes in about 25 minutes. The place reads next, 2nd, 3rd…</td></tr>
 <tr><td><span class="badge" style="color:#83c092">Working · Has the Mac</span></td><td>It runs something that needs the Mac to itself, like a benchmark.</td></tr>
+<tr><td><span class="badge" style="color:#83c092">Working · Has the Mac, 20m left · 9h in all</span></td><td>This stage has about 20 more minutes. Its agent said all its work with turns takes about 9 more hours. Between stages it says only <b>9h in all</b>.</td></tr>
 <tr><td><span class="badge" style="color:#c39ac9">Working · Waits for the Mac</span></td><td>Another pane has the Mac to itself.</td></tr>
 <tr><td><span class="badge" style="color:#dbbc7f">Working · Waits to build</span></td><td>Other builds run first.</td></tr>
 <tr><td><span class="badge" style="color:#dbbc7f">Working · Building, 4m left</span></td><td>Its build runs. Its builds usually take about 4 more minutes.</td></tr>
@@ -916,6 +917,7 @@ The full prompt for the next phase.
 <tr><td>Builds and test runs at once</td><td>Builds and tests running together.</td></tr>
 <tr><td>One build at a time while the Mac is short of memory</td><td>Slows down to one build when macOS reports memory pressure.</td></tr>
 <tr><td>Phases test only what they changed while they work</td><td>Phases run only the tests their change touches, and all tests once before the commit.</td></tr>
+<tr><td>Whole-Mac turns last the whole phase</td><td>A phase that takes the whole Mac keeps it until the phase is done, not only for one stage. Off by default: the other panes' builds and simulators wait that long.</td></tr>
 </tbody></table></div>
 <h4>How agents take a turn</h4>
 <p>Mulembe tells every automatic phase to run builds and simulators through its <code>mulembe-turn</code> command. Panes you start yourself aren't told, but the command works in any Mulembe pane, so you can add it to your project's rules:</p>
@@ -923,9 +925,10 @@ The full prompt for the next phase.
 ~/.config/mulembe/bin/mulembe-turn simulator --for 15           # wait for the simulator, about 15 minutes
 ~/.config/mulembe/bin/mulembe-turn expect 10                    # "I'll need it for 10 more minutes"
 ~/.config/mulembe/bin/mulembe-turn alone -- ./benchmark.sh      # wait until nothing else runs
+~/.config/mulembe/bin/mulembe-turn left 9h                      # all my work with turns takes about 9 more hours
 ~/.config/mulembe/bin/mulembe-turn done                         # give the turns back
 ~/.config/mulembe/bin/mulembe-turn status                       # who has a turn, who waits</code></pre>
-<p>A turn taken for a command ends with the command. A kept turn ends with <code>done</code>, when the phase ends, or after the pane has been idle for 3 minutes, so a simulator nobody uses doesn't hold the others up.</p>
+<p>A turn taken for a command ends with the command. A kept turn ends with <code>done</code>, when the phase ends, or after the pane has been idle for 3 minutes, so a simulator nobody uses doesn't hold the others up. With <b>Whole-Mac turns last the whole phase</b> on, the whole Mac stays with a phase between its stages and while it's idle, until <code>done</code> or the end of the phase.</p>
 <p>Features come first. A speed measurement (<code>alone</code>) gets the whole Mac only when no other pane waits for a build or a simulator. For up to 30 minutes it lets everyone go ahead. Then it gets the next turn: what runs finishes, nothing new starts, and it has the Mac. So a measurement waits half an hour at most, and the work never stops for long.</p>
 <h4>Seeing and changing the line</h4>
 <ul>
