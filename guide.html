@@ -846,6 +846,12 @@ The full prompt for the next phase.
   <li><b>Shell › Models and Effort for Next Phases…</b> changes the next phases' models and effort, or ends the run sooner by choosing an earlier last phase.</li>
   <li>Click the purple ⏭ and choose <b>Stop</b>. Claude finishes what it's doing, and no new phase starts. Nothing is undone.</li>
 </ul>
+<h4>When the plan changes</h4>
+<p>Click the progress pill. Both of these are in its menu:</p>
+<ul>
+  <li><b>Update Phases from the Plan</b>: after you changed the plan. The agent in the running phase reads the plan again and tells Mulembe how many phases are done and which come next. The count follows. It works during the run's last phase too: if the plan now has phases after it, that phase ends with the next phase's prompt, and the run goes on.</li>
+  <li><b>Take a Phase Out of the Run</b>: a phase still to come that isn't needed any more, because it was done elsewhere or dropped. It won't start, and the count has one phase fewer. The agent in the running phase is told.</li>
+</ul>
 <h4>Closing finished panes</h4>
 <p>Turn on <b>Close phase panes once they're safe to close</b> (Settings › Claude, or the phases menu). A phase pane that has said it's safe to close for a minute closes by itself. It never closes the main pane, the pane you're in, or a run's last pane. <kbd>⇧⌘T</kbd> brings one back.</p>
 </section>

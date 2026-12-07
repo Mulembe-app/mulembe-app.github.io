@@ -847,6 +847,12 @@ The full prompt for the next phase.
   <li><b>Shell › Models and Effort for Next Phases…</b> zmienia modele i effort następnych faz albo kończy przebieg wcześniej, gdy wybierzesz wcześniejszą ostatnią fazę.</li>
   <li>Kliknij fioletowy ⏭ i wybierz <b>Stop</b>. Claude kończy to, co robi, i żadna nowa faza nie startuje. Nic nie zostaje cofnięte.</li>
 </ul>
+<h4>Gdy plan się zmienia</h4>
+<p>Kliknij plakietkę postępu. Obie te opcje są w jej menu:</p>
+<ul>
+  <li><b>Update Phases from the Plan</b>: po zmianie planu. Agent w trwającej fazie czyta plan od nowa i mówi Mulembe, ile faz jest gotowych i które są następne. Licznik się dostosowuje. Działa też w ostatniej fazie przebiegu: jeśli plan ma teraz fazy po niej, ta faza kończy się promptem dla następnej i przebieg idzie dalej.</li>
+  <li><b>Take a Phase Out of the Run</b>: faza, która jeszcze nie wystartowała, a nie jest już potrzebna, bo zrobiono ją gdzie indziej albo z niej zrezygnowano. Nie wystartuje, a licznik ma o jedną fazę mniej. Agent w trwającej fazie dostaje o tym informację.</li>
+</ul>
 <h4>Zamykanie ukończonych paneli</h4>
 <p>Włącz <b>Close phase panes once they're safe to close</b> (Settings › Claude albo menu faz). Panel fazy, który od minuty mówi, że można go zamknąć, zamyka się sam. Nigdy nie zamyka się panel główny, panel, w którym jesteś, ani ostatni panel przebiegu. <kbd>⇧⌘T</kbd> przywraca zamknięty panel.</p>
 </section>
