@@ -57,6 +57,30 @@
 <main class="page changelog">
 <h1>Nowości</h1>
 <p class="lead">Każde wydanie Mulembe, od najnowszego. Mulembe aktualizuje się samo, więc zawsze masz najnowszą wersję.</p>
+<section class="release" id="v1.3.0">
+  <h2>Mulembe 1.3.0</h2>
+  <time datetime="2026-12-17">17 grudnia 2026</time>
+  <ul>
+    <li>Menu panelu pod prawym przyciskiem jest w grupach: Phases, Git and GitHub, Move i Settings. To, czego używasz często, zostaje w samym menu, a Park Pane jest blisko góry.</li>
+    <li>Gdy aplikacja ma awarię w symulatorze, okno macOS o awarii zamyka się samo, więc okna nie zbierają się, gdy agenci testują. Okno o awarii aplikacji na Macu zostaje otwarte. Wyłączysz to w Settings › Claude albo w menu panelu pod prawym przyciskiem.</li>
+    <li>Plan zmienił się w trakcie faz? Po Update Phases from the Plan agent czyta go jeszcze raz, a licznik i następne fazy się dostosowują. Take a Phase Out of the Run usuwa fazę, która nie jest już potrzebna.</li>
+    <li>Ścieżka może czekać na ścieżki, których potrzebuje, i rusza, gdy są skończone i scalone. Ścieżki zaplanowane w trakcie przebiegu dołączają do niego.</li>
+    <li>Models and Effort for Next Phases pokazuje też fazy pozostałych ścieżek przebiegu i ścieżek, które czekają na swoją kolej, i pozwala zakończyć przebieg wcześniej.</li>
+    <li>Zobacz kolejkę do symulatorów i buildów i przeciągnij czekający panel na inne miejsce. Możesz też wstrzymać symulator dla panelu.</li>
+    <li>Status panelu mówi, ile zostało z jego kolejki, które ma miejsce i ile zajmie cała jego praca.</li>
+    <li>Faza, która mierzy szybkość, przepuszcza czekające buildy i symulatory przez maksymalnie 30 minut, a nieużywana kolej na symulator zwalnia się po 3 minutach. Nowy przełącznik pozwala fazie zatrzymać całego Maca, aż skończy.</li>
+    <li>Emulatory Androida mają własną plakietkę, a z jej menu można je wyłączyć.</li>
+    <li>Faza nie utyka już, gdy jej powłoka najpierw o coś pyta, na przykład o aktualizację Oh My Zsh.</li>
+    <li>Fazy trzymają się zasad twojego projektu dotyczących buildów, testów i scalania.</li>
+    <li>Statusy paneli są dokładniejsze: panel, który przekazał swoją fazę dalej, pokazuje Safe to close, a Claude, który skończył bez linii zamykającej, pokazuje Idle.</li>
+    <li>⌘C bez zaznaczenia kopiuje całą twoją wiadomość do Claude, także gdy jest dłuższa, niż pokazuje pole.</li>
+    <li>Tekst skopiowany przez przeciągnięcie po panelu nie ma już długich ciągów spacji w miejscach zawijania linii.</li>
+    <li>Panele Codex nie migoczą już, gdy Codex pracuje, a własny port Codex nie pokazuje się już jako serwer projektu.</li>
+    <li>Claude nie restartuje się już po aktualizacji w panelu, którego folder został usunięty. Gdy Restart Claude jest wyszarzone, podpowiedź mówi dlaczego.</li>
+    <li>Help › Mulembe Guide otwiera przewodnik po wszystkich funkcjach, po polsku na Macu ustawionym na polski.</li>
+    <li>Więcej poprawek faz, ścieżek i kolejek.</li>
+  </ul>
+</section>
 <section class="release" id="v1.2.0">
   <h2>Mulembe 1.2.0</h2>
   <time datetime="2026-12-04">4 grudnia 2026</time>

@@ -56,6 +56,30 @@
 <main class="page changelog">
 <h1>What's new</h1>
 <p class="lead">Every release of Mulembe, newest first. Mulembe updates itself, so you always have the latest.</p>
+<section class="release" id="v1.3.0">
+  <h2>Mulembe 1.3.0</h2>
+  <time datetime="2026-12-17">17 December 2026</time>
+  <ul>
+    <li>A pane's right-click menu is in groups: Phases, Git and GitHub, Move and Settings. What you use often stays in the menu itself, with Park Pane near the top.</li>
+    <li>When an app crashes in a simulator, macOS's crash window is closed for you, so the windows no longer pile up while agents test. A Mac app's crash window stays open. Turn it off in Settings › Claude or in a pane's right-click menu.</li>
+    <li>Changed the plan while phases run? Update Phases from the Plan has the agent read it again, and the count and the next phases follow. Take a Phase Out of the Run drops a phase you no longer need.</li>
+    <li>A track can wait for the tracks it needs, and starts once they're done and merged. Tracks planned while a run is going join it.</li>
+    <li>Models and Effort for Next Phases also lists the phases of the run's other tracks and of tracks waiting their turn, and can end the run earlier.</li>
+    <li>See the line for simulators and builds and drag a waiting pane to another place in it. You can also pause the simulator for a pane.</li>
+    <li>A pane's status says how long its turn has left, its place in the line, and how long all its work will take.</li>
+    <li>A phase that measures speed lets waiting builds and simulators go first for up to 30 minutes, and a simulator turn nobody uses is freed after 3 minutes. A new switch lets a phase keep the whole Mac until it's done.</li>
+    <li>Android emulators show on a pill of their own, and you can shut them down from its menu.</li>
+    <li>A phase no longer gets stuck when its shell asks something first, such as Oh My Zsh's update question.</li>
+    <li>Phases follow your project's own rules for builds, tests and merging.</li>
+    <li>Pane statuses are more accurate: a pane that handed its phase on is Safe to close, and a finished Claude without a closing line says Idle.</li>
+    <li>⌘C with nothing selected copies your whole message to Claude, also when it's longer than the field shows.</li>
+    <li>Text you copy by dragging over a pane no longer has long runs of spaces where lines wrapped.</li>
+    <li>Codex panes no longer flicker while Codex works, and Codex's own port no longer shows as a project's server.</li>
+    <li>Claude is no longer restarted for an update in a pane whose folder was deleted. When Restart Claude is greyed out, its tooltip says why.</li>
+    <li>Help › Mulembe Guide opens the guide to every feature, in Polish on a Mac set to Polish.</li>
+    <li>More fixes for phases, tracks and turns.</li>
+  </ul>
+</section>
 <section class="release" id="v1.2.0">
   <h2>Mulembe 1.2.0</h2>
   <time datetime="2026-12-04">4 December 2026</time>
