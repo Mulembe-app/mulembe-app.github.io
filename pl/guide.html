@@ -413,7 +413,7 @@ working.
 <ul>
   <li><b>Przeciągnij nagłówek</b> (uchwyt ☰ albo dowolne puste miejsce w nim). Upuść go na środek innego panelu, żeby zamienić je miejscami. Upuść go przy zewnętrznej krawędzi panelu, żeby postawić go obok. Działa to też między oknami i ekranami.</li>
   <li><kbd>⌃⌘</kbd> ze strzałką zamienia panel z sąsiadem. Na krawędzi okna przenosi go do okna na następnym ekranie.</li>
-  <li>Kliknij nagłówek prawym przyciskiem, żeby dostać <b>Move Left/Right/Up/Down</b>, <b>Swap With</b> i <b>Move to Window</b>. <b>Shell › Move Pane to New Window</b> daje panelowi własne okno.</li>
+  <li>Kliknij nagłówek prawym przyciskiem i otwórz <b>Move</b>, żeby dostać <b>Move Left/Right/Up/Down</b>, <b>Swap With</b> i <b>Move to Window</b>. <b>Shell › Move Pane to New Window</b> daje panelowi własne okno.</li>
 </ul>
 <p>Wszystko, co działa w panelu, działa dalej podczas przenoszenia.</p>
 <h4>Powiększenie jednego panelu</h4>
@@ -431,8 +431,8 @@ working.
 <h4>Nazwy, panele główne i panele podrzędne</h4>
 <ul>
   <li><b>Zmiana nazwy</b>: <kbd>⇧⌘R</kbd> albo pole Name w <a href="#pane-settings">ustawieniach panelu</a>. Zostaw je puste, żeby pokazać nazwę projektu.</li>
-  <li><b>Panel główny</b>: kliknij nagłówek prawym przyciskiem i zaznacz <b>Main Pane</b>. Użyj go dla panelu, który trzymasz otwarty dla projektu. Nigdy nie mówi, że można go zamknąć, a jego zamknięcie zawsze wymaga potwierdzenia.</li>
-  <li><b>Panele podrzędne</b>: <b>Make Sub-Pane of</b> numeruje panel według innego (5-1, 5-2) i stawia go obok niego. Panele otwierane przez fazy automatyczne też są podrzędne. <b>Close Sub-Panes of Pane N</b> zamyka je wszystkie razem.</li>
+  <li><b>Panel główny</b>: kliknij nagłówek prawym przyciskiem i zaznacz <b>Settings › Main Pane</b>. Użyj go dla panelu, który trzymasz otwarty dla projektu. Nigdy nie mówi, że można go zamknąć, a jego zamknięcie zawsze wymaga potwierdzenia.</li>
+  <li><b>Panele podrzędne</b>: <b>Move › Make Sub-Pane of</b> w menu pod prawym przyciskiem numeruje panel według innego (5-1, 5-2) i stawia go obok niego. Panele otwierane przez fazy automatyczne też są podrzędne. <b>Close Sub-Panes of Pane N</b> zamyka je wszystkie razem.</li>
 </ul>
 </section>
 
@@ -460,7 +460,13 @@ working.
 </ul>
 <p>Na wybranym panelu masz też <b>⋯</b> (menu panelu: edytor, zmiany, podgląd, notatki, własna gałąź i więcej), przycisk <b>ustawień panelu</b>, <b>mikrofon</b>, <b>+</b> i <b>✕</b>. Na końcu jest <b>znaczek konta</b>.</p>
 <h4>Menu pod prawym przyciskiem</h4>
-<p>Kliknij nagłówek prawym przyciskiem albo kliknij ⋯, żeby dostać całą resztę: zmianę nazwy, boczny czat, parkowanie, panel główny, Remote Control, <b>Restart Claude (Keep Conversation)</b>, <b>Copy the Message You're Typing</b>, przenoszenie, <b>Open in</b> dla edytora albo Findera, ulubione, <b>Show Changes</b>, <b>Open Pull Request</b>, <b>Open on GitHub</b>, podgląd, notatki, panele na gałęziach, ustawienia panelu i zamykanie.</p>
+<p>Kliknij nagłówek prawym przyciskiem albo kliknij ⋯, żeby dostać całą resztę. To, czego używasz często, jest w samym menu: zmiana nazwy, parkowanie, boczny czat, <b>Copy the Message You're Typing</b>, <b>Restart Claude (Keep Conversation)</b>, <b>Open in</b> dla edytora albo Findera, podgląd, notatki, ulubione i zamykanie. Pozostałe rzeczy są w czterech grupach:</p>
+<ul>
+  <li><b>Phases</b>: następna faza, fazy automatyczne, ich modele oraz kolejka do buildów i symulatorów.</li>
+  <li><b>Git and GitHub</b>: <b>Show Changes</b>, <b>Open Pull Request</b>, <b>Open on GitHub</b> i panele na gałęziach.</li>
+  <li><b>Move</b>: w inne miejsce, do innego okna albo za inny panel jako jego panel podrzędny.</li>
+  <li><b>Settings</b>: panel główny, Remote Control i ustawienia tego panelu oraz dwa przełączniki dla wszystkich paneli.</li>
+</ul>
 </section>
 
 <section class="topic" id="pane-settings">
@@ -724,7 +730,7 @@ working.
 <h3>Remote Control</h3>
 <p>Korzystaj z Claude'a z panelu przez aplikację Claude na telefonie albo przez claude.ai/code, podczas gdy praca toczy się na twoim Macu.</p>
 <ul>
-  <li><b>Jeden panel</b>: kliknij ikonę telefonu w jego nagłówku. Gdy funkcja jest włączona, ikona robi się zielona. Albo kliknij nagłówek prawym przyciskiem.</li>
+  <li><b>Jeden panel</b>: kliknij ikonę telefonu w jego nagłówku. Gdy funkcja jest włączona, ikona robi się zielona. Albo kliknij nagłówek prawym przyciskiem i otwórz <b>Settings</b>.</li>
   <li><b>Wszystkie panele</b>: przełącznik <b>Remote Control</b> na górze menu ikony na pasku menu włącza ją dla każdego Claude'a teraz i dla nowych. <b>Remote Control per Pane</b> pokazuje listę paneli z opcjami <b>Turn On in Active Panes</b>, <b>Turn On in All Panes (Parked Too)</b> i <b>Turn Off in All Panes</b>.</li>
   <li><b>Settings › Claude › Phone</b>: <b>Use Claude from your phone</b> oraz <b>Also for parked panes</b>.</li>
 </ul>
@@ -754,7 +760,7 @@ working.
 
 <section class="topic" id="changes">
 <h3>Panel zmian</h3>
-<p>Kliknij ● w nagłówku, wybierz <b>Show Changes</b> z menu panelu albo wpisz w Claudzie <code>/diff</code> i <kbd>Return</kbd>. Panel otwiera się obok terminala: pliki po lewej, diff po prawej. Przeciągnij jego krawędź, żeby zmienić rozmiar, albo kliknij dwukrotnie jego tytuł, żeby wypełnił cały panel. <b>Show Changes in Window</b> otwiera go w osobnym oknie, z <b>Copy Diff</b>.</p>
+<p>Kliknij ● w nagłówku, wybierz <b>Git and GitHub › Show Changes</b> z menu panelu albo wpisz w Claudzie <code>/diff</code> i <kbd>Return</kbd>. Panel otwiera się obok terminala: pliki po lewej, diff po prawej. Przeciągnij jego krawędź, żeby zmienić rozmiar, albo kliknij dwukrotnie jego tytuł, żeby wypełnił cały panel. <b>Show Changes in Window</b> otwiera go w osobnym oknie, z <b>Copy Diff</b>.</p>
 <ul>
   <li><b>Pytanie do Claude'a</b>: zaznacz linie, wpisz pytanie w pasku poniżej i kliknij <b>Ask</b>. Trafi do Claude'a z tego panelu.</li>
   <li><b>Kliknij plik prawym przyciskiem</b>, żeby go otworzyć, pokazać w Finderze, skopiować jego ścieżkę, użyć <b>Discard Changes…</b> (bieżąca wersja trafia do Kosza) albo <b>Add to .gitignore</b> (sam plik, wszystkie pliki tego typu albo jego folder).</li>
@@ -767,7 +773,7 @@ working.
 <ol class="steps">
   <li><b>Shell › New Pane on Its Own Branch…</b> (<kbd>⌥⌘B</kbd>). Nazwij gałąź (Mulembe podpowiada vibe-1, vibe-2 i tak dalej). Jeśli chcesz, zaznacz <b>Start claude in the new pane</b>.</li>
   <li>Otwiera się panel w nowym git worktree obok twojego projektu, z fioletową plakietką „own branch”.</li>
-  <li>Gdy praca jest gotowa, wybierz <b>Merge “branch” into main…</b> z menu panelu. Mulembe robi merge, usuwa kopię i zamyka panel. Jeśli są niezacommitowane zmiany albo konflikty, nic się nie dzieje.</li>
+  <li>Gdy praca jest gotowa, wybierz <b>Git and GitHub › Merge “branch” into main…</b> z menu panelu. Mulembe robi merge, usuwa kopię i zamyka panel. Jeśli są niezacommitowane zmiany albo konflikty, nic się nie dzieje.</li>
   <li>Albo wybierz <b>Discard Branch “branch”…</b>, żeby ją wyrzucić. Tego nie da się cofnąć.</li>
 </ol>
 </section>
@@ -797,6 +803,7 @@ working.
 <h3>Symulatory</h3>
 <p>Działający symulator iOS widać jako <b>📱</b> z jego zużyciem pamięci, na pomarańczowo, gdy jest zajęty. Emulatory Androida mają własną plakietkę. Kliknij, żeby go wyłączyć albo pokazać.</p>
 <p><b>Shut down simulators agents leave running</b> (Settings › General) wyłącza symulatory bezczynne od pięciu minut. Kilku agentów na jednym Macu może korzystać z symulatora po kolei. Zobacz <a href="#turns">Czekanie na swoją kolej</a>.</p>
+<p>Gdy aplikacja ma awarię w symulatorze, macOS otwiera okno z informacją o awarii. Mulembe zamyka je za ciebie, a raport o awarii zostaje tam, gdzie czytają go agenci. Okno o awarii aplikacji na Macu zostaje otwarte. Żeby to wyłączyć, odznacz <b>Close simulators' crash windows</b> (Settings › Claude albo <b>Settings</b> w menu panelu pod prawym przyciskiem).</p>
 </section>
 
 <section class="topic" id="notes">

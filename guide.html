@@ -412,7 +412,7 @@ working.
 <ul>
   <li><b>Drag a header</b> (the ☰ grip or any empty part of it). Drop it on the middle of another pane to swap the two. Drop it on a pane's outer edge to place it beside. It works across windows and screens.</li>
   <li><kbd>⌃⌘</kbd> and an arrow swaps the pane with its neighbor. At the window's edge it moves to the window on the next screen.</li>
-  <li>Right-click a header for <b>Move Left/Right/Up/Down</b>, <b>Swap With</b> and <b>Move to Window</b>. <b>Shell › Move Pane to New Window</b> gives a pane its own window.</li>
+  <li>Right-click a header and open <b>Move</b> for <b>Move Left/Right/Up/Down</b>, <b>Swap With</b> and <b>Move to Window</b>. <b>Shell › Move Pane to New Window</b> gives a pane its own window.</li>
 </ul>
 <p>Whatever runs in the pane keeps running while it moves.</p>
 <h4>Zoom one pane</h4>
@@ -430,8 +430,8 @@ working.
 <h4>Names, main panes and sub-panes</h4>
 <ul>
   <li><b>Rename</b>: <kbd>⇧⌘R</kbd>, or the Name field in <a href="#pane-settings">pane settings</a>. Leave it empty to show the project's name.</li>
-  <li><b>Main pane</b>: right-click the header and tick <b>Main Pane</b>. Use it for the pane you keep open for a project. It never says it's safe to close, and closing it always asks.</li>
-  <li><b>Sub-panes</b>: <b>Make Sub-Pane of</b> numbers a pane after another one (5-1, 5-2) and moves it beside it. Panes that automatic phases open are sub-panes too. <b>Close Sub-Panes of Pane N</b> closes them together.</li>
+  <li><b>Main pane</b>: right-click the header and tick <b>Settings › Main Pane</b>. Use it for the pane you keep open for a project. It never says it's safe to close, and closing it always asks.</li>
+  <li><b>Sub-panes</b>: <b>Move › Make Sub-Pane of</b> in the right-click menu numbers a pane after another one (5-1, 5-2) and moves it beside it. Panes that automatic phases open are sub-panes too. <b>Close Sub-Panes of Pane N</b> closes them together.</li>
 </ul>
 </section>
 
@@ -459,7 +459,13 @@ working.
 </ul>
 <p>On the selected pane you also get <b>⋯</b> (the pane's menu: editor, changes, preview, notes, own branch and more), the <b>pane settings</b> button, the <b>microphone</b>, <b>+</b> and <b>✕</b>. Last comes the <b>account badge</b>.</p>
 <h4>The right-click menu</h4>
-<p>Right-click a header, or click ⋯, for everything else: rename, side chat, park, main pane, Remote Control, <b>Restart Claude (Keep Conversation)</b>, <b>Copy the Message You're Typing</b>, moving, <b>Open in</b> your editor or Finder, favorites, <b>Show Changes</b>, <b>Open Pull Request</b>, <b>Open on GitHub</b>, preview, notes, branch panes, pane settings and close.</p>
+<p>Right-click a header, or click ⋯, for everything else. What you use often is in the menu itself: rename, park, side chat, <b>Copy the Message You're Typing</b>, <b>Restart Claude (Keep Conversation)</b>, <b>Open in</b> your editor or Finder, preview, notes, favorites and close. The rest is in four groups:</p>
+<ul>
+  <li><b>Phases</b>: the next phase, automatic phases, their models, and turns for builds and simulators.</li>
+  <li><b>Git and GitHub</b>: <b>Show Changes</b>, <b>Open Pull Request</b>, <b>Open on GitHub</b> and branch panes.</li>
+  <li><b>Move</b>: to another place, another window, or after another pane as its sub-pane.</li>
+  <li><b>Settings</b>: main pane, Remote Control and pane settings for this pane, and two switches for all panes.</li>
+</ul>
 </section>
 
 <section class="topic" id="pane-settings">
@@ -723,7 +729,7 @@ working.
 <h3>Remote Control</h3>
 <p>Use a pane's Claude from the Claude app on your phone, or from claude.ai/code, while the work runs on your Mac.</p>
 <ul>
-  <li><b>One pane</b>: click the phone icon in its header. It turns green when it's on. Or right-click the header.</li>
+  <li><b>One pane</b>: click the phone icon in its header. It turns green when it's on. Or right-click the header and open <b>Settings</b>.</li>
   <li><b>All panes</b>: the <b>Remote Control</b> switch at the top of the menu bar icon's menu turns it on for every Claude now and for new ones. <b>Remote Control per Pane</b> lists each pane, with <b>Turn On in Active Panes</b>, <b>Turn On in All Panes (Parked Too)</b> and <b>Turn Off in All Panes</b>.</li>
   <li><b>Settings › Claude › Phone</b>: <b>Use Claude from your phone</b>, and <b>Also for parked panes</b>.</li>
 </ul>
@@ -753,7 +759,7 @@ working.
 
 <section class="topic" id="changes">
 <h3>The changes panel</h3>
-<p>Click ● in the header, choose <b>Show Changes</b> from the pane's menu, or type <code>/diff</code> and <kbd>Return</kbd> in Claude. The panel opens beside the terminal: files on the left, the diff on the right. Drag its edge to resize it, or double-click its title to fill the pane. <b>Show Changes in Window</b> opens it in a window of its own, with <b>Copy Diff</b>.</p>
+<p>Click ● in the header, choose <b>Git and GitHub › Show Changes</b> from the pane's menu, or type <code>/diff</code> and <kbd>Return</kbd> in Claude. The panel opens beside the terminal: files on the left, the diff on the right. Drag its edge to resize it, or double-click its title to fill the pane. <b>Show Changes in Window</b> opens it in a window of its own, with <b>Copy Diff</b>.</p>
 <ul>
   <li><b>Ask Claude</b>: select lines, type a question in the bar below and click <b>Ask</b>. It goes to the pane's Claude.</li>
   <li><b>Right-click a file</b> to open it, show it in Finder, copy its path, <b>Discard Changes…</b> (the current version goes to the Trash) or <b>Add to .gitignore</b> (the file, all files of its type, or its folder).</li>
@@ -766,7 +772,7 @@ working.
 <ol class="steps">
   <li><b>Shell › New Pane on Its Own Branch…</b> (<kbd>⌥⌘B</kbd>). Name the branch (Mulembe suggests vibe-1, vibe-2 and so on). Tick <b>Start claude in the new pane</b> if you want.</li>
   <li>A pane opens in a new git worktree next to your project, with a purple “own branch” chip.</li>
-  <li>When the work is done, choose <b>Merge “branch” into main…</b> from the pane's menu. Mulembe merges it, removes the copy and closes the pane. If there are uncommitted changes or conflicts, nothing happens.</li>
+  <li>When the work is done, choose <b>Git and GitHub › Merge “branch” into main…</b> from the pane's menu. Mulembe merges it, removes the copy and closes the pane. If there are uncommitted changes or conflicts, nothing happens.</li>
   <li>Or choose <b>Discard Branch “branch”…</b> to throw it away. This can't be undone.</li>
 </ol>
 </section>
@@ -796,6 +802,7 @@ working.
 <h3>Simulators</h3>
 <p>A running iOS simulator shows as <b>📱</b> with its memory use, orange when it's busy. Android emulators get a pill of their own. Click to shut it down or show it.</p>
 <p><b>Shut down simulators agents leave running</b> (Settings › General) turns off simulators left idle for five minutes. Several agents sharing one Mac can take turns with the simulator. See <a href="#turns">Taking turns</a>.</p>
+<p>When an app crashes in a simulator, macOS opens a “quit unexpectedly” window. Mulembe closes it for you, and the crash report stays where agents read it. A Mac app's crash window stays open. To turn this off, untick <b>Close simulators' crash windows</b> (Settings › Claude, or <b>Settings</b> in a pane's right-click menu).</p>
 </section>
 
 <section class="topic" id="notes">
