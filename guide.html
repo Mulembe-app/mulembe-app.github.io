@@ -504,6 +504,9 @@ working.
   <li>If its Claude is working, it finishes first. Once idle, Claude closes to free its memory and comes back with the same conversation when you click the tab. Turn this off in the menu bar icon's <b>Performance › Parked Panes Free Claude's Memory</b>.</li>
   <li>The project's Docker stops too, unless another pane is working in it. It starts again when you bring the pane back.</li>
 </ul>
+<h4>Parking every idle pane at once</h4>
+<p>To free memory, open the menu bar icon's menu and choose <b>Park Idle Claude Panes</b> or <b>Park Idle Codex Panes</b>. The panes that are doing nothing move to a <b>Temp</b> tab in the bar at the bottom, and their agents quit. <b>Restore Claude Panes</b> or <b>Restore Codex Panes</b> brings them back with the same conversations, and their phases stay underway. You can also click <b>Temp</b> to bring back just one.</p>
+<p>A pane that's working, holds a half-typed message or waits for you stays open. Hold the pointer over the menu item to see which panes stay open and why. When an account has no usage left, its Codex panes can be parked even while they wait for you, because nobody can answer them until the reset.</p>
 <h4>Folders</h4>
 <p>Drag one parked tab onto another and they become a folder. You can also choose <b>Park in Folder › New Folder…</b> or right-click the bar. A folder's menu has <b>Bring All Back</b>, <b>Rename Folder…</b>, <b>Take Out of Folder</b> and <b>Delete Folder</b> (its panes stay). Drag tabs to reorder them. A pane remembers its folder, so parking it again puts it back there.</p>
 <p>Each parked tab still shows its git counts and a Remote Control switch. A project you leave for two hours with Docker running gets a card offering to stop it.</p>
@@ -710,6 +713,8 @@ working.
 </ul>
 <p>When one model hits its own limit, the card offers to switch to the next one down, like <b>Switch to Sonnet</b>, and continue.</p>
 <p>Two more settings in Settings › General can stop Docker and shut down simulators for an account's projects when it hits a limit, so nothing runs for no reason.</p>
+<h4>Parking idle panes until the reset</h4>
+<p>Off by default. Turn on <b>Park idle panes when usage runs out</b> (Settings › General). When a Claude or Codex account runs out, its panes that have been idle for a minute are parked and their agents quit, which frees memory. They come back by themselves when the usage resets. The pane you're in stays open, and so does one you bring back early.</p>
 <h4>Keep the 5-hour window running</h4>
 <p>Off by default. When an account's 5-hour window ends, Mulembe sends a tiny “hello” to Haiku so the next window starts right away. Each hello costs a fraction of a cent.</p>
 </section>
@@ -723,6 +728,8 @@ working.
   <li>Right-click a header and choose <b>Restart Claude (Keep Conversation)</b> to restart one by hand.</li>
   <li>This works for Claude Code installed with its own installer.</li>
 </ul>
+<h4>Codex updates</h4>
+<p>If you installed Codex with Homebrew, <b>Keep Codex updated automatically</b> (Settings › Accounts › Codex, on by default) checks for a new version every three hours, while your Codex panes are idle. Each idle pane then counts down five seconds and reopens in the same conversation. Its <b>Stop</b> button keeps that Codex running for now. <b>Update Idle Codex Panes</b>, in Settings and in the menu bar icon's menu, does it now.</p>
 </section>
 
 <section class="topic" id="remote">
@@ -856,7 +863,7 @@ The full prompt for the next phase.
 <h4>When the plan changes</h4>
 <p>Click the progress pill. Both of these are in its menu:</p>
 <ul>
-  <li><b>Update Phases from the Plan</b>: after you changed the plan. The agent in the running phase reads the plan again and tells Mulembe how many phases are done and which come next. The count follows. It works during the run's last phase too: if the plan now has phases after it, that phase ends with the next phase's prompt, and the run goes on.</li>
+  <li><b>Update Phases from the Plan</b>: after you changed the plan. The agent in the running phase reads the plan again and tells Mulembe how many phases are done and which come next. The count follows, and so do the models and effort of the phases still to come, in every track. It works during the run's last phase too: if the plan now has phases after it, that phase ends with the next phase's prompt, and the run goes on.</li>
   <li><b>Take a Phase Out of the Run</b>: a phase still to come that isn't needed any more, because it was done elsewhere or dropped. It won't start, and the count has one phase fewer. The agent in the running phase is told.</li>
 </ul>
 <h4>Closing finished panes</h4>
@@ -912,6 +919,7 @@ The full prompt for the next phase.
   <li>Phases not in any track run in a track called “rest”.</li>
   <li>A track can wait for others: it starts once they're done and merged into main.</li>
   <li>Tracks also wait while the most you allowed already run, or while the simulator is taken. Each starts by itself when it may. <b>Start Next Waiting Track Now</b> in the phases menu starts one right away.</li>
+  <li><b>Remove Waiting Track</b>, in the same menu, takes a track that hasn't started out of the run. Its phases won't start, and the other tracks go on. Mulembe asks first.</li>
   <li>Click the progress pill to see each track: its current phase, how many are done, and what it waits for.</li>
 </ul>
 <p>Untick the box to run all phases one after another instead.</p>
@@ -1046,7 +1054,8 @@ The full prompt for the next phase.
 <ul>
   <li><b>Remote Control</b> for all your Claudes.</li>
   <li><b>Work</b>: Agents Overview, Open Project, Profiles, Panes and Windows.</li>
-  <li><b>Claude</b>: Update Idle Claudes, Remote Control per pane, Continue When the Limit Resets, Alerts.</li>
+  <li><b>Codex</b>: Update Idle Codex Panes, Park Idle and Restore.</li>
+  <li><b>Claude</b>: Update Idle Claudes, Park Idle and Restore, Remote Control per pane, Continue When the Limit Resets, Alerts.</li>
   <li><b>Mac</b>: Keep Mac Awake, Sleep Mac When Agents Finish, Screen Off While Agents Work, and Performance (memory use and the switches that keep the Mac light).</li>
   <li><b>Look</b>: theme, text size, streamer mode.</li>
   <li>Settings, Help and Quit.</li>

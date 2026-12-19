@@ -505,6 +505,9 @@ working.
   <li>Jeśli jego Claude pracuje, najpierw kończy. Gdy jest bezczynny, Claude zamyka się, żeby zwolnić pamięć, i wraca z tą samą rozmową po kliknięciu karty. Wyłączysz to w menu ikony na pasku menu: <b>Performance › Parked Panes Free Claude's Memory</b>.</li>
   <li>Docker projektu też się zatrzymuje, chyba że pracuje w nim inny panel. Startuje znowu, kiedy przywracasz panel.</li>
 </ul>
+<h4>Parkowanie wszystkich bezczynnych paneli naraz</h4>
+<p>Żeby zwolnić pamięć, otwórz menu ikony na pasku menu i wybierz <b>Park Idle Claude Panes</b> albo <b>Park Idle Codex Panes</b>. Panele, które nic nie robią, przechodzą do karty <b>Temp</b> na dolnym pasku, a ich agenci się zamykają. <b>Restore Claude Panes</b> albo <b>Restore Codex Panes</b> przywraca je z tymi samymi rozmowami, a ich fazy pozostają w toku. Możesz też kliknąć <b>Temp</b>, żeby przywrócić tylko jeden.</p>
+<p>Panel, który pracuje, ma niedokończoną wiadomość albo czeka na ciebie, zostaje otwarty. Przytrzymaj wskaźnik nad pozycją w menu, żeby zobaczyć, które panele zostają otwarte i dlaczego. Gdy na koncie skończy się limit, jego panele Codexa można zaparkować także wtedy, gdy czekają na ciebie, bo do resetu i tak nikt nie może im odpowiedzieć.</p>
 <h4>Foldery</h4>
 <p>Przeciągnij jedną zaparkowaną kartę na drugą, a powstanie z nich folder. Możesz też wybrać <b>Park in Folder › New Folder…</b> albo kliknąć pasek prawym przyciskiem. Menu folderu ma <b>Bring All Back</b>, <b>Rename Folder…</b>, <b>Take Out of Folder</b> i <b>Delete Folder</b> (jego panele zostają). Przeciągaj karty, żeby zmienić ich kolejność. Panel pamięta swój folder, więc po ponownym zaparkowaniu wraca właśnie tam.</p>
 <p>Każda zaparkowana karta nadal pokazuje liczniki gita i przełącznik Remote Control. Gdy projekt z działającym Dockerem leży nieużywany przez dwie godziny, pojawia się kafelek z propozycją zatrzymania Dockera.</p>
@@ -711,6 +714,8 @@ working.
 </ul>
 <p>Gdy limit wyczerpie jeden model, karta proponuje przejście na model o stopień niżej, na przykład <b>Switch to Sonnet</b>, i dalszą pracę.</p>
 <p>Dwa kolejne ustawienia w Settings › General mogą zatrzymać Dockera i wyłączyć symulatory w projektach konta, gdy dojdzie ono do limitu, żeby nic nie działało bez potrzeby.</p>
+<h4>Parkowanie bezczynnych paneli do resetu</h4>
+<p>Domyślnie wyłączone. Włącz <b>Park idle panes when usage runs out</b> (Settings › General). Gdy na koncie Claude albo Codex skończy się limit, jego panele bezczynne od minuty zostają zaparkowane, a ich agenci się zamykają, co zwalnia pamięć. Gdy limit się odnowi, panele wracają same. Panel, w którym jesteś, zostaje otwarty, tak samo jak ten, który przywrócisz wcześniej.</p>
 <h4>Podtrzymywanie 5-godzinnego okna</h4>
 <p>Domyślnie wyłączone. Gdy 5-godzinne okno konta się kończy, Mulembe wysyła do Haiku krótkie „hello”, żeby następne okno zaczęło się od razu. Każde takie „hello” kosztuje ułamek centa.</p>
 </section>
@@ -724,6 +729,8 @@ working.
   <li>Kliknij nagłówek prawym przyciskiem i wybierz <b>Restart Claude (Keep Conversation)</b>, żeby zrestartować jednego ręcznie.</li>
   <li>Działa to dla Claude Code zainstalowanego jego własnym instalatorem.</li>
 </ul>
+<h4>Aktualizacje Codexa</h4>
+<p>Jeśli masz Codexa z Homebrew, <b>Keep Codex updated automatically</b> (Settings › Accounts › Codex, domyślnie włączone) sprawdza co trzy godziny, czy jest nowa wersja, gdy twoje panele Codexa są bezczynne. Potem każdy bezczynny panel odlicza pięć sekund i otwiera się ponownie w tej samej rozmowie. Jego przycisk <b>Stop</b> zostawia tego Codexa na razie włączonego. <b>Update Idle Codex Panes</b>, w Settings i w menu ikony na pasku menu, robi to od razu.</p>
 </section>
 
 <section class="topic" id="remote">
@@ -857,7 +864,7 @@ The full prompt for the next phase.
 <h4>Gdy plan się zmienia</h4>
 <p>Kliknij plakietkę postępu. Obie te opcje są w jej menu:</p>
 <ul>
-  <li><b>Update Phases from the Plan</b>: po zmianie planu. Agent w trwającej fazie czyta plan od nowa i mówi Mulembe, ile faz jest gotowych i które są następne. Licznik się dostosowuje. Działa też w ostatniej fazie przebiegu: jeśli plan ma teraz fazy po niej, ta faza kończy się promptem dla następnej i przebieg idzie dalej.</li>
+  <li><b>Update Phases from the Plan</b>: po zmianie planu. Agent w trwającej fazie czyta plan od nowa i mówi Mulembe, ile faz jest gotowych i które są następne. Licznik się dostosowuje, a razem z nim modele i effort faz, które dopiero wystartują, w każdej ścieżce. Działa też w ostatniej fazie przebiegu: jeśli plan ma teraz fazy po niej, ta faza kończy się promptem dla następnej i przebieg idzie dalej.</li>
   <li><b>Take a Phase Out of the Run</b>: faza, która jeszcze nie wystartowała, a nie jest już potrzebna, bo zrobiono ją gdzie indziej albo z niej zrezygnowano. Nie wystartuje, a licznik ma o jedną fazę mniej. Agent w trwającej fazie dostaje o tym informację.</li>
 </ul>
 <h4>Zamykanie ukończonych paneli</h4>
@@ -914,6 +921,7 @@ The full prompt for the next phase.
   <li>Fazy, które nie należą do żadnej ścieżki, działają w ścieżce o nazwie „rest”.</li>
   <li>Ścieżka może czekać na inne: startuje, gdy one są gotowe i scalone do main.</li>
   <li>Ścieżki czekają też, gdy działa już tyle, ile pozwalasz, albo gdy symulator jest zajęty. Każda startuje sama, gdy tylko może. <b>Start Next Waiting Track Now</b> w menu faz uruchamia jedną od razu.</li>
+  <li><b>Remove Waiting Track</b> w tym samym menu usuwa z przebiegu ścieżkę, która jeszcze nie wystartowała. Jej fazy nie wystartują, a pozostałe ścieżki działają dalej. Mulembe najpierw pyta.</li>
   <li>Kliknij plakietkę postępu, żeby zobaczyć każdą ścieżkę: jej bieżącą fazę, ile faz jest gotowych i na co czeka.</li>
 </ul>
 <p>Odznacz to pole, żeby zamiast tego uruchamiać wszystkie fazy jedna po drugiej.</p>
@@ -1048,7 +1056,8 @@ The full prompt for the next phase.
 <ul>
   <li><b>Remote Control</b> dla wszystkich twoich Claude'ów.</li>
   <li><b>Work</b>: Agents Overview, Open Project, Profiles, Panes i Windows.</li>
-  <li><b>Claude</b>: Update Idle Claudes, Remote Control dla każdego panelu, Continue When the Limit Resets, Alerts.</li>
+  <li><b>Codex</b>: Update Idle Codex Panes, Park Idle i Restore.</li>
+  <li><b>Claude</b>: Update Idle Claudes, Park Idle i Restore, Remote Control dla każdego panelu, Continue When the Limit Resets, Alerts.</li>
   <li><b>Mac</b>: Keep Mac Awake, Sleep Mac When Agents Finish, Screen Off While Agents Work i Performance (użycie pamięci i przełączniki, które odciążają Maca).</li>
   <li><b>Look</b>: motyw, rozmiar tekstu, tryb streamera.</li>
   <li>Settings, Help i Quit.</li>
