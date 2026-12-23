@@ -403,7 +403,7 @@ working.
 </ul>
 <p>The panes you're not in are dimmed a little. Change how much in <b>Settings › Appearance › Dim panes you're not in</b>.</p>
 <h4>Sizes and layouts</h4>
-<p>Drag the gap between two panes to resize them. Double-click a gap to make them equal again. With two or three panes, every header has a <b>layout</b> button. Two panes go <b>Side by Side</b> or <b>Stacked</b>. Three go <b>Tall Pane on the Right</b>, <b>Tall Pane on the Left</b>, <b>Three Columns</b>, <b>Three Rows</b> or <b>Two on Top, One Below</b>. Each window remembers its own. Set the default in <b>Settings › Appearance › Layout</b>.</p>
+<p>Drag the gap between two panes to resize them. As you drag, the panes snap into place near their default sizes. Double-click a gap to make them equal again. With two or three panes, every header has a <b>layout</b> button. Two panes go <b>Side by Side</b> or <b>Stacked</b>. Three go <b>Tall Pane on the Right</b>, <b>Tall Pane on the Left</b>, <b>Three Columns</b>, <b>Three Rows</b> or <b>Two on Top, One Below</b>. Each window remembers its own. Set the default in <b>Settings › Appearance › Layout</b>.</p>
 </section>
 
 <section class="topic" id="arrange">
@@ -464,8 +464,12 @@ working.
   <li><b>Phases</b>: the next phase, automatic phases, their models, and turns for builds and simulators.</li>
   <li><b>Git and GitHub</b>: <b>Show Changes</b>, <b>Open Pull Request</b>, <b>Open on GitHub</b> and branch panes.</li>
   <li><b>Move</b>: to another place, another window, or after another pane as its sub-pane.</li>
-  <li><b>Settings</b>: main pane, Remote Control and pane settings for this pane, and two switches for all panes.</li>
+  <li><b>Settings</b>: Main Pane, Priority for Builds, Remote Control, pane settings and switches for all panes.</li>
 </ul>
+<p>Click a switch or its label. The menu stays open so you can change several settings at once.</p>
+<h4>Which plugins does this project use?</h4>
+<p>In a Claude pane, choose <b>Settings › Optimize Plugins…</b> or open <b>Shell › Optimize Plugins…</b>. Pick a Claude account and a project. The list shows when its conversations last used each connector, MCP server or plugin. With too few conversations, Mulembe leaves the choice to you.</p>
+<p>Use the switches or choose <b>Turn Off … Unused</b>. Only your own settings change. <b>All Projects</b> changes the scope to the whole account. <b>Optimize All Projects…</b> shows what would change in each project before you agree. <b>Undo</b> reverses the last change. Connectors change in open conversations too. Other changes apply to new conversations.</p>
 </section>
 
 <section class="topic" id="pane-settings">
@@ -728,6 +732,10 @@ working.
   <li>Right-click a header and choose <b>Restart Claude (Keep Conversation)</b> to restart one by hand.</li>
   <li>This works for Claude Code installed with its own installer.</li>
 </ul>
+<p>If installation fails, <b>Update Idle Claudes</b> tells you why and which versions are still running. Automatic updates try again after 15 minutes.</p>
+<h4>Move a conversation to a newer model</h4>
+<p>When a newer version of the same model is available, right-click the pane header and choose <b>Move to</b> followed by its name. For all conversations on that version, click Mulembe in the menu bar and choose the move that lists them. Turn on <b>Keep Conversations on the Newest Model</b> there to do this automatically.</p>
+<p>Each move waits for Claude to be idle with an empty message field. Parked panes wait until you restore them. The new model reads the conversation again on your next message. Your default for new conversations stays the same.</p>
 <h4>Codex updates</h4>
 <p>If you installed Codex with Homebrew, <b>Keep Codex updated automatically</b> (Settings › Accounts › Codex, on by default) checks for a new version every three hours, while your Codex panes are idle. Each idle pane then counts down five seconds and reopens in the same conversation. Its <b>Stop</b> button keeps that Codex running for now. <b>Update Idle Codex Panes</b>, in Settings and in the menu bar icon's menu, does it now.</p>
 </section>
@@ -956,6 +964,8 @@ The full prompt for the next phase.
   <li>An hourglass pill shows <b>Waits to build</b> or <b>Waits for simulator</b> (purple), <b>Has simulator</b> (green), or <b>Simulator paused</b> (orange).</li>
   <li>The pane's <a href="#statuses">status</a> says it too, with how long: <span class="badge" style="color:#83c092">Has simulator, 25m left</span>, <span class="badge" style="color:#c39ac9">Waits for simulator (next), ~40m</span>, <span class="badge" style="color:#dbbc7f">Waits to build</span> or <span class="badge" style="color:#dbbc7f">Building, 4m left</span>. Times above 10 minutes change every 5 minutes, then every minute.</li>
   <li>Click it for the line. Drag a waiting pane up or down to change the order. Each row says how long that pane expects to need, what its agent said or what it usually takes.</li>
+  <li>Right-click the pane header and turn on <b>Settings › Priority for Builds</b>. Its builds and tests go ahead of other waiting panes. Running jobs finish as usual. The next phase inherits the priority. With several priority panes, open <b>Order of Priority for Builds…</b> and drag them into order.</li>
+  <li>The time marked <b>in all</b> stops counting down while the pane waits in line.</li>
   <li><b>Shortest First</b> sorts the simulator line by expected time. <b>Ask How Long</b> asks each waiting agent that hasn't said.</li>
   <li>Pause a pane's simulator turns: it keeps its place and the panes behind it go first.</li>
   <li>Right-click the pill to free a pane's turn, move one to the front, or change the limits.</li>
@@ -984,7 +994,8 @@ The full prompt for the next phase.
   <li>Voice, git, the changes panel, servers and Docker.</li>
 </ul>
 <p>Mulembe adds a footer under Codex's prompt: the model and effort, folder, branch, how full the context is, weekly usage, and the permission mode. While you scroll back, the prompt that belongs to the answer you're reading stays pinned at the top. <kbd>⌘V</kbd> pastes images, and <kbd>⇧↩</kbd> starts a new line.</p>
-<p>Not for Codex yet: the usage-limit card and continuing at reset, moving a conversation to another account, Remote Control, and the side chat.</p>
+<p>With automatic continuation on, a Codex pane restored after a usage limit can pick up work the limit interrupted, even if usage returns early.</p>
+<p>Not for Codex yet: the Claude usage-limit card, moving a conversation to another account, Remote Control, and the side chat.</p>
 </section>
 
 <section class="topic" id="native-codex">
@@ -1084,7 +1095,7 @@ The full prompt for the next phase.
 <tr><td>Claude</td><td>Start Claude in new panes, resume after a restart, offer to continue, “Needs you” alerts and sound, exact alerts from Claude, message times, closing safe phase panes, continue at limit reset, keep the 5-hour window running, phases sharing this Mac, Remote Control, and updates.</td></tr>
 <tr><td>Accounts</td><td>Every account with its usage, badge, log in or out and remove. Which account new panes use. Add Claude, ChatGPT and Antigravity accounts. Codex options.</td></tr>
 <tr><td>Profiles</td><td>Your profiles: open, update, rename, delete. Save the current layout, make one from project folders, save changes automatically.</td></tr>
-<tr><td>Appearance</td><td>Theme, day and night themes, default layouts for 2 and 3 panes, Codex activity animation, dimming of other panes, text size and what it applies to.</td></tr>
+<tr><td>Appearance</td><td>Theme, day and night themes, default layouts for 2 and 3 panes, hide counts for finished runs with <b>Hide completed phase counts</b>, Codex activity animation, dimming of other panes, text size and what it applies to.</td></tr>
 <tr><td>Mouse &amp; Voice</td><td>Hover effects. Hold Control to talk, listen on this Mac, improve dictated prompts, language and microphone.</td></tr>
 <tr><td>Privacy</td><td>Streamer mode, and turning it on by itself while OBS runs.</td></tr>
 </tbody></table></div>

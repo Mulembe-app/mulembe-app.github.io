@@ -404,7 +404,7 @@ working.
 </ul>
 <p>Panele, w których nie jesteś, są lekko przyciemnione. Jak bardzo, ustawisz w <b>Settings › Appearance › Dim panes you're not in</b>.</p>
 <h4>Rozmiary i układy</h4>
-<p>Przeciągnij odstęp między dwoma panelami, żeby zmienić ich rozmiar. Dwuklik na odstępie znów je wyrównuje. Przy dwóch albo trzech panelach każdy nagłówek ma przycisk <b>layout</b>. Dwa panele mogą stać <b>Side by Side</b> albo <b>Stacked</b>. Trzy: <b>Tall Pane on the Right</b>, <b>Tall Pane on the Left</b>, <b>Three Columns</b>, <b>Three Rows</b> albo <b>Two on Top, One Below</b>. Każde okno pamięta swój układ. Domyślny ustawisz w <b>Settings › Appearance › Layout</b>.</p>
+<p>Przeciągnij odstęp między dwoma panelami, żeby zmienić ich rozmiar. Gdy zbliżysz się do domyślnych rozmiarów paneli, odstęp sam wskoczy na miejsce. Dwuklik na odstępie znów je wyrównuje. Przy dwóch albo trzech panelach każdy nagłówek ma przycisk <b>layout</b>. Dwa panele mogą stać <b>Side by Side</b> albo <b>Stacked</b>. Trzy: <b>Tall Pane on the Right</b>, <b>Tall Pane on the Left</b>, <b>Three Columns</b>, <b>Three Rows</b> albo <b>Two on Top, One Below</b>. Każde okno pamięta swój układ. Domyślny ustawisz w <b>Settings › Appearance › Layout</b>.</p>
 </section>
 
 <section class="topic" id="arrange">
@@ -465,8 +465,12 @@ working.
   <li><b>Phases</b>: następna faza, fazy automatyczne, ich modele oraz kolejka do buildów i symulatorów.</li>
   <li><b>Git and GitHub</b>: <b>Show Changes</b>, <b>Open Pull Request</b>, <b>Open on GitHub</b> i panele na gałęziach.</li>
   <li><b>Move</b>: w inne miejsce, do innego okna albo za inny panel jako jego panel podrzędny.</li>
-  <li><b>Settings</b>: panel główny, Remote Control i ustawienia tego panelu oraz dwa przełączniki dla wszystkich paneli.</li>
+  <li><b>Settings</b>: Main Pane, Priority for Builds, Remote Control, ustawienia panelu i przełączniki dla wszystkich paneli.</li>
 </ul>
+<p>Kliknij przełącznik albo jego nazwę. Menu zostaje otwarte, więc możesz zmienić kilka ustawień naraz.</p>
+<h4>Z których wtyczek korzysta projekt?</h4>
+<p>W menu panelu Claude wybierz <b>Settings › Optimize Plugins…</b> albo otwórz <b>Shell › Optimize Plugins…</b>. Wybierz konto Claude i projekt. Na liście zobaczysz, kiedy ostatnio w rozmowach tego projektu użyto danego łącznika, serwera MCP lub wtyczki. Jeśli rozmów jest za mało, Mulembe zostawia wybór tobie.</p>
+<p>Użyj przełączników albo wybierz <b>Turn Off … Unused</b>. Zmieniasz tylko własne ustawienia. Po wybraniu <b>All Projects</b> przełączniki dotyczą całego konta. <b>Optimize All Projects…</b> pokaże ci zmiany w poszczególnych projektach, zanim je zatwierdzisz. <b>Undo</b> cofa ostatnią zmianę. Zmiany łączników działają też w otwartych rozmowach, pozostałe dopiero w nowych.</p>
 </section>
 
 <section class="topic" id="pane-settings">
@@ -729,6 +733,10 @@ working.
   <li>Kliknij nagłówek prawym przyciskiem i wybierz <b>Restart Claude (Keep Conversation)</b>, żeby zrestartować jednego ręcznie.</li>
   <li>Działa to dla Claude Code zainstalowanego jego własnym instalatorem.</li>
 </ul>
+<p>Jeśli instalacja się nie uda, <b>Update Idle Claudes</b> poda przyczynę i wersje, które nadal działają. Przy włączonych automatycznych aktualizacjach Mulembe ponowi próbę po 15 minutach.</p>
+<h4>Przenoszenie rozmowy na nowszy model</h4>
+<p>Gdy pojawi się nowsza wersja tego samego modelu, kliknij nagłówek panelu prawym przyciskiem i wybierz <b>Move to</b> z nazwą modelu. Żeby przenieść wszystkie rozmowy ze starszej wersji, kliknij ikonę Mulembe na pasku menu i wybierz polecenie z liczbą rozmów. Włącz tam <b>Keep Conversations on the Newest Model</b>, żeby odtąd działo się to automatycznie.</p>
+<p>Mulembe czeka, aż Claude skończy pracę i pole wiadomości będzie puste. Zaparkowane panele czekają na przywrócenie. Przy następnej wiadomości nowy model przeczyta rozmowę jeszcze raz. Domyślny model dla nowych rozmów się nie zmieni.</p>
 <h4>Aktualizacje Codexa</h4>
 <p>Jeśli masz Codexa z Homebrew, <b>Keep Codex updated automatically</b> (Settings › Accounts › Codex, domyślnie włączone) sprawdza co trzy godziny, czy jest nowa wersja, gdy twoje panele Codexa są bezczynne. Potem każdy bezczynny panel odlicza pięć sekund i otwiera się ponownie w tej samej rozmowie. Jego przycisk <b>Stop</b> zostawia tego Codexa na razie włączonego. <b>Update Idle Codex Panes</b>, w Settings i w menu ikony na pasku menu, robi to od razu.</p>
 </section>
@@ -958,6 +966,8 @@ The full prompt for the next phase.
   <li>Plakietka z klepsydrą pokazuje <b>Waits to build</b> lub <b>Waits for simulator</b> (fioletowa), <b>Has simulator</b> (zielona) albo <b>Simulator paused</b> (pomarańczowa).</li>
   <li><a href="#statuses">Status</a> panelu też to mówi, razem z czasem: <span class="badge" style="color:#83c092">Has simulator, 25m left</span>, <span class="badge" style="color:#c39ac9">Waits for simulator (next), ~40m</span>, <span class="badge" style="color:#dbbc7f">Waits to build</span> albo <span class="badge" style="color:#dbbc7f">Building, 4m left</span>. Czasy powyżej 10 minut zmieniają się co 5 minut, potem co minutę.</li>
   <li>Kliknięcie otwiera kolejkę. Przeciągnij czekający panel w górę lub w dół, żeby zmienić kolejność. Każdy wiersz mówi, ile czasu ten panel będzie potrzebować: to, co podał jego agent, albo ile zwykle mu to zajmuje.</li>
+  <li>Kliknij nagłówek panelu prawym przyciskiem i włącz <b>Settings › Priority for Builds</b>. Buildy i testy tego panelu mają pierwszeństwo przed innymi w kolejce. Rozpoczęte zadania kończą się jak zwykle. Następna faza przejmuje pierwszeństwo. Jeśli ma je kilka paneli, otwórz <b>Order of Priority for Builds…</b> i przeciągnij je w wybranej kolejności.</li>
+  <li>Odliczanie czasu z dopiskiem <b>in all</b> zatrzymuje się, gdy panel czeka w kolejce.</li>
   <li><b>Shortest First</b> sortuje kolejkę do symulatora według przewidywanego czasu. <b>Ask How Long</b> pyta każdego czekającego agenta, który jeszcze tego nie podał.</li>
   <li>Możesz wstrzymać kolej panelu na symulator: panel zachowuje swoje miejsce, a panele za nim wchodzą przed niego.</li>
   <li>Kliknij plakietkę prawym przyciskiem, żeby zwolnić kolej panelu, przesunąć panel na początek albo zmienić limity.</li>
@@ -986,7 +996,8 @@ The full prompt for the next phase.
   <li>Głos, git, panel zmian, serwery i Docker.</li>
 </ul>
 <p>Mulembe dodaje stopkę pod promptem Codexa: model i effort, folder, gałąź, zapełnienie kontekstu, tygodniowe zużycie i tryb uprawnień. Gdy przewijasz wstecz, prompt, do którego należy czytana odpowiedź, zostaje przypięty na górze. <kbd>⌘V</kbd> wkleja obrazy, a <kbd>⇧↩</kbd> zaczyna nową linię.</p>
-<p>Jeszcze nie dla Codexa: karta limitu zużycia i kontynuowanie po resecie, przenoszenie rozmowy na inne konto, Remote Control i boczny czat.</p>
+<p>Gdy włączysz automatyczną kontynuację, przywrócony panel Codexa może wznowić pracę przerwaną przez limit, także gdy limit odnowi się wcześniej.</p>
+<p>Jeszcze nie dla Codexa: karta limitu zużycia Claude, przenoszenie rozmowy na inne konto, Remote Control i boczny czat.</p>
 </section>
 
 <section class="topic" id="native-codex">
@@ -1086,7 +1097,7 @@ The full prompt for the next phase.
 <tr><td>Claude</td><td>Uruchamianie Claude'a w nowych panelach, wznawianie po restarcie, propozycja kontynuacji, alerty „Needs you” i dźwięk, dokładne alerty od Claude'a, godziny wiadomości, zamykanie paneli faz, które można zamknąć, kontynuacja po resecie limitu, podtrzymywanie 5-godzinnego okna, kolejka faz na tym Macu, Remote Control i aktualizacje.</td></tr>
 <tr><td>Accounts</td><td>Każde konto z jego zużyciem, plakietką, logowaniem, wylogowaniem i usuwaniem. Którego konta używają nowe panele. Dodawanie kont Claude, ChatGPT i Antigravity. Opcje Codexa.</td></tr>
 <tr><td>Profiles</td><td>Twoje profile: otwieranie, aktualizacja, zmiana nazwy, usuwanie. Zapisywanie bieżącego układu, tworzenie profilu z folderów projektów, automatyczne zapisywanie zmian.</td></tr>
-<tr><td>Appearance</td><td>Motyw, motywy dzienny i nocny, domyślne układy dla 2 i 3 paneli, animacja aktywności Codexa, przyciemnianie pozostałych paneli, rozmiar tekstu i to, czego dotyczy.</td></tr>
+<tr><td>Appearance</td><td>Motyw, motywy dzienny i nocny, domyślne układy dla 2 i 3 paneli, ukrywanie liczników zakończonych faz (<b>Hide completed phase counts</b>), animacja aktywności Codexa, przyciemnianie pozostałych paneli, rozmiar tekstu i to, czego dotyczy.</td></tr>
 <tr><td>Mouse &amp; Voice</td><td>Efekty po najechaniu kursorem. Mówienie z przytrzymanym Control, rozpoznawanie mowy na tym Macu, ulepszanie dyktowanych promptów, język i mikrofon.</td></tr>
 <tr><td>Privacy</td><td>Tryb streamera i jego automatyczne włączanie, gdy działa OBS.</td></tr>
 </tbody></table></div>
