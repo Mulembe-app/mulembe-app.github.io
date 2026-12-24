@@ -3,6 +3,15 @@
     <channel>
         <title>Mulembe</title>
         <item>
+            <title>1.5.0</title>
+            <pubDate>Thu, 24 Dec 2026 10:34:14 +0100</pubDate>
+            <sparkle:version>10500</sparkle:version>
+            <sparkle:shortVersionString>1.5.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+            <sparkle:releaseNotesLink>https://mulembe-app.github.io/updates/Mulembe-1.5.0.html</sparkle:releaseNotesLink>
+            <enclosure url="https://mulembe-app.github.io/updates/Mulembe-1.5.0.zip" length="15873156" type="application/octet-stream" sparkle:edSignature="yvig1VD5vE6zBOYpGb9C4xTQ9pdTeDwtyVt2wHFp/C+LeiOk8tOim1+rqSxXPgsIEk7WokpXB7V8Vz70PDQcDQ=="/>
+        </item>
+        <item>
             <title>1.4.0</title>
             <pubDate>Sat, 19 Dec 2026 03:47:55 +0100</pubDate>
             <sparkle:version>10400</sparkle:version>
@@ -19,15 +28,6 @@
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:releaseNotesLink>https://mulembe-app.github.io/updates/Mulembe-1.3.0.html</sparkle:releaseNotesLink>
             <enclosure url="https://mulembe-app.github.io/updates/Mulembe-1.3.0.zip" length="13355406" type="application/octet-stream" sparkle:edSignature="ja25Dzsb5o9T2j/5j6MFL8rICBvaJyvWXbdfi6qcndUeQG6ulJvuKp6g3jy+9HiVRIR7BGnPyBm0NGhUwZXdCQ=="/>
-        </item>
-        <item>
-            <title>1.2.0</title>
-            <pubDate>Fri, 04 Dec 2026 07:16:11 +0100</pubDate>
-            <sparkle:version>10200</sparkle:version>
-            <sparkle:shortVersionString>1.2.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://mulembe-app.github.io/updates/Mulembe-1.2.0.html</sparkle:releaseNotesLink>
-            <enclosure url="https://mulembe-app.github.io/updates/Mulembe-1.2.0.zip" length="12874041" type="application/octet-stream" sparkle:edSignature="+iouvF30HyS4Z7/EFyeKbVfuG18I5YWekYnzcxkFnpQRSIi86C/BsavPXYdWfjs8isW8Hhwoop06SuerNPC4AA=="/>
         </item>
     </channel>
 </rss>

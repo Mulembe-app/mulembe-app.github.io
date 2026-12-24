@@ -57,6 +57,37 @@
 <main class="page changelog">
 <h1>Nowości</h1>
 <p class="lead">Każde wydanie Mulembe, od najnowszego. Mulembe aktualizuje się samo, więc zawsze masz najnowszą wersję.</p>
+<section class="release" id="v1.5.0">
+  <h2>Mulembe 1.5.0</h2>
+  <time datetime="2026-12-24">24 grudnia 2026</time>
+  <ul>
+    <li>Shell › Optimize Plugins… pokazuje, z których łączników, serwerów MCP i wtyczek korzystasz w rozmowach z Claude. Pozostałe możesz wyłączyć w jednym projekcie albo na całym koncie.</li>
+    <li>W przypadku Codexa w Shell › Optimize Plugins… sprawdzisz, z których narzędzi MCP i umiejętności korzystał każdy projekt i co możesz wyłączyć samodzielnie. Raport nie zmienia ustawień.</li>
+    <li>Przenieś jedną rozmowę z Claude albo wszystkie rozmowy ze starszej wersji modelu na najnowszą. Keep Conversations on the Newest Model w menu ikony na pasku menu zrobi to za ciebie, gdy Claude skończy pracę.</li>
+    <li>Przenieś jedną rozmowę z Codexem lub kilka rozmów na najnowszą wersję tego samego modelu dostępną na każdym koncie. W sekcji Codex włącz Keep Conversations on the Newest Model, żeby robić to automatycznie, gdy panele są bezczynne i pole wiadomości jest puste.</li>
+    <li>Kliknij panel prawym przyciskiem i wybierz Settings › Priority for Builds, żeby jego buildy i testy miały pierwszeństwo. Przeciągnij panele z pierwszeństwem w kolejce, żeby ustalić ich kolejność. Gdy panel czeka, odliczanie czasu „in all” się zatrzymuje.</li>
+    <li>Gdy zmieniasz ustawienie przełącznikiem, menu zostaje otwarte. Gdy przeciągasz odstęp między panelami, łatwiej trafić w ich domyślne rozmiary.</li>
+    <li>Po zakończeniu przebiegu liczniki takie jak „9/9 done” znikają. Żeby je zachować, wyłącz Hide completed phase counts w Settings › Appearance.</li>
+    <li>W obsługiwanych wersjach Claude Code nowe rozmowy dostają nazwę panelu. Nadawanie nazw i lokalne raporty o aktywności wyłączysz w Settings › Claude.</li>
+    <li>Panel pokazuje, czy Claude pracuje, czeka na odpowiedź czy już skończył, nawet gdy nie widać wiersza postępu. Dopóki polecenie działa w tle, wskaźnik nadal się obraca.</li>
+    <li>Alerty, lista agentów, karty zaparkowanych paneli i Touch Bar mogą pokazać pytanie Claude, skrót polecenia lub pierwszy wiersz odpowiedzi. Streamer Mode ukrywa te szczegóły.</li>
+    <li>Na obsługiwanych kontach w ustawieniach zobaczysz zużycie podane przez Claude bez własnej linii statusu. Lista agentów pokazuje model, effort i tryb uprawnień każdego Claude.</li>
+    <li>Po /clear, /resume lub utworzeniu kopii panel zapamiętuje nową rozmowę z Claude. Jeśli brakuje jej historii, Mulembe nie otwiera innej rozmowy.</li>
+    <li>Po ponownym uruchomieniu Claude bez żadnych wiadomości startuje od nowa, zamiast zostawiać pustą powłokę. Panel przewinięty w górę nadal daje znać, gdy agent skończy lub o coś zapyta.</li>
+    <li>Przy zmianie konta Claude Mulembe sprawdza rozmowę razem z załącznikami. Jeśli kopiowanie się nie uda, rozmowa otworzy się ponownie na poprzednim koncie.</li>
+    <li>Mulembe zostawia niedokończone wiadomości do Claude i Codexa w spokoju, nawet gdy pierwszy wiersz jest pusty albo przeglądasz historię. Faza nie wysyła już polecenia drugi raz, gdy odpowiedź się opóźnia.</li>
+    <li>Po przywróceniu panelu Codex może wznowić pracę przerwaną przez limit, także gdy limit odnowi się wcześniej. Nowe fazy Codexa przejmują ostatnio wybrane uprawnienia, także Full Access.</li>
+    <li>Claude wznawia pracę tylko w rozmowie, w której skończył się limit. Zamknięcie karty anuluje wznowienie także po ponownym uruchomieniu aplikacji. Limit jednego modelu Codexa nie zatrzymuje innych paneli. Jeśli limit konta odnowi się wcześniej, zaparkowane z tego powodu panele wrócą do pracy.</li>
+    <li>Po ponownym uruchomieniu Mulembe sprawdza, czy polecenie dotarło do fazy. Jeśli nie udało się otworzyć drzewa roboczego ścieżki, możesz ponowić próbę w menu faz. Polecenie zostaje zapisane.</li>
+    <li>Jeśli agent zapyta o coś przed startem fazy, odpowiedz, a faza ruszy sama. Codex nie zatrzymuje już nowej fazy pytaniem o aktualizację.</li>
+    <li>Wpisz „you” w kolumnie modelu przy fazie, którą wykonasz samodzielnie. Poprzedni panel pokaże zadanie i poczeka, aż wybierzesz Done lub Skip w menu faz. Niezależne ścieżki pracują dalej.</li>
+    <li>Codex zachowuje symulator, gdy polecenie działa w tle. Buildy uruchamiane w piaskownicy mogą dołączyć do kolejki. W Set Up Codex Tracks zaznacz, które ścieżki potrzebują symulatora lub emulatora, żeby korzystały z niego po kolei.</li>
+    <li>Update Idle Claudes podaje przyczynę nieudanej instalacji i pokazuje, które wersje działają. Przy włączonych automatycznych aktualizacjach Mulembe ponawia próbę po 15 minutach.</li>
+    <li>Gdy przeglądasz wcześniejsze polecenia strzałką w górę, możesz pisać, zanim Mulembe skończy liczyć wpisy w historii Claude.</li>
+    <li>Każdy panel Codexa pokazuje pod polem wiadomości te same wiersze statusu w tej samej kolejności. Codex reaguje tylko raz na szybkie naciśnięcie Return i kopiuje zaznaczony tekst. Status panelu pozostaje widoczny przy zmianie rozmiaru i powiększaniu. Emulator Androida nie pojawia się już jako lokalny serwer WWW.</li>
+    <li>Mulembe zużywa znacznie mniej pamięci, gdy otwiera wiele zapisanych paneli. Gdy Mac jest przeciążony, nowe buildy uruchamiają się pojedynczo. Możesz to wyłączyć w ustawieniach.</li>
+  </ul>
+</section>
 <section class="release" id="v1.4.0">
   <h2>Mulembe 1.4.0</h2>
   <time datetime="2026-12-19">19 grudnia 2026</time>
