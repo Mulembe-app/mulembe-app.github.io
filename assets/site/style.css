@@ -97,9 +97,9 @@ dd { margin: 0; }
 .features .top { padding-top: clamp(64px, 8vw, 130px); }
 .features h1 { max-width: 11em; }
 .jump { position: sticky; top: var(--bar); z-index: 5; margin-top: clamp(38px, 4vw, 64px); background: #0b0c10; box-shadow: 0 1px 0 #ffffff14, 0 -1px 0 #ffffff14; }
-.jump ul { list-style: none; position: relative; margin: 0; padding: 0 clamp(24px, 5vw, 84px); display: flex; justify-content: space-between; gap: 14px; overflow-x: auto; scrollbar-width: none; }
+.jump ul { list-style: none; position: relative; margin: 0; padding: 0 clamp(24px, 5vw, 84px); display: flex; justify-content: space-between; gap: 11px; overflow-x: auto; scrollbar-width: none; }
 .jump ul::-webkit-scrollbar { display: none; }
-.jump a { display: block; padding: 15px 0 13px; font-size: clamp(14px, 1vw, 17px); line-height: 24px; white-space: nowrap; color: #cbc6c3; border-bottom: 2px solid transparent; }
+.jump a { display: block; padding: 15px 0 13px; font-size: clamp(13px, 1vw, 17px); line-height: 24px; white-space: nowrap; color: #cbc6c3; border-bottom: 2px solid transparent; }
 .jump a:hover { color: #fff; }
 .jump a[aria-current] { color: #ffb067; border-color: #ffb067; }
 .jump a:focus-visible { outline-offset: -3px; }
