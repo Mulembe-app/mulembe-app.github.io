@@ -98,9 +98,10 @@
       <li><a href="#tracks">Ścieżki</a></li>
       <li><a href="#turns">Kolejka</a></li>
     </ol></div>
-    <div class="group"><button type="button" aria-expanded="false">Codex</button><ol>
+    <div class="group"><button type="button" aria-expanded="false">Codex i Antigravity</button><ol>
       <li><a href="#codex">Panele Codexa</a></li>
       <li><a href="#native-codex">Natywny Codex (preview)</a></li>
+      <li><a href="#antigravity">Panele Antigravity</a></li>
     </ol></div>
     <div class="group"><button type="button" aria-expanded="false">Twój Mac</button><ol>
       <li><a href="#sessions">Sesje, które przetrwają</a></li>
@@ -954,8 +955,8 @@ The full prompt for the next phase.
 <!-- ============================================================ CODEX -->
 <div class="part">
 <p class="eyebrow">Część 7</p>
-<h2>Codex</h2>
-<p class="intro">Agent do kodowania od OpenAI, na twoim koncie ChatGPT, obok twoich Claude'ów.</p>
+<h2>Codex i Antigravity</h2>
+<p class="intro">Agenci do kodowania od OpenAI i Google, na twoich kontach, obok twoich Claude'ów.</p>
 
 <section class="topic" id="codex">
 <h3>Panele Codexa</h3>
@@ -989,6 +990,23 @@ The full prompt for the next phase.
   <li><b>Open Project Terminal</b> otwiera zwykłą powłokę obok panelu.</li>
 </ul>
 <p>Na razie pewniejszym wyborem są terminalowe panele Codexa.</p>
+</section>
+
+<section class="topic" id="antigravity">
+<h3>Panele Antigravity</h3>
+<p>Antigravity CLI to agent do kodowania od Google. Działa w panelu na twoim koncie Google, obok Claude'a i Codexa.</p>
+<ol class="steps">
+  <li>Wybierz <b>Add Account › Google (Antigravity)…</b> z dowolnego znaczka konta albo <b>Settings › Accounts › Add Antigravity…</b>. Jeśli brakuje Antigravity CLI, Mulembe je zainstaluje, a ty zalogujesz się przez Google w przeglądarce.</li>
+  <li>Każdy panel na koncie Google uruchamia Antigravity.</li>
+</ol>
+<p>Mulembe ustawia dla niego dwie rzeczy, chyba że masz już własne ustawienia:</p>
+<ul>
+  <li><b>Alerty.</b> Panel robi się pomarańczowy, gdy Antigravity czeka na zgodę lub odpowiedź albo gdy skończy.</li>
+  <li><b>Linię statusu.</b> Pokazuje model, folder, gałąź i zmiany, zapełnienie kontekstu, koszt oraz zużycie limitu.</li>
+</ul>
+<p><kbd>⇧↩</kbd> zaczyna nową linię. Dyktowanie, git, panel zmian, serwery i Docker działają jak w każdym panelu. Po restarcie Maca panel otwiera ostatnią rozmowę z Antigravity.</p>
+<p>Antigravity ma jedno logowanie na całego Maca, więc ma też jedno konto. Wylogujesz się poleceniem samego Antigravity w panelu.</p>
+<p>Jeszcze nie dla Antigravity: fazy automatyczne, wznawianie po limicie zużycia, szczegóły subagentów, Remote Control i rozmowa na boku.</p>
 </section>
 </div>
 

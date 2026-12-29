@@ -98,9 +98,10 @@
       <li><a href="#tracks">Tracks</a></li>
       <li><a href="#turns">Taking turns</a></li>
     </ol></div>
-    <div class="group"><button type="button" aria-expanded="false">Codex</button><ol>
+    <div class="group"><button type="button" aria-expanded="false">Codex and Antigravity</button><ol>
       <li><a href="#codex">Codex panes</a></li>
       <li><a href="#native-codex">Native Codex (preview)</a></li>
+      <li><a href="#antigravity">Antigravity panes</a></li>
     </ol></div>
     <div class="group"><button type="button" aria-expanded="false">Your Mac</button><ol>
       <li><a href="#sessions">Sessions that survive</a></li>
@@ -953,8 +954,8 @@ The full prompt for the next phase.
 <!-- ============================================================ CODEX -->
 <div class="part">
 <p class="eyebrow">Part 7</p>
-<h2>Codex</h2>
-<p class="intro">OpenAI's coding agent, on your ChatGPT account, beside your Claudes.</p>
+<h2>Codex and Antigravity</h2>
+<p class="intro">OpenAI's and Google's coding agents, on your own accounts, beside your Claudes.</p>
 
 <section class="topic" id="codex">
 <h3>Codex panes</h3>
@@ -988,6 +989,23 @@ The full prompt for the next phase.
   <li><b>Open Project Terminal</b> opens a plain shell beside the pane.</li>
 </ul>
 <p>Terminal Codex panes are the dependable choice for now.</p>
+</section>
+
+<section class="topic" id="antigravity">
+<h3>Antigravity panes</h3>
+<p>Antigravity CLI is Google's coding agent. It runs in a pane on your Google account, beside Claude and Codex.</p>
+<ol class="steps">
+  <li>Choose <b>Add Account › Google (Antigravity)…</b> from any badge, or <b>Settings › Accounts › Add Antigravity…</b>. Mulembe installs Antigravity CLI if it's missing, and you sign in with Google in the browser.</li>
+  <li>Any pane on the Google account starts Antigravity.</li>
+</ol>
+<p>Mulembe sets up two things for it, unless you've set them yourself:</p>
+<ul>
+  <li><b>Alerts.</b> The pane turns orange when Antigravity needs an approval or an answer, or is done.</li>
+  <li><b>A status line.</b> It shows the model, folder, branch and changes, how full the context is, the cost, and how much of your quota is used.</li>
+</ul>
+<p><kbd>⇧↩</kbd> starts a new line. Voice, git, the changes panel, servers and Docker work as in every pane. After your Mac restarts, the pane opens Antigravity's last conversation.</p>
+<p>Antigravity keeps one sign-in for the whole Mac, so it has one account. To log out, use Antigravity's own command inside the pane.</p>
+<p>Not for Antigravity yet: automatic phases, continuing after a usage limit, subagent details, Remote Control and the side chat.</p>
 </section>
 </div>
 
