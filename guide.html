@@ -622,6 +622,7 @@ working.
 <tr><td><span class="badge" style="color:#cf7bff">Keep open: waiting</span></td><td>The reply ended with “Keep this pane open: it waits for …”. A background job, a review or another pane. Nothing to do yet.</td></tr>
 <tr><td><span class="badge" style="color:#a5a09f">Idle</span></td><td>The reply ended without one of those lines. Claude is done and waits for you, but didn't say whether the pane can close.</td></tr>
 <tr><td><span class="badge" style="color:#62dd63">Safe to close</span></td><td>The reply ended with “You can close this pane.” Done, committed, nothing running.</td></tr>
+<tr><td><span class="badge" style="color:#ffa032">Safe to close · Needs you</span></td><td>The reply asks you something, but also says you can close the pane, because nothing runs or waits in it. It doesn't close by itself, so you won't miss the question.</td></tr>
 </tbody></table></div>
 <h4>The main pane</h4>
 <p>A pane marked as the project's <a href="#pane-settings">main pane</a> is never closed, so it never says Safe to close.</p>
@@ -768,6 +769,14 @@ working.
   <li>When the work is done, choose <b>Git and GitHub › Merge “branch” into main…</b> from the pane's menu. Mulembe merges it, removes the copy and closes the pane. If there are uncommitted changes or conflicts, nothing happens.</li>
   <li>Or choose <b>Discard Branch “branch”…</b> to throw it away. This can't be undone.</li>
 </ol>
+<h4>All worktrees of a project</h4>
+<p>Choose <b>Git and GitHub › Worktrees of This Project…</b> from the pane's menu. The window lists every worktree with its branch, changes, size and last commit, also those no pane is open in.</p>
+<ul>
+  <li><b>Open in New Pane</b> opens a pane in it. <b>Merge into main…</b> merges its branch and keeps the worktree until you remove it.</li>
+  <li><b>Remove…</b> deletes the folder and its branch. First Mulembe names what you would lose: changes that aren't committed, commits that aren't merged, and files git ignores.</li>
+  <li><b>Remove Merged…</b> clears all the finished ones together. Any that would lose something stay.</li>
+</ul>
+<p>A worktree can't be removed while a pane is open in it or a run still needs it.</p>
 </section>
 
 <section class="topic" id="servers">
@@ -789,6 +798,8 @@ working.
 <h3>Docker</h3>
 <p>The 🐳 pill shows how many of the project's containers run, or “off”. Click it to see each container with its ports, and to <b>Stop</b>, <b>Start</b> or <b>Restart Docker for This Project</b>. Start brings back only what you stopped.</p>
 <p>Parking a pane stops its project's Docker, and bringing it back starts it again. A project you haven't used for two hours gets a card offering to stop it. Choose how Mulembe handles this in <b>Settings › General › Docker and leftover servers</b>: <b>Ask to stop it</b>, <b>Stop it</b> or <b>Leave it running</b>. Your data stays either way.</p>
+<h4>Docker Desktop only when you need it</h4>
+<p>Off by default. Turn on <b>Quit Docker Desktop when nothing uses it</b> (Settings › General). When no container and no docker command has run for 10 minutes, Docker Desktop quits and gives its memory back. Your containers and data stay. Starting a project's Docker from 🐳, or bringing back a parked pane whose Docker was stopped, opens it again. A docker command typed in a terminal doesn't, so open Docker first.</p>
 </section>
 
 <section class="topic" id="simulators">
@@ -837,10 +848,12 @@ The full prompt for the next phase.
 <h4>While it runs</h4>
 <ul>
   <li>A pill in the header shows progress, like “4/12 done”, green when everything is finished. Click it to see every phase and where the run is.</li>
-  <li>A finished phase's pane gets a green frame. Every pane stays open.</li>
+  <li>A finished phase's pane gets a green frame. The panes stay open, unless you let finished ones close.</li>
   <li>A phase that has to wait (for a deploy, for your go) says what it waits for and stops. Tell it to go on when you're ready, and the run continues.</li>
   <li>If a new pane didn't get its prompt, right-click ⏭ and choose <b>Start … Again</b>, or paste the prompt with <kbd>⌘V</kbd>.</li>
 </ul>
+<h4>The whole run in one window</h4>
+<p>Click the progress pill and choose <b>Show the Whole Run</b>. The window has a row for each track: the phase it's on, its pane, how many phases are done and what it waits for. Tracks that need you come first. Click a track to go to its pane.</p>
 <h4>Changing or stopping a run</h4>
 <ul>
   <li><b>Shell › Models and Effort for Next Phases…</b> changes the next phases' models and effort, or ends the run sooner by choosing an earlier last phase.</li>
@@ -898,10 +911,12 @@ The full prompt for the next phase.
 <ol class="steps">
   <li>Choose <b>Shell › Start Automatic Phases…</b> in a git project. Claude groups the phases into tracks, like “auth” and “menu”, and says which ones need a simulator and which must wait for another.</li>
   <li>In the sheet, <b>Run the tracks at the same time, each in its own git worktree</b> is ticked. Choose how many run at once: <b>No Limit</b> or <b>At Most N at Once</b>.</li>
+  <li>Each track has its own row with its phases, models and efforts in short. Set the model or effort for the whole track there, or click its name to change the phases one by one.</li>
   <li>Mulembe makes a worktree for each track next to your project folder, on a branch <code>track/&lt;name&gt;</code>, and opens a pane for each.</li>
   <li>Each track runs its phases one after another. When a phase is committed, it merges main into its branch, checks that it builds and its tests pass, then merges into main.</li>
 </ol>
 <ul>
+  <li>Tracks can use the same phase names, like 1.1 and 1.2 in each. Every phase keeps its own model, effort and task.</li>
   <li>Phases not in any track run in a track called “rest”.</li>
   <li>A track can wait for others: it starts once they're done and merged into main.</li>
   <li>Tracks also wait while the most you allowed already run, or while the simulator is taken. Each starts by itself when it may. <b>Start Next Waiting Track Now</b> in the phases menu starts one right away.</li>
@@ -1028,6 +1043,14 @@ The full prompt for the next phase.
 <p>After a restart, a card on the pane offers to pick up where things stopped: <b>Claude was working when Mulembe closed</b> with <b>Continue</b>, or <b>This was running when Mulembe closed</b> with <b>Run Again</b>. If a session ever stops on its own, <b>Start Again</b> resumes its conversation. Turn these off with <b>Resume conversations after a restart</b> and <b>Offer to continue unfinished work</b> in Settings › Claude.</p>
 <p><b>Mulembe › Restart Mulembe</b> restarts the app. Agents in kept sessions don't notice.</p>
 <div class="tip warm"><p><b>Keep the background item on.</b> The sessions run as a background item called Mulembe in <b>System Settings › General › Login Items &amp; Extensions</b>. If it's switched off, Mulembe tells you and offers to open that page.</p></div>
+<h4>Earlier conversations</h4>
+<p>Choose <b>Conversations in This Folder…</b> from the pane's menu to see Claude's conversations there, the last used first. Search by name or last message.</p>
+<ul>
+  <li><b>Open in New Pane</b> goes on with a conversation. If a pane already has it, Mulembe takes you there.</li>
+  <li><b>Open a Copy</b> starts a new conversation that knows everything said in this one. The original stays as it is.</li>
+</ul>
+<h4>Conversations that don't expire</h4>
+<p>Claude Code deletes conversations nobody used for 30 days. Mulembe keeps a copy of the Claude conversations in your open, parked and recently closed panes, and puts it back when you return to the pane. The copies stay on your Mac. If a conversation was deleted before Mulembe had a copy, the pane says it's gone.</p>
 </section>
 
 <section class="topic" id="power">
@@ -1072,7 +1095,7 @@ The full prompt for the next phase.
 
 <section class="topic" id="touchbar">
 <h3>Touch Bar</h3>
-<p>On a MacBook Pro with a Touch Bar: a dot for each pane (orange when it asks, green when it finished), <b>Continue</b>, <b>Yes, do it</b>, <b>Push</b>, Esc to stop, <b>/model</b>, an account switch, your usage and the microphone. Add more with <b>View › Customize Touch Bar…</b>, like /compact, /clear, Commit, Review or Overview.</p>
+<p>On a MacBook Pro with a Touch Bar: a dot for each open pane in the color of its status (parked panes stay out), <b>Continue</b>, <b>Yes, do it</b>, <b>Push</b>, Esc to stop, <b>/model</b>, an account switch, your usage and the microphone. Add more with <b>View › Customize Touch Bar…</b>, like /compact, /clear, Commit, Review or Overview.</p>
 </section>
 </div>
 
@@ -1152,6 +1175,7 @@ The full prompt for the next phase.
 <tr><td>Layout backups</td><td><code>~/.config/mulembe/backups</code></td></tr>
 <tr><td>Extra Claude accounts</td><td><code>~/.claude-accounts/&lt;name&gt;</code></td></tr>
 <tr><td>Notes</td><td><code>~/Library/Application Support/Mulembe/Notes</code></td></tr>
+<tr><td>Copies of unused Claude conversations</td><td><code>~/Library/Application Support/Mulembe/Parked conversations</code></td></tr>
 <tr><td>Turns</td><td><code>~/Library/Application Support/Mulembe/Turns</code></td></tr>
 <tr><td>The turn command</td><td><code>~/.config/mulembe/bin/mulembe-turn</code></td></tr>
 <tr><td>Debug log</td><td><code>~/Library/Logs/Mulembe/debug.log</code></td></tr>

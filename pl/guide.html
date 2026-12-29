@@ -622,6 +622,7 @@ working.
 <tr><td><span class="badge" style="color:#cf7bff">Keep open: waiting</span></td><td>Odpowiedź kończy się na „Keep this pane open: it waits for …”. Zadanie w tle, przegląd albo inny panel. Na razie nic do zrobienia.</td></tr>
 <tr><td><span class="badge" style="color:#a5a09f">Idle</span></td><td>Odpowiedź skończyła się bez żadnej z tych linii. Claude skończył i czeka na ciebie, ale nie napisał, czy panel można zamknąć.</td></tr>
 <tr><td><span class="badge" style="color:#62dd63">Safe to close</span></td><td>Odpowiedź kończy się na „You can close this pane.” Można zamknąć: gotowe, zacommitowane, nic nie działa.</td></tr>
+<tr><td><span class="badge" style="color:#ffa032">Safe to close · Needs you</span></td><td>Agent o coś pyta, ale pisze też, że panel można zamknąć, bo nic w nim nie działa ani nie czeka. Taki panel nie zamyka się sam, więc pytanie ci nie umknie.</td></tr>
 </tbody></table></div>
 <h4>Panel główny</h4>
 <p>Panel oznaczony jako <a href="#pane-settings">panel główny</a> projektu nigdy nie jest zamykany, więc nigdy nie pokazuje Safe to close.</p>
@@ -768,6 +769,14 @@ working.
   <li>Gdy praca jest gotowa, wybierz <b>Git and GitHub › Merge “branch” into main…</b> z menu panelu. Mulembe robi merge, usuwa kopię i zamyka panel. Jeśli są niezacommitowane zmiany albo konflikty, nic się nie dzieje.</li>
   <li>Albo wybierz <b>Discard Branch “branch”…</b>, żeby ją wyrzucić. Tego nie da się cofnąć.</li>
 </ol>
+<h4>Wszystkie worktree projektu</h4>
+<p>Wybierz <b>Git and GitHub › Worktrees of This Project…</b> z menu panelu. Okno pokazuje każdy worktree z gałęzią, zmianami, rozmiarem i ostatnim commitem, także te, w których nie ma otwartego panelu.</p>
+<ul>
+  <li><b>Open in New Pane</b> otwiera w nim panel. <b>Merge into main…</b> scala jego gałąź, a worktree zostaje, dopóki go nie usuniesz.</li>
+  <li><b>Remove…</b> usuwa folder i jego gałąź. Najpierw Mulembe wymienia, co stracisz: niezacommitowane zmiany, niescalone commity i pliki ignorowane przez git.</li>
+  <li><b>Remove Merged…</b> usuwa naraz wszystkie skończone. Te, z którymi coś by przepadło, zostają.</li>
+</ul>
+<p>Nie da się usunąć worktree, w którym jest otwarty panel albo którego potrzebuje jeszcze przebieg.</p>
 </section>
 
 <section class="topic" id="servers">
@@ -789,6 +798,8 @@ working.
 <h3>Docker</h3>
 <p>Plakietka 🐳 pokazuje, ile kontenerów projektu działa, albo „off”. Kliknij ją, żeby zobaczyć każdy kontener z jego portami i użyć <b>Stop</b>, <b>Start</b> albo <b>Restart Docker for This Project</b>. Start przywraca tylko to, co zostało zatrzymane.</p>
 <p>Zaparkowanie panelu zatrzymuje Dockera jego projektu, a przywrócenie panelu uruchamia go ponownie. Projekt nieużywany od dwóch godzin dostaje kartę z propozycją zatrzymania. Wybierz, jak Mulembe ma to obsługiwać, w <b>Settings › General › Docker and leftover servers</b>: <b>Ask to stop it</b>, <b>Stop it</b> albo <b>Leave it running</b>. Twoje dane zostają w każdym przypadku.</p>
+<h4>Docker Desktop tylko wtedy, gdy jest potrzebny</h4>
+<p>Domyślnie wyłączone. Włącz <b>Quit Docker Desktop when nothing uses it</b> (Settings › General). Gdy przez 10 minut nie działa żaden kontener ani polecenie docker, Docker Desktop się zamyka i zwalnia pamięć. Kontenery i dane zostają. Uruchomienie Dockera projektu z 🐳 albo przywrócenie panelu, którego Docker został zatrzymany, otwiera go ponownie. Polecenie docker wpisane w terminalu tego nie robi, więc najpierw otwórz Dockera.</p>
 </section>
 
 <section class="topic" id="simulators">
@@ -837,10 +848,12 @@ The full prompt for the next phase.
 <h4>W trakcie przebiegu</h4>
 <ul>
   <li>Plakietka w nagłówku pokazuje postęp, np. „4/12 done”, a gdy wszystko jest gotowe, robi się zielona. Kliknij ją, żeby zobaczyć każdą fazę i to, gdzie jest przebieg.</li>
-  <li>Panel ukończonej fazy dostaje zieloną ramkę. Wszystkie panele zostają otwarte.</li>
+  <li>Panel ukończonej fazy dostaje zieloną ramkę. Panele zostają otwarte, chyba że pozwolisz ukończonym się zamykać.</li>
   <li>Faza, która musi czekać (na wdrożenie, na twoją zgodę), mówi, na co czeka, i się zatrzymuje. Gdy przyjdzie pora, każ jej kontynuować, a przebieg ruszy dalej.</li>
   <li>Jeśli nowy panel nie dostał promptu, kliknij ⏭ prawym przyciskiem i wybierz <b>Start … Again</b> albo wklej prompt przez <kbd>⌘V</kbd>.</li>
 </ul>
+<h4>Cały przebieg w jednym oknie</h4>
+<p>Kliknij plakietkę postępu i wybierz <b>Show the Whole Run</b>. Każda ścieżka ma w oknie swój wiersz: bieżącą fazę, panel, liczbę gotowych faz i to, na co czeka. Ścieżki, które cię potrzebują, są na górze. Kliknij ścieżkę, żeby przejść do jej panelu.</p>
 <h4>Zmiana lub zatrzymanie przebiegu</h4>
 <ul>
   <li><b>Shell › Models and Effort for Next Phases…</b> zmienia modele i effort następnych faz albo kończy przebieg wcześniej, gdy wybierzesz wcześniejszą ostatnią fazę.</li>
@@ -899,10 +912,12 @@ The full prompt for the next phase.
 <ol class="steps">
   <li>Wybierz <b>Shell › Start Automatic Phases…</b> w projekcie git. Claude grupuje fazy w ścieżki, np. „auth” i „menu”, i mówi, które z nich potrzebują symulatora, a które muszą czekać na inną.</li>
   <li>W arkuszu pole <b>Run the tracks at the same time, each in its own git worktree</b> jest zaznaczone. Wybierz, ile ścieżek działa naraz: <b>No Limit</b> albo <b>At Most N at Once</b>.</li>
+  <li>Każda ścieżka ma swój wiersz ze skrótem faz, modeli i effortu. Ustaw tam model albo effort dla całej ścieżki lub kliknij jej nazwę, żeby zmienić fazy pojedynczo.</li>
   <li>Mulembe tworzy worktree dla każdej ścieżki obok folderu projektu, na gałęzi <code>track/&lt;name&gt;</code>, i otwiera dla każdej panel.</li>
   <li>Każda ścieżka wykonuje swoje fazy jedna po drugiej. Gdy faza jest zacommitowana, ścieżka scala main do swojej gałęzi, sprawdza, czy projekt się buduje i czy testy przechodzą, a potem scala swoją gałąź do main.</li>
 </ol>
 <ul>
+  <li>Fazy w różnych ścieżkach mogą mieć te same nazwy, np. 1.1 i 1.2 w każdej. Każda faza zachowuje swój model, effort i zadanie.</li>
   <li>Fazy, które nie należą do żadnej ścieżki, działają w ścieżce o nazwie „rest”.</li>
   <li>Ścieżka może czekać na inne: startuje, gdy one są gotowe i scalone do main.</li>
   <li>Ścieżki czekają też, gdy działa już tyle, ile pozwalasz, albo gdy symulator jest zajęty. Każda startuje sama, gdy tylko może. <b>Start Next Waiting Track Now</b> w menu faz uruchamia jedną od razu.</li>
@@ -1029,6 +1044,14 @@ The full prompt for the next phase.
 <p>Po restarcie karta na panelu proponuje podjęcie pracy tam, gdzie się zatrzymała: <b>Claude was working when Mulembe closed</b> z przyciskiem <b>Continue</b> albo <b>This was running when Mulembe closed</b> z przyciskiem <b>Run Again</b>. Jeśli sesja kiedyś sama się zatrzyma, <b>Start Again</b> wznawia jej rozmowę. Wyłączysz to opcjami <b>Resume conversations after a restart</b> i <b>Offer to continue unfinished work</b> w Settings › Claude.</p>
 <p><b>Mulembe › Restart Mulembe</b> restartuje aplikację. Agenci w zachowanych sesjach tego nie zauważają.</p>
 <div class="tip warm"><p><b>Nie wyłączaj elementu w tle.</b> Sesje działają jako element w tle o nazwie Mulembe w <b>Ustawienia systemowe › Ogólne › Rzeczy otwierane podczas logowania i rozszerzenia</b>. Jeśli jest wyłączony, Mulembe to powie i zaproponuje otwarcie tej strony.</p></div>
+<h4>Wcześniejsze rozmowy</h4>
+<p>Wybierz <b>Conversations in This Folder…</b> z menu panelu, żeby zobaczyć rozmowy z Claude'em w tym folderze, od ostatnio używanej. Szukaj po nazwie albo ostatniej wiadomości.</p>
+<ul>
+  <li><b>Open in New Pane</b> kontynuuje rozmowę. Jeśli jest już w którymś panelu, Mulembe cię tam przeniesie.</li>
+  <li><b>Open a Copy</b> zaczyna nową rozmowę, która zna wszystko, co padło w tej. Oryginał się nie zmienia.</li>
+</ul>
+<h4>Rozmowy, które nie wygasają</h4>
+<p>Claude Code usuwa rozmowy nieużywane od 30 dni. Mulembe trzyma kopie rozmów z Claude'em z otwartych, zaparkowanych i niedawno zamkniętych paneli i przywraca je, gdy wracasz do panelu. Kopie zostają na twoim Macu. Jeśli rozmowa została usunięta, zanim powstała jej kopia, panel napisze, że już jej nie ma.</p>
 </section>
 
 <section class="topic" id="power">
@@ -1073,7 +1096,7 @@ The full prompt for the next phase.
 
 <section class="topic" id="touchbar">
 <h3>Touch Bar</h3>
-<p>Na MacBooku Pro z Touch Barem: kropka dla każdego panelu (pomarańczowa, gdy panel pyta, zielona, gdy skończył), <b>Continue</b>, <b>Yes, do it</b>, <b>Push</b>, Esc do zatrzymania, <b>/model</b>, przełącznik konta, twoje zużycie i mikrofon. Więcej dodasz przez <b>View › Customize Touch Bar…</b>, np. /compact, /clear, Commit, Review albo Overview.</p>
+<p>Na MacBooku Pro z Touch Barem: kropka dla każdego otwartego panelu w kolorze jego statusu (bez zaparkowanych), <b>Continue</b>, <b>Yes, do it</b>, <b>Push</b>, Esc do zatrzymania, <b>/model</b>, przełącznik konta, twoje zużycie i mikrofon. Więcej dodasz przez <b>View › Customize Touch Bar…</b>, np. /compact, /clear, Commit, Review albo Overview.</p>
 </section>
 </div>
 
@@ -1153,6 +1176,7 @@ The full prompt for the next phase.
 <tr><td>Kopie zapasowe układu</td><td><code>~/.config/mulembe/backups</code></td></tr>
 <tr><td>Dodatkowe konta Claude</td><td><code>~/.claude-accounts/&lt;name&gt;</code></td></tr>
 <tr><td>Notatki</td><td><code>~/Library/Application Support/Mulembe/Notes</code></td></tr>
+<tr><td>Kopie nieużywanych rozmów z Claude'em</td><td><code>~/Library/Application Support/Mulembe/Parked conversations</code></td></tr>
 <tr><td>Kolejka</td><td><code>~/Library/Application Support/Mulembe/Turns</code></td></tr>
 <tr><td>Polecenie kolejki</td><td><code>~/.config/mulembe/bin/mulembe-turn</code></td></tr>
 <tr><td>Log debugowania</td><td><code>~/Library/Logs/Mulembe/debug.log</code></td></tr>
