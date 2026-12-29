@@ -1,81 +1,63 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="The Mulembe guide: a tour for your first ten minutes, then every feature explained. Panes, alerts, accounts, usage limits, git, servers, voice, automatic phases, Codex and more.">
-  <title>Guide · Mulembe</title>
-  <link rel="canonical" href="https://mulembe-app.github.io/guide.html">
-  <link rel="alternate" hreflang="en" href="https://mulembe-app.github.io/guide.html">
-  <link rel="alternate" hreflang="pl" href="https://mulembe-app.github.io/pl/guide.html">
-  <link rel="alternate" hreflang="x-default" href="https://mulembe-app.github.io/guide.html">
-  <link rel="icon" href="assets/favicon.png">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Mulembe">
-  <meta property="og:title" content="The Mulembe guide">
-  <meta property="og:description" content="A tour for your first ten minutes, then every feature of Mulembe explained, step by step.">
-  <meta property="og:url" content="https://mulembe-app.github.io/guide.html">
-  <meta property="og:image" content="https://mulembe-app.github.io/assets/og-preview.jpg?v=2">
-  <meta property="og:image:secure_url" content="https://mulembe-app.github.io/assets/og-preview.jpg?v=2">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Mulembe: all your AI agents, side by side. A calm, native Mac terminal for Claude Code and Codex.">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="The Mulembe guide">
-  <meta name="twitter:description" content="A tour for your first ten minutes, then every feature of Mulembe explained, step by step.">
-  <meta name="twitter:image" content="https://mulembe-app.github.io/assets/og-preview.jpg?v=2">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guide · Mulembe</title>
+<meta name="description" content="The Mulembe guide: your first ten minutes, then every feature explained.">
+<link rel="icon" href="assets/site/icon.png">
+<link rel="stylesheet" href="assets/site/style.css">
+<link rel="stylesheet" href="assets/site/guide.css">
+<link rel="canonical" href="https://mulembe-app.github.io/guide.html">
+<link rel="alternate" hreflang="en" href="https://mulembe-app.github.io/guide.html">
+<link rel="alternate" hreflang="pl" href="https://mulembe-app.github.io/pl/guide.html">
+<link rel="alternate" hreflang="x-default" href="https://mulembe-app.github.io/guide.html">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mulembe">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Guide · Mulembe">
+<meta property="og:description" content="The Mulembe guide: your first ten minutes, then every feature explained.">
+<meta property="og:url" content="https://mulembe-app.github.io/guide.html">
+<meta property="og:image" content="https://mulembe-app.github.io/assets/og-orange.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mulembe">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Guide · Mulembe">
+<meta name="twitter:description" content="The Mulembe guide: your first ten minutes, then every feature explained.">
+<meta name="twitter:image" content="https://mulembe-app.github.io/assets/og-orange.jpg">
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="./"><img src="assets/icon-88.png" width="30" height="30" alt="">Mulembe</a>
-    <nav class="links">
-      <a href="./#features">Features</a>
-      <a href="./#pricing">Pricing</a>
-      <a href="./#faq">FAQ</a>
-      <a href="guide.html" aria-current="page">Guide</a>
-      <a href="install.html">Install</a>
-      <a class="lang" href="pl/guide.html" hreflang="pl" lang="pl" title="Przewodnik po polsku" aria-label="Przewodnik po polsku"><img src="assets/flag-gb.svg" width="24" height="16" alt=""></a>
-      <a class="button small" href="download/Mulembe.dmg">Download</a>
-    </nav>
-    <details class="menu">
-      <summary aria-label="Menu"><span class="bars" aria-hidden="true"></span></summary>
-      <nav class="menu-links">
-        <a onclick="this.closest('details').open = false" href="./#features">Features</a>
-        <a onclick="this.closest('details').open = false" href="./#pricing">Pricing</a>
-        <a onclick="this.closest('details').open = false" href="./#faq">FAQ</a>
-        <a onclick="this.closest('details').open = false" href="guide.html" aria-current="page">Guide</a>
-        <a onclick="this.closest('details').open = false" href="install.html">Install</a>
-        <a class="lang-row" href="pl/guide.html" hreflang="pl" lang="pl"><img src="assets/flag-pl.svg" width="24" height="15" alt="">Polski</a>
-      </nav>
-    </details>
-  </div>
+<header class="bar">
+  <a class="name" href="./"><img src="assets/site/icon.png" width="32" height="32" alt="">Mulembe</a>
+  <nav aria-label="Main"><a href="features.html">Features</a><a href="./#pricing">Pricing</a><a href="guide.html" aria-current="page">Guide</a><a href="pl/guide.html" hreflang="pl" lang="pl" aria-label="Polski">PL</a><a class="get" href="download/Mulembe.dmg">Download</a>
+    <details class="menu"><summary aria-label="Menu"><i></i></summary><div><a href="features.html">Features</a><a href="./#pricing">Pricing</a><a href="guide.html" aria-current="page">Guide</a><a href="install.html">Install</a><a href="changelog.html">What's new</a><a href="pl/guide.html" hreflang="pl" lang="pl" aria-label="Polski">Polski</a></div></details>
+  </nav>
 </header>
-
+<script>(function(){var b=document.querySelector('.bar'),m=b.querySelector('.menu');function s(){b.classList.toggle('clear',scrollY<24)}s();addEventListener('scroll',s,{passive:true});addEventListener('click',function(e){if(m.open&&(!m.contains(e.target)||e.target.tagName==='A'))m.open=false});addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.firstChild.focus()}})})()</script>
 <div class="guide">
 <details class="toc" open>
   <summary>Contents</summary>
   <nav class="inner" aria-label="Contents">
-    <h2>Get started</h2>
-    <ol>
+    <input type="search" placeholder="Find in the guide" aria-label="Find in the guide">
+    <p class="none" hidden>Nothing found. Try another word.</p>
+    <div class="group"><button type="button" aria-expanded="false">Get started</button><ol>
       <li><a href="#install">Install and first launch</a></li>
       <li><a href="#first-pane">Your first pane</a></li>
       <li><a href="#first-account">Add your accounts</a></li>
       <li><a href="#many-agents">Run several agents</a></li>
       <li><a href="#needs-you">When an agent needs you</a></li>
       <li><a href="#nothing-stops">Quit anytime</a></li>
-    </ol>
-    <h2>My workflow</h2>
-    <ol>
+    </ol></div>
+    <div class="group"><button type="button" aria-expanded="false">My workflow</button><ol>
       <li><a href="#my-setup">My setup</a></li>
       <li><a href="#my-phases">Big work runs in phases</a></li>
       <li><a href="#my-statuses">Reading the window</a></li>
       <li><a href="#my-rules">The rules in my CLAUDE.md</a></li>
-    </ol>
-    <h2>Panes and windows</h2>
-    <ol>
+    </ol></div>
+    <div class="group"><button type="button" aria-expanded="false">Panes and windows</button><ol>
       <li><a href="#grid">Panes and the grid</a></li>
       <li><a href="#arrange">Move, zoom and close</a></li>
       <li><a href="#header">The pane header</a></li>
@@ -84,9 +66,8 @@
       <li><a href="#parking">Parking panes</a></li>
       <li><a href="#overview">Finding your agents</a></li>
       <li><a href="#profiles">Profiles</a></li>
-    </ol>
-    <h2>Working with agents</h2>
-    <ol>
+    </ol></div>
+    <div class="group"><button type="button" aria-expanded="false">Working with agents</button><ol>
       <li><a href="#typing">Typing and editing</a></li>
       <li><a href="#voice">Voice</a></li>
       <li><a href="#compose">Compose and snippets</a></li>
@@ -94,16 +75,14 @@
       <li><a href="#alerts">Alerts</a></li>
       <li><a href="#statuses">Pane statuses</a></li>
       <li><a href="#subagents">Subagents</a></li>
-    </ol>
-    <h2>Accounts and limits</h2>
-    <ol>
+    </ol></div>
+    <div class="group"><button type="button" aria-expanded="false">Accounts and limits</button><ol>
       <li><a href="#accounts">Accounts</a></li>
       <li><a href="#limits">Usage and limits</a></li>
       <li><a href="#updates">Claude Code updates</a></li>
       <li><a href="#remote">Remote Control</a></li>
-    </ol>
-    <h2>Your projects</h2>
-    <ol>
+    </ol></div>
+    <div class="group"><button type="button" aria-expanded="false">Your projects</button><ol>
       <li><a href="#git">Git in the header</a></li>
       <li><a href="#changes">The changes panel</a></li>
       <li><a href="#branches">A branch per pane</a></li>
@@ -111,37 +90,33 @@
       <li><a href="#docker">Docker</a></li>
       <li><a href="#simulators">Simulators</a></li>
       <li><a href="#notes">Notes</a></li>
-    </ol>
-    <h2>Work in phases</h2>
-    <ol>
+    </ol></div>
+    <div class="group"><button type="button" aria-expanded="false">Work in phases</button><ol>
       <li><a href="#phases">Next phase</a></li>
       <li><a href="#auto-phases">Automatic phases</a></li>
       <li><a href="#last-line">Pane status lines</a></li>
       <li><a href="#tracks">Tracks</a></li>
       <li><a href="#turns">Taking turns</a></li>
-    </ol>
-    <h2>Codex</h2>
-    <ol>
+    </ol></div>
+    <div class="group"><button type="button" aria-expanded="false">Codex</button><ol>
       <li><a href="#codex">Codex panes</a></li>
       <li><a href="#native-codex">Native Codex (preview)</a></li>
-    </ol>
-    <h2>Your Mac</h2>
-    <ol>
+    </ol></div>
+    <div class="group"><button type="button" aria-expanded="false">Your Mac</button><ol>
       <li><a href="#sessions">Sessions that survive</a></li>
       <li><a href="#power">Awake and asleep</a></li>
       <li><a href="#themes">Themes</a></li>
       <li><a href="#streamer">Streamer mode</a></li>
       <li><a href="#menubar">The menu bar icon</a></li>
       <li><a href="#touchbar">Touch Bar</a></li>
-    </ol>
-    <h2>Reference</h2>
-    <ol>
+    </ol></div>
+    <div class="group"><button type="button" aria-expanded="false">Reference</button><ol>
       <li><a href="#settings">Settings, page by page</a></li>
       <li><a href="#shortcuts">Keyboard shortcuts</a></li>
       <li><a href="#files">Where things are stored</a></li>
       <li><a href="#license">License, trial and updates</a></li>
       <li><a href="#help">Getting help</a></li>
-    </ol>
+    </ol></div>
   </nav>
 </details>
 
@@ -177,7 +152,7 @@
   <li>Claude starts in that folder. Type a task and press <kbd>Return</kbd>, like in any terminal.</li>
 </ol>
 <p>Click ☆ beside a folder in that list to make it a favorite. Favorites also live in <b>Settings › General › Favorite folders</b>. To open a project straight away, press <kbd>⌘P</kbd> (<b>Open Project…</b>): <kbd>Return</kbd> opens it in a new pane, <kbd>⌘Return</kbd> in a new window. In Finder you can right-click a folder and choose <b>Services › New Mulembe Pane Here</b>, or drop a folder on Mulembe's Dock icon.</p>
-<figure><picture><source type="image/webp" srcset="assets/app-800.webp 800w, assets/app-1600.webp 1600w" sizes="(max-width: 808px) calc(100vw - 48px), 760px"><img src="assets/app.jpg" width="1600" height="900" alt="Mulembe with four Claude Code panes side by side." loading="lazy" decoding="async"></picture><figcaption>Four panes, four agents. Each header shows the project, its branch, its servers and its account.</figcaption></figure>
+<figure><img src="assets/site/g-app.webp" width="1600" height="1032" alt="Mulembe with four Claude Code panes side by side." loading="lazy" decoding="async"><figcaption>Four panes, four agents. Each header shows the project, its branch, its servers and its account.</figcaption></figure>
 </section>
 
 <section class="topic" id="first-account">
@@ -212,7 +187,7 @@
   <li>A <b>blue dot</b>: new output you haven't seen.</li>
 </ul>
 <p>In another app? A notification appears. Click it to land on the pane. The Dock icon counts how many agents wait for you, and the <b>agents pill</b> at the bottom right of the window counts who's working and who needs you.</p>
-<figure><picture><source type="image/webp" srcset="assets/notifications-800.webp 800w, assets/notifications-1500.webp 1500w" sizes="(max-width: 808px) calc(100vw - 48px), 760px"><img src="assets/notifications.jpg" width="1500" height="900" alt="A pane turned orange, a notification for it, and a badge on the Dock icon." loading="lazy" decoding="async"></picture></figure>
+<figure><img src="assets/site/g-notify.webp" width="1500" height="980" alt="A pane turned orange, a notification for it, and a badge on the Dock icon." loading="lazy" decoding="async"></figure>
 </section>
 
 <section class="topic" id="nothing-stops">
@@ -275,16 +250,16 @@
 <h3>Reading the window</h3>
 <p>I don't follow every pane while it works. When the whole piece of work is done, I read its summary: what was built, what was tested, what's left. Until then, the <a href="#statuses">statuses</a> tell me where each pane stands:</p>
 <ul>
-  <li><span class="badge" style="color:#e69875">Needs your attention</span> first: a question, a go, something to check.</li>
-  <li><span class="badge" style="color:#c39ac9">Keep open: waiting</span> waits for a build, a review or another phase. Nothing to do.</li>
-  <li><span class="badge" style="color:#a7c080">Safe to close</span> is done and committed. It closes by itself.</li>
-  <li><span class="badge" style="color:#dbbc7f">Working</span>: leave it alone.</li>
+  <li><span class="badge" style="color:#ffa032">Needs your attention</span> first: a question, a go, something to check.</li>
+  <li><span class="badge" style="color:#cf7bff">Keep open: waiting</span> waits for a build, a review or another phase. Nothing to do.</li>
+  <li><span class="badge" style="color:#62dd63">Safe to close</span> is done and committed. It closes by itself.</li>
+  <li><span class="badge" style="color:#ffe03d">Working</span>: leave it alone.</li>
 </ul>
 <p>When phases share the Mac, a working pane also says where it stands in the line, and for how long:</p>
 <ul>
-  <li><span class="badge" style="color:#83c092">Has simulator, 25m left</span>: its turn with the simulator, about 25 more minutes.</li>
-  <li><span class="badge" style="color:#c39ac9">Waits for simulator (next), ~40m</span>: it goes next, in about 40 minutes.</li>
-  <li><span class="badge" style="color:#dbbc7f">Waits to build</span>: other builds run first. <span class="badge" style="color:#dbbc7f">Building, 4m left</span>: its build runs.</li>
+  <li><span class="badge" style="color:#5fd3ea">Has simulator, 25m left</span>: its turn with the simulator, about 25 more minutes.</li>
+  <li><span class="badge" style="color:#cf7bff">Waits for simulator (next), ~40m</span>: it goes next, in about 40 minutes.</li>
+  <li><span class="badge" style="color:#ffe03d">Waits to build</span>: other builds run first. <span class="badge" style="color:#ffe03d">Building, 4m left</span>: its build runs.</li>
 </ul>
 <p>So I know when a pane will move again, without opening the line.</p>
 <p>Away from the screen, notifications tell me when something needs me. With <b>Keep Mac awake</b> set to While Agents Are Working and <b>Keep working with the lid closed</b> on, the work goes on when I close the laptop. <b>Keep Claudes updated automatically</b> moves every idle Claude to the newest Claude Code without losing its conversation.</p>
@@ -424,7 +399,7 @@ working.
   <li>Double-tap with two fingers on the trackpad, or pinch out (pinch in to go back).</li>
 </ul>
 <p>A yellow <b>zoomed</b> chip in the header reminds you. The text gets a little bigger while zoomed.</p>
-<figure><picture><source type="image/webp" srcset="assets/zoom-800.webp 800w, assets/zoom-1600.webp 1600w" sizes="(max-width: 808px) calc(100vw - 48px), 760px"><img src="assets/zoom.jpg" width="1920" height="600" alt="Four panes, and one of them filling the window after a double-click on its header." loading="lazy" decoding="async"></picture></figure>
+<figure><img src="assets/site/g-zoom.webp" width="1920" height="740" alt="Four panes, and one of them filling the window after a double-click on its header." loading="lazy" decoding="async"></figure>
 <h4>Closing and reopening</h4>
 <p><kbd>⌘W</kbd>, the ✕ in the header, or <b>Close Pane</b> in its menu. An idle agent or shell closes at once. If an agent is working or a program runs, Mulembe asks first. Closed the wrong one? <b>Shell › Reopen Closed Pane</b> (<kbd>⇧⌘T</kbd>) brings it back in its old spot. Within 10 minutes it comes back exactly as it was, with the agent still running. After that, the agent starts again in its last conversation. Mulembe remembers the last 10 closed panes.</p>
 <h4>Names, main panes and sub-panes</h4>
@@ -522,7 +497,7 @@ working.
 <p>At the bottom right of each window, for example “3 agents: 1 needs you · 2 working”. Click it for a live look at any agent's screen, updated every second, without leaving your pane. <b>Show Pane</b>, <kbd>Return</kbd> or a double-click takes you there.</p>
 <h4>Agents Overview</h4>
 <p><kbd>⌘O</kbd> lists every pane in every window: its project, what the agent is doing, its account and when it last moved. Agents that need you come first. <kbd>Return</kbd> goes to the selected one.</p>
-<figure><picture><source type="image/webp" srcset="assets/overview-800.webp 800w, assets/overview-1600.webp 1600w" sizes="(max-width: 808px) calc(100vw - 48px), 760px"><img src="assets/overview.jpg" width="1600" height="800" alt="The agents overview, listing every pane with its project, task, account and last activity." loading="lazy" decoding="async"></picture></figure>
+<figure><img src="assets/site/g-overview.webp" width="1600" height="800" alt="The agents overview, listing every pane with its project, task, account and last activity." loading="lazy" decoding="async"></figure>
 <h4>Find Pane</h4>
 <p><kbd>⌘J</kbd>, or 🔍 in the parked bar. Type part of a name, folder, project or task. <kbd>Return</kbd> goes to it, and brings it back first if it's parked.</p>
 </section>
@@ -582,7 +557,7 @@ working.
 <h3>Voice</h3>
 <p><b>Hold <kbd>Control</kbd>, speak, let go.</b> Your words appear in the selected pane as you say them, and fix themselves as you go. Mulembe never presses Return for you, so you can check the text first. Any other key cancels. A quick tap of Control or a shortcut like <kbd>⌃C</kbd> never starts it.</p>
 <p>Prefer not to hold a key? Click the microphone in the header, or press <kbd>⇧⌘D</kbd>. Dictation stops after a short pause or when you click again. <kbd>Esc</kbd> cancels.</p>
-<figure><picture><source type="image/webp" srcset="assets/voice-800.webp 800w, assets/voice-1500.webp 1500w" sizes="(max-width: 808px) calc(100vw - 48px), 760px"><img src="assets/voice.jpg" width="1500" height="706" alt="Words appearing in a pane while Control is held." loading="lazy" decoding="async"></picture></figure>
+<figure><img src="assets/site/voice.webp" width="1212" height="560" alt="Words appearing in a pane while Control is held." loading="lazy" decoding="async"></figure>
 <h4>Setting it up</h4>
 <ol class="steps">
   <li>The first time, macOS asks for the microphone and speech recognition. Allow both.</li>
@@ -632,7 +607,7 @@ working.
 <div class="term" aria-label="A Claude pane with its status above the message field">
 <div class="out">⏺ Done. The login screen is committed (a41c2e0).</div>
 <div class="out">&nbsp;&nbsp;You can close this pane.</div>
-<div class="rule">─<span class="badge" style="color:#a7c080"> Safe to close </span>──────────────────────────────────────────────────────────────────────────</div>
+<div class="rule">─<span class="badge" style="color:#62dd63"> Safe to close </span>──────────────────────────────────────────────────────────────────────────</div>
 <div class="out">&gt; <span class="caret">▌</span></div>
 <div class="rule">────────────────────────────────────────────────────────────────────────────────────────</div>
 </div>
@@ -640,34 +615,34 @@ working.
 <div class="table"><table>
 <thead><tr><th>Status</th><th>What it means</th></tr></thead>
 <tbody>
-<tr><td><span class="badge" style="color:#dbbc7f">Working</span></td><td>The agent is working. Leave it be.</td></tr>
-<tr><td><span class="badge" style="color:#e69875">Needs your attention</span></td><td>A question is on screen, or the reply ended with “Needs your attention: …”: a go, a decision, something to check. Also when a phase pane didn't get its prompt.</td></tr>
-<tr><td><span class="badge" style="color:#e69875">Needs your attention · Waiting</span></td><td>Both: it needs you, and it also waits for something, like a build.</td></tr>
-<tr><td><span class="badge" style="color:#c39ac9">Keep open: waiting</span></td><td>The reply ended with “Keep this pane open: it waits for …”. A background job, a review or another pane. Nothing to do yet.</td></tr>
-<tr><td><span class="badge" style="color:#859289">Idle</span></td><td>The reply ended without one of those lines. Claude is done and waits for you, but didn't say whether the pane can close.</td></tr>
-<tr><td><span class="badge" style="color:#a7c080">Safe to close</span></td><td>The reply ended with “You can close this pane.” Done, committed, nothing running.</td></tr>
+<tr><td><span class="badge" style="color:#ffe03d">Working</span></td><td>The agent is working. Leave it be.</td></tr>
+<tr><td><span class="badge" style="color:#ffa032">Needs your attention</span></td><td>A question is on screen, or the reply ended with “Needs your attention: …”: a go, a decision, something to check. Also when a phase pane didn't get its prompt.</td></tr>
+<tr><td><span class="badge" style="color:#ffa032">Needs your attention · Waiting</span></td><td>Both: it needs you, and it also waits for something, like a build.</td></tr>
+<tr><td><span class="badge" style="color:#cf7bff">Keep open: waiting</span></td><td>The reply ended with “Keep this pane open: it waits for …”. A background job, a review or another pane. Nothing to do yet.</td></tr>
+<tr><td><span class="badge" style="color:#a5a09f">Idle</span></td><td>The reply ended without one of those lines. Claude is done and waits for you, but didn't say whether the pane can close.</td></tr>
+<tr><td><span class="badge" style="color:#62dd63">Safe to close</span></td><td>The reply ended with “You can close this pane.” Done, committed, nothing running.</td></tr>
 </tbody></table></div>
 <h4>The main pane</h4>
 <p>A pane marked as the project's <a href="#pane-settings">main pane</a> is never closed, so it never says Safe to close.</p>
 <div class="table"><table>
 <tbody>
-<tr><td><span class="badge" style="color:#dbbc7f">Main pane · Working</span></td><td>It's working.</td></tr>
-<tr><td><span class="badge" style="color:#859289">Main pane · Idle</span></td><td>Nothing going on. Where another pane would say Safe to close or Keep open.</td></tr>
-<tr><td><span class="badge" style="color:#c39ac9">Main pane · Waiting</span></td><td>Its reply said it waits for something.</td></tr>
-<tr><td><span class="badge" style="color:#e69875">Main pane · Needs your attention</span></td><td>It needs you.</td></tr>
+<tr><td><span class="badge" style="color:#ffe03d">Main pane · Working</span></td><td>It's working.</td></tr>
+<tr><td><span class="badge" style="color:#a5a09f">Main pane · Idle</span></td><td>Nothing going on. Where another pane would say Safe to close or Keep open.</td></tr>
+<tr><td><span class="badge" style="color:#cf7bff">Main pane · Waiting</span></td><td>Its reply said it waits for something.</td></tr>
+<tr><td><span class="badge" style="color:#ffa032">Main pane · Needs your attention</span></td><td>It needs you.</td></tr>
 </tbody></table></div>
 <h4>Builds and simulators</h4>
 <p>When panes <a href="#turns">take turns</a> with builds and simulators, the status says where the pane stands in the line, after its own status:</p>
 <div class="table"><table>
 <tbody>
-<tr><td><span class="badge" style="color:#83c092">Working · Has simulator, 25m left</span></td><td>Its turn: it's using the simulator now, for about 25 more minutes.</td></tr>
-<tr><td><span class="badge" style="color:#c39ac9">Working · Waits for simulator (2nd), ~25m</span></td><td>Another pane has the simulator, and one more goes before it. Its turn comes in about 25 minutes. The place reads next, 2nd, 3rd…</td></tr>
-<tr><td><span class="badge" style="color:#83c092">Working · Has the Mac</span></td><td>It runs something that needs the Mac to itself, like a benchmark.</td></tr>
-<tr><td><span class="badge" style="color:#83c092">Working · Has the Mac, 20m left · 9h in all</span></td><td>This stage has about 20 more minutes. Its agent said all its work with turns takes about 9 more hours. Between stages it says only <b>9h in all</b>. An agent with the whole Mac that hasn't said is asked once.</td></tr>
-<tr><td><span class="badge" style="color:#c39ac9">Working · Waits for the Mac</span></td><td>Another pane has the Mac to itself.</td></tr>
-<tr><td><span class="badge" style="color:#dbbc7f">Working · Waits to build</span></td><td>Other builds run first.</td></tr>
-<tr><td><span class="badge" style="color:#dbbc7f">Working · Building, 4m left</span></td><td>Its build runs. Its builds usually take about 4 more minutes.</td></tr>
-<tr><td><span class="badge" style="color:#c39ac9">Working · Simulator paused</span></td><td>You paused this pane's simulator turns.</td></tr>
+<tr><td><span class="badge" style="color:#5fd3ea">Working · Has simulator, 25m left</span></td><td>Its turn: it's using the simulator now, for about 25 more minutes.</td></tr>
+<tr><td><span class="badge" style="color:#cf7bff">Working · Waits for simulator (2nd), ~25m</span></td><td>Another pane has the simulator, and one more goes before it. Its turn comes in about 25 minutes. The place reads next, 2nd, 3rd…</td></tr>
+<tr><td><span class="badge" style="color:#5fd3ea">Working · Has the Mac</span></td><td>It runs something that needs the Mac to itself, like a benchmark.</td></tr>
+<tr><td><span class="badge" style="color:#5fd3ea">Working · Has the Mac, 20m left · 9h in all</span></td><td>This stage has about 20 more minutes. Its agent said all its work with turns takes about 9 more hours. Between stages it says only <b>9h in all</b>. An agent with the whole Mac that hasn't said is asked once.</td></tr>
+<tr><td><span class="badge" style="color:#cf7bff">Working · Waits for the Mac</span></td><td>Another pane has the Mac to itself.</td></tr>
+<tr><td><span class="badge" style="color:#ffe03d">Working · Waits to build</span></td><td>Other builds run first.</td></tr>
+<tr><td><span class="badge" style="color:#ffe03d">Working · Building, 4m left</span></td><td>Its build runs. Its builds usually take about 4 more minutes.</td></tr>
+<tr><td><span class="badge" style="color:#cf7bff">Working · Simulator paused</span></td><td>You paused this pane's simulator turns.</td></tr>
 </tbody></table></div>
 <p>The times come from how long each agent said it needs the simulator when it asked for a turn, else from how long that pane's turns usually take. They read like <b>1:30h</b>, <b>30m</b> or <b>5m</b>. A guess from past turns has a <b>~</b> in front (<b>~15m left</b>). A time without it is what the agent said. Each command run with its own turn counts down on its own, so a pane that runs several in a row starts over with each one. Above 10 minutes they change every 5 minutes, then every minute. A pane with no idea how long it takes shows no time, and neither does anyone waiting behind it.</p>
 <h4>A phase that handed on</h4>
@@ -770,7 +745,7 @@ working.
 </ul>
 <p>Pulling only fast-forwards. If both you and GitHub have new commits, Mulembe asks: <b>Pull and Merge</b>, <b>Ask Claude</b> (Claude does the merge and tells you what happened) or <b>Cancel</b>. If a merge would conflict, it's undone and nothing changes.</p>
 <p>How often Mulembe checks GitHub for new commits is in <b>Settings › General › Git</b>, from every 15 minutes to once a week, or never. The default is every hour. It talks only to your own repository, as git would.</p>
-<figure><picture><source type="image/webp" srcset="assets/git-800.webp 800w, assets/git-1600.webp 1600w" sizes="(max-width: 808px) calc(100vw - 48px), 760px"><img src="assets/git.jpg" width="1600" height="900" alt="A pane's header with its branch and change counts, and the changes panel showing a diff." loading="lazy" decoding="async"></picture></figure>
+<figure><img src="assets/site/git.webp" width="1206" height="818" alt="A pane's header with its branch and change counts, and the changes panel showing a diff." loading="lazy" decoding="async"></figure>
 </section>
 
 <section class="topic" id="changes">
@@ -805,7 +780,7 @@ working.
 <p>A server left over for two hours and quiet for 30 minutes is stopped or offered to be stopped, depending on <b>Docker and leftover servers</b> in Settings › General.</p>
 <h4>Preview inside the pane</h4>
 <p><b>Shell › Preview…</b> (<kbd>⇧⌘P</kbd>) shows a small browser in place of the terminal, which keeps running underneath. It offers addresses found on screen, or <code>http://localhost:3000</code>. If nothing answers yet, it waits and tries again every two seconds. Press <kbd>⇧⌘P</kbd> again to go back.</p>
-<figure><picture><source type="image/webp" srcset="assets/servers-800.webp 800w, assets/servers-1600.webp 1600w" sizes="(max-width: 808px) calc(100vw - 48px), 760px"><img src="assets/servers.jpg" width="1800" height="760" alt="A pane's header showing its server port and Docker containers, with the Docker menu open." loading="lazy" decoding="async"></picture></figure>
+<figure><img src="assets/site/g-servers.webp" width="1800" height="740" alt="A pane's header showing its server port and Docker containers, with the Docker menu open." loading="lazy" decoding="async"></figure>
 </section>
 
 <section class="topic" id="docker">
@@ -963,7 +938,7 @@ The full prompt for the next phase.
 <h4>Seeing and changing the line</h4>
 <ul>
   <li>An hourglass pill shows <b>Waits to build</b> or <b>Waits for simulator</b> (purple), <b>Has simulator</b> (green), or <b>Simulator paused</b> (orange).</li>
-  <li>The pane's <a href="#statuses">status</a> says it too, with how long: <span class="badge" style="color:#83c092">Has simulator, 25m left</span>, <span class="badge" style="color:#c39ac9">Waits for simulator (next), ~40m</span>, <span class="badge" style="color:#dbbc7f">Waits to build</span> or <span class="badge" style="color:#dbbc7f">Building, 4m left</span>. Times above 10 minutes change every 5 minutes, then every minute.</li>
+  <li>The pane's <a href="#statuses">status</a> says it too, with how long: <span class="badge" style="color:#5fd3ea">Has simulator, 25m left</span>, <span class="badge" style="color:#cf7bff">Waits for simulator (next), ~40m</span>, <span class="badge" style="color:#ffe03d">Waits to build</span> or <span class="badge" style="color:#ffe03d">Building, 4m left</span>. Times above 10 minutes change every 5 minutes, then every minute.</li>
   <li>Click it for the line. Drag a waiting pane up or down to change the order. Each row says how long that pane expects to need, what its agent said or what it usually takes.</li>
   <li>Right-click the pane header and turn on <b>Settings › Priority for Builds</b>. Its builds and tests go ahead of other waiting panes. Running jobs finish as usual. The next phase inherits the priority. With several priority panes, open <b>Order of Priority for Builds…</b> and drag them into order.</li>
   <li>The time marked <b>in all</b> stops counting down while the pane waits in line.</li>
@@ -1050,7 +1025,7 @@ The full prompt for the next phase.
 <h3>Themes</h3>
 <p>Six themes made for long sessions: Midnight, Night Shift (warm, low blue light), Soft Focus (soft contrast), Dracula, Nord and Catppuccin. Pick one in <b>View › Theme</b> or from the menu bar icon. The picker stays open, so you can click through them.</p>
 <p><b>Change theme at dusk and dawn</b> (Settings › Appearance) switches between a day and a night theme at sunset and sunrise, worked out from your time zone, or at times you set. No location access needed. Each pane can have its own theme in its settings.</p>
-<figure><picture><source type="image/webp" srcset="assets/night-shift-800.webp 800w, assets/night-shift-1600.webp 1600w" sizes="(max-width: 808px) calc(100vw - 48px), 760px"><img src="assets/night-shift.jpg" width="1600" height="960" alt="Mulembe in the warm Night Shift theme." loading="lazy" decoding="async"></picture></figure>
+<figure><img src="assets/site/g-night.webp" width="1600" height="1070" alt="Mulembe in the warm Night Shift theme." loading="lazy" decoding="async"></figure>
 <h4>Text size</h4>
 <p><kbd>⌘+</kbd>, <kbd>⌘−</kbd> and <kbd>⌘0</kbd>. <b>View › Text Size Changes Apply To</b> picks whether that changes all panes, this window, or only the selected pane.</p>
 </section>
@@ -1186,43 +1161,10 @@ The full prompt for the next phase.
 </article>
 </div>
 
-<footer class="bottom">
-  <div class="wrap">
-    <span>© 2026 Mulembe</span>
-    <span class="spacer"></span>
-    <a href="guide.html">Guide</a>
-    <a href="install.html">Install</a>
-    <a href="changelog.html">What's new</a>
-    <a href="privacy.html">Privacy</a>
-    <a href="terms.html">Terms</a>
-    <a href="refunds.html">Refunds</a>
-    <a href="mailto:mulembeapp@icloud.com">mulembeapp@icloud.com</a>
-  </div>
+<script src="assets/site/guide.js"></script>
+<footer class="foot">
+  <span>© 2026 Mulembe</span>
+  <nav aria-label="Footer"><a href="features.html">Features</a><a href="guide.html">Guide</a><a href="changelog.html">What's new</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="pl/guide.html" hreflang="pl" lang="pl" aria-label="Polski">Polski</a><a href="mailto:mulembeapp@icloud.com">mulembeapp@icloud.com</a></nav>
 </footer>
-<script>
-  // The contents list: closed on a phone, and the section you're reading is marked.
-  (function () {
-    var toc = document.querySelector('.guide .toc');
-    if (window.matchMedia('(max-width: 920px)').matches) toc.open = false;
-    toc.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A' && window.matchMedia('(max-width: 920px)').matches) toc.open = false;
-    });
-    var links = {};
-    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
-    var current = null;
-    var seen = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        var link = links[entry.target.id];
-        if (!link || link === current) return;
-        if (current) current.classList.remove('here');
-        link.classList.add('here');
-        current = link;
-        if (!window.matchMedia('(max-width: 920px)').matches) { var top = link.offsetTop - toc.offsetTop, box = toc.clientHeight; if (top < toc.scrollTop || top > toc.scrollTop + box - 40) toc.scrollTop = top - box / 3; }
-      });
-    }, { rootMargin: '-80px 0px -70% 0px' });
-    document.querySelectorAll('.guide section.topic').forEach(function (s) { seen.observe(s); });
-  })();
-</script>
 </body>
 </html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Funkcje · Mulembe</title>
+<meta name="description" content="Wszystkie funkcje Mulembe, terminala na Maca dla Claude Code i Codexa: statusy paneli, fazy automatyczne, limity zużycia, głos, git, Docker, symulatory i więcej.">
+<link rel="icon" href="../assets/site/icon.png">
+<link rel="stylesheet" href="../assets/site/style.css">
+<link rel="canonical" href="https://mulembe-app.github.io/pl/features.html">
+<link rel="alternate" hreflang="en" href="https://mulembe-app.github.io/features.html">
+<link rel="alternate" hreflang="pl" href="https://mulembe-app.github.io/pl/features.html">
+<link rel="alternate" hreflang="x-default" href="https://mulembe-app.github.io/features.html">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mulembe">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Funkcje · Mulembe">
+<meta property="og:description" content="Wszystkie funkcje Mulembe, terminala na Maca dla Claude Code i Codexa: statusy paneli, fazy automatyczne, limity zużycia, głos, git, Docker, symulatory i więcej.">
+<meta property="og:url" content="https://mulembe-app.github.io/pl/features.html">
+<meta property="og:image" content="https://mulembe-app.github.io/assets/og-orange.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mulembe">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Funkcje · Mulembe">
+<meta name="twitter:description" content="Wszystkie funkcje Mulembe, terminala na Maca dla Claude Code i Codexa: statusy paneli, fazy automatyczne, limity zużycia, głos, git, Docker, symulatory i więcej.">
+<meta name="twitter:image" content="https://mulembe-app.github.io/assets/og-orange.jpg">
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="./"><img src="../assets/site/icon.png" width="32" height="32" alt="">Mulembe</a>
+  <nav aria-label="Główne"><a href="features.html" aria-current="page">Funkcje</a><a href="./#pricing">Cennik</a><a href="guide.html">Przewodnik</a><a href="../features.html" hreflang="en" lang="en" aria-label="English">EN</a><a class="get" href="../download/Mulembe.dmg">Pobierz</a>
+    <details class="menu"><summary aria-label="Menu"><i></i></summary><div><a href="features.html" aria-current="page">Funkcje</a><a href="./#pricing">Cennik</a><a href="guide.html">Przewodnik</a><a href="install.html">Instalacja</a><a href="changelog.html">Co nowego</a><a href="../features.html" hreflang="en" lang="en" aria-label="English">English</a></div></details>
+  </nav>
+</header>
+<script>(function(){var b=document.querySelector('.bar'),m=b.querySelector('.menu');function s(){b.classList.toggle('clear',scrollY<24)}s();addEventListener('scroll',s,{passive:true});addEventListener('click',function(e){if(m.open&&(!m.contains(e.target)||e.target.tagName==='A'))m.open=false});addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.firstChild.focus()}})})()</script>
+<main class="features">
+<section class="wrap top">
+  <h1>Wszystko, co potrafi Mulembe.</h1>
+  <p class="lead">Każda funkcja jest w każdym planie i w 14 darmowych dniach. Kliknij nazwę, żeby przeczytać w przewodniku, jak działa.</p>
+</section>
+<nav class="jump" aria-label="Główne"><ul><li><a href="#panes">Panele i okna</a></li><li><a href="#status">Wiesz, kto cię potrzebuje</a></li><li><a href="#typing">Pisanie i mówienie</a></li><li><a href="#phases">Fazy automatyczne</a></li><li><a href="#turns">Buildy i symulatory</a></li><li><a href="#limits">Konta i limity</a></li><li><a href="#projects">Twoje projekty</a></li><li><a href="#sessions">Sesje i twój Mac</a></li><li><a href="#look">Wygląd i prywatność</a></li></ul></nav>
+<section class="wrap group" id="panes">
+  <div class="head"><h2>Panele i okna</h2><p>Do szesnastu agentów w jednym oknie i tyle okien, ile masz ekranów.</p></div>
+  <div class="list"><dl><div><dt><a href="guide.html#grid">Panele, które układają się same</a></dt><dd>Dwa obok siebie, cztery w kwadracie, do szesnastu. Przeciągnij odstęp, żeby zmienić rozmiar, a panele same wskoczą na miejsce.</dd></div><div><dt><a href="guide.html#arrange">Powiększenie</a></dt><dd>Kliknij dwukrotnie nagłówek, a panel wypełni okno. Pozostałe pracują dalej w tle.</dd></div><div><dt><a href="guide.html#arrange">Przeciąganie</a></dt><dd>Zamień dwa panele miejscami, postaw jeden obok drugiego albo przenieś do okna na innym ekranie.</dd></div><div><dt><a href="guide.html#windows">Okna na każdym ekranie</a></dt><dd>Jedno polecenie otwiera okno na każdym z twoich ekranów.</dd></div><div><dt><a href="guide.html#parking">Parkowanie</a></dt><dd>Odłóż panel jako kartę na dole okna. Bezczynny agent zamyka się i zwalnia pamięć, a potem wraca do tej samej rozmowy.</dd></div><div><dt><a href="guide.html#parking">Foldery zaparkowanych paneli</a></dt><dd>Trzymaj panele całego projektu razem, w jednej karcie.</dd></div><div><dt><a href="guide.html#arrange">Panele główne i podrzędne</a></dt><dd>Oznacz główny panel projektu, a nie zamknie się przez przypadek. Panele otwarte z niego dostają numery po nim: 5-1, 5-2.</dd></div><div><dt><a href="guide.html#profiles">Profile</a></dt><dd>Zapisz zestaw okien, folderów, kont i kolorów i otwieraj go jednym kliknięciem.</dd></div><div><dt><a href="guide.html#pane-settings">Ustawienia jednego panelu</a></dt><dd>Własna nazwa, kolor, motyw, rozmiar tekstu, język głosu i polecenie na start.</dd></div><div><dt><a href="guide.html#arrange">Przywracanie zamkniętego panelu</a></dt><dd>Shift Command T otwiera go znowu w jego folderze.</dd></div></dl></div>
+</section>
+<section class="wrap group" id="status">
+  <div class="head"><h2>Wiesz, kto cię potrzebuje</h2><p>Nie musisz patrzeć na panele. One ci powiedzą.</p></div>
+  <div class="list"><img src="../assets/site/g-overview.webp" width="1600" height="800" loading="lazy" alt="Przegląd agentów z sześcioma panelami i podgląd na żywo tego, który czeka na odpowiedź"><dl><div><dt><a href="guide.html#statuses">Statusy paneli</a></dt><dd>Pracuje, potrzebuje cię, czeka, jest bezczynny albo można go zamknąć. Status stoi tuż nad polem wiadomości.</dd></div><div><dt><a href="guide.html#alerts">Pomarańczowy, gdy pyta</a></dt><dd>Panel robi się pomarańczowy i daje znać dźwiękiem, gdy agent o coś pyta albo skończył.</dd></div><div><dt><a href="guide.html#alerts">Powiadomienia</a></dt><dd>Jesteś w innej aplikacji? Powiadomienie przeniesie cię do panelu. Ikona w Docku liczy, kto czeka.</dd></div><div><dt><a href="guide.html#overview">Przegląd agentów</a></dt><dd>Każdy panel w każdym oknie: projekt, zadanie, konto i kiedy ostatnio coś się działo. Ci, którzy cię potrzebują, są na górze.</dd></div><div><dt><a href="guide.html#overview">Podgląd na żywo</a></dt><dd>Kliknij plakietkę agentów i patrz na ekran dowolnego z nich bez wychodzenia ze swojego panelu.</dd></div><div><dt><a href="guide.html#overview">Szukanie panelu</a></dt><dd>Wpisz kawałek nazwy, folderu albo zadania i przejdź do panelu. Także do zaparkowanego.</dd></div><div><dt><a href="guide.html#subagents">Subagenci</a></dt><dd>Zobacz każdego agenta uruchomionego przez Claude'a: model, effort i jak długo pracuje.</dd></div><div><dt><a href="guide.html#statuses">Ile jeszcze</a></dt><dd>Panel, który robi build albo używa symulatora, mówi, ile czasu mu jeszcze trzeba.</dd></div><div><dt><a href="guide.html#alerts">Dziesięć dźwięków albo żaden</a></dt><dd>Wybierz jeden dla wszystkich paneli i wycisz te, które chcesz.</dd></div></dl></div>
+</section>
+<section class="wrap group" id="typing">
+  <div class="head"><h2>Pisanie i mówienie</h2><p>Pole wiadomości działa jak edytor tekstu, a do tego możesz do niego mówić.</p></div>
+  <div class="list"><dl><div><dt><a href="guide.html#voice">Głos</a></dt><dd>Przytrzymaj Control i mów. Słowa pojawiają się w panelu, gdy je wypowiadasz. Pięć języków, w tym polski.</dd></div><div><dt><a href="guide.html#voice">Mowa zostaje na twoim Macu</a></dt><dd>Na macOS 26 języki, które Mac zna, są rozpoznawane na urządzeniu.</dd></div><div><dt><a href="guide.html#typing">Prawdziwa edycja tekstu</a></dt><dd>Zaznaczaj, wycinaj i przechodź po słowach i liniach tymi samymi klawiszami co w każdej aplikacji na Maca.</dd></div><div><dt><a href="guide.html#compose">Compose</a></dt><dd>Większe okno na długi prompt. Wyślij go do jednego panelu albo do wszystkich w oknie.</dd></div><div><dt><a href="guide.html#compose">Snippety</a></dt><dd>Zapisz prompty, których często używasz.</dd></div><div><dt><a href="guide.html#btw">Rozmowa na boku</a></dt><dd>Zapytaj Claude'a o jego pracę, nie przerywając jej. Rozmowa na boku zna całą główną rozmowę.</dd></div><div><dt><a href="guide.html#typing">Pisanie we wszystkich panelach</a></dt><dd>Wyślij te same słowa do każdego panelu naraz.</dd></div><div><dt><a href="guide.html#typing">Zrzut ekranu do panelu</a></dt><dd>Zaznacz część ekranu, a ścieżka do obrazka trafi do panelu.</dd></div><div><dt><a href="guide.html#typing">Wcześniejsze rozmowy</a></dt><dd>Znajdź rozmowę z Claude'em w tym folderze po nazwie albo ostatniej wiadomości i otwórz ją w panelu.</dd></div><div><dt><a href="guide.html#notes">Notatki</a></dt><dd>Strona w Markdownie dla każdego projektu, zapisywana w trakcie pisania.</dd></div></dl></div>
+</section>
+<section class="wrap group" id="phases">
+  <div class="head"><h2>Fazy automatyczne</h2><p>Daj plan. Każda faza zaczyna następną w nowej rozmowie.</p></div>
+  <div class="list"><dl><div><dt><a href="guide.html#auto-phases">Fazy automatyczne</a></dt><dd>Faza commituje swoją pracę i otwiera następną w nowym panelu, aż plan będzie gotowy.</dd></div><div><dt><a href="guide.html#auto-phases">Model dla każdej fazy</a></dt><dd>Mulembe czyta model i effort każdej fazy z twojego planu. Możesz je zmienić przed startem albo w trakcie.</dd></div><div><dt><a href="guide.html#tracks">Równoległe ścieżki</a></dt><dd>Części, które od siebie nie zależą, idą w tym samym czasie, każda we własnym worktree gita, a potem trafiają do main.</dd></div><div><dt><a href="guide.html#tracks">Ścieżki, które czekają</a></dt><dd>Ścieżka, która potrzebuje innej, rusza, gdy tamta jest już scalona.</dd></div><div><dt><a href="guide.html#auto-phases">Cały przebieg w jednym oknie</a></dt><dd>Zobacz każdą ścieżkę: co gotowe, co w toku i co czeka na ciebie.</dd></div><div><dt><a href="guide.html#auto-phases">Twoje własne kroki</a></dt><dd>Oznacz fazę jako swoją. Mulembe pokaże ci zadanie i ruszy dalej, gdy powiesz, że gotowe.</dd></div><div><dt><a href="guide.html#auto-phases">Zmiana planu po drodze</a></dt><dd>Mulembe przeczyta plan jeszcze raz albo wyjmie fazę z przebiegu.</dd></div><div><dt><a href="guide.html#auto-phases">Gotowe panele zamykają się same</a></dt><dd>Gdy faza powie, że można ją zamknąć, jej panel może zniknąć sam.</dd></div><div><dt><a href="guide.html#phases">Faza po fazie</a></dt><dd>Wolisz uruchamiać każdą fazę ręcznie? Jedno kliknięcie pisze prompt i otwiera panel.</dd></div></dl></div>
+</section>
+<section class="wrap group" id="turns">
+  <div class="head"><h2>Buildy i symulatory</h2><p>Dziesięciu agentów potrafi zatkać Maca. Tutaj czekają na swoją kolej.</p></div>
+  <div class="list"><img src="../assets/site/g-turns.webp" width="1104" height="1096" loading="lazy" alt="Kolejka do symulatora i do buildów: kto go ma, kto czeka i jak długo"><dl><div><dt><a href="guide.html#turns">Kolejka do buildów</a></dt><dd>Naraz idzie tylko tyle buildów i testów, ile twój Mac dobrze znosi.</dd></div><div><dt><a href="guide.html#turns">Jeden symulator naraz</a></dt><dd>Agenci nie instalują swoich aplikacji na cudzych i nie stukają w cudze ekrany.</dd></div><div><dt><a href="guide.html#turns">Pierwszeństwo</a></dt><dd>Puść buildy jednego panelu przodem i przeciągnij kolejkę tak, jak chcesz.</dd></div><div><dt><a href="guide.html#turns">Cały Mac na czas pomiaru</a></dt><dd>Agent, który mierzy szybkość, dostaje Maca tylko dla siebie, gdy pozostali skończą.</dd></div><div><dt><a href="guide.html#turns">Wolniej, gdy brakuje pamięci</a></dt><dd>Kiedy macOS ma mało pamięci, buildy idą pojedynczo.</dd></div><div><dt><a href="guide.html#simulators">Wyłączanie symulatorów</a></dt><dd>Symulator zostawiony przez agentów wyłącza się po pięciu minutach bezczynności.</dd></div><div><dt><a href="guide.html#simulators">Zamykanie okien awarii</a></dt><dd>Gdy aplikacja wysypie się w symulatorze, okno macOS o tej awarii zamyka się samo.</dd></div></dl></div>
+</section>
+<section class="wrap group" id="limits">
+  <div class="head"><h2>Konta i limity</h2><p>Używaj wszystkich swoich kont i pracuj dalej, gdy jedno się wyczerpie.</p></div>
+  <div class="list"><dl><div><dt><a href="guide.html#accounts">Kilka kont</a></dt><dd>Służbowe i prywatne obok siebie, jedno na panel. Mulembe nigdy nie czyta twoich danych logowania.</dd></div><div><dt><a href="guide.html#limits">Dalej samo</a></dt><dd>Gdy limit się odnowi, Claude dostaje wiadomość, żeby kontynuować tam, gdzie przerwał.</dd></div><div><dt><a href="guide.html#limits">Dalej od razu</a></dt><dd>Albo przenieś rozmowę na inne konto i nic nie trać.</dd></div><div><dt><a href="guide.html#limits">Paski zużycia</a></dt><dd>Zobacz, ile sesji i tygodnia jest już zużyte na każdym koncie.</dd></div><div><dt><a href="guide.html#updates">Zawsze najnowszy Claude Code</a></dt><dd>Mulembe go aktualizuje i przenosi każdego bezczynnego Claude'a w tej samej rozmowie.</dd></div><div><dt><a href="guide.html#updates">Przejście na nowszy model</a></dt><dd>Przenieś jedną rozmowę albo wszystkie na najnowszą wersję ich modelu.</dd></div><div><dt><a href="guide.html#header">Nieużywane wtyczki wyłączone</a></dt><dd>Zobacz, z których konektorów i wtyczek korzystał każdy projekt, i wyłącz resztę.</dd></div><div><dt><a href="guide.html#remote">Z telefonu</a></dt><dd>Włącz Remote Control dla jednego panelu albo dla wszystkich i odpowiadaj z aplikacji Claude.</dd></div></dl></div>
+</section>
+<section class="wrap group" id="projects">
+  <div class="head"><h2>Twoje projekty</h2><p>Git, serwery i Docker w nagłówku panelu, który nad nimi pracuje.</p></div>
+  <div class="list"><img src="../assets/site/git.webp" width="1206" height="818" loading="lazy" alt="Panel zmian z trzema zmienionymi plikami i ich nowymi liniami"><dl><div><dt><a href="guide.html#git">Git w nagłówku</a></dt><dd>Gałąź, zmienione pliki, commity do wypchnięcia i do pobrania. Pull jednym kliknięciem.</dd></div><div><dt><a href="guide.html#changes">Panel zmian</a></dt><dd>Czytaj diff obok terminala. Zaznacz linie i zapytaj o nie Claude'a.</dd></div><div><dt><a href="guide.html#branches">Gałąź na każdy panel</a></dt><dd>Agent pracuje we własnej kopii projektu. Scal ją albo odrzuć z menu panelu.</dd></div><div><dt><a href="guide.html#branches">Worktree</a></dt><dd>Każde worktree projektu z gałęzią, zmianami i rozmiarem. Zanim jakieś usuniesz, widzisz, co przepadnie.</dd></div><div><dt><a href="guide.html#servers">Serwery</a></dt><dd>Gdy projekt coś serwuje, w nagłówku pojawia się port. Otwórz go albo zatrzymaj.</dd></div><div><dt><a href="guide.html#servers">Podgląd</a></dt><dd>Zobacz swoją stronę w panelu, w miejscu terminala.</dd></div><div><dt><a href="guide.html#docker">Docker</a></dt><dd>Uruchamiaj, zatrzymuj i restartuj kontenery projektu. Zaparkowanie panelu je zatrzymuje.</dd></div><div><dt><a href="guide.html#docker">Docker Desktop na żądanie</a></dt><dd>Zamyka się, gdy żaden projekt go nie potrzebuje, i otwiera, gdy któryś zacznie.</dd></div></dl></div>
+</section>
+<section class="wrap group" id="sessions">
+  <div class="head"><h2>Sesje i twój Mac</h2><p>Agenci działają w tle, niezależnie od aplikacji.</p></div>
+  <div class="list"><dl><div><dt><a href="guide.html#sessions">Zamknięcie, aktualizacja, awaria</a></dt><dd>Agenci pracują dalej. Każdy panel łączy się ze swoim, gdy Mulembe się otworzy.</dd></div><div><dt><a href="guide.html#sessions">Restart Maca</a></dt><dd>Każdy panel wraca na swoje miejsce i wznawia swoją rozmowę.</dd></div><div><dt><a href="guide.html#power">Czuwanie w trakcie pracy</a></dt><dd>Mac nie zasypia, dopóki agenci nie skończą, a jeśli chcesz, także z zamkniętą klapą.</dd></div><div><dt><a href="guide.html#power">Uśpienie, gdy skończą</a></dt><dd>Gdy wszyscy agenci skończą, Mac idzie spać.</dd></div><div><dt><a href="guide.html#menubar">Ikona na pasku menu</a></dt><dd>Aktualizacje, parkowanie, alerty i zasilanie bez przechodzenia do okna.</dd></div><div><dt><a href="guide.html#touchbar">Touch Bar</a></dt><dd>Kropka dla każdego panelu, szybkie odpowiedzi i twoje zużycie.</dd></div></dl></div>
+</section>
+<section class="wrap group" id="look">
+  <div class="head"><h2>Wygląd i prywatność</h2><p>Do patrzenia przez cały dzień i do pokazywania innym bez obaw.</p></div>
+  <div class="list"><img src="../assets/site/g-night.webp" width="1600" height="1070" loading="lazy" alt="Jedno okno w dwóch motywach: Soft Focus na dzień i Night Shift na noc"><dl><div><dt><a href="guide.html#themes">Sześć motywów</a></dt><dd>Midnight, Night Shift, Soft Focus, Dracula, Nord i Catppuccin.</dd></div><div><dt><a href="guide.html#themes">Dzień i noc</a></dt><dd>Motyw zmienia się o zachodzie i wschodzie słońca, bez dostępu do twojej lokalizacji.</dd></div><div><dt><a href="guide.html#streamer">Tryb streamera</a></dt><dd>Ukrywa adresy e-mail i dane logowania, a gdy działa OBS, włącza się sam.</dd></div><div><dt><a href="guide.html#files">Zero śledzenia</a></dt><dd>Bez konta i bez analityki. Ustawienia, notatki i układ to zwykłe pliki na twoim Macu.</dd></div></dl></div>
+</section>
+<section class="wrap group" id="agents">
+  <div class="head"><h2>Co dostaje który agent</h2><p>Mulembe najlepiej zna Claude Code. Codex jest tuż za nim, a każdy inny agent działa w panelu jak w zwykłym terminalu.</p></div>
+  <div class="list scroll"><table><thead><tr><td></td><th scope="col">Claude Code</th><th scope="col">Codex, Antigravity</th><th scope="col">Inni agenci</th></tr></thead><tbody><tr><th scope="row">Panele, układy i powiększanie</th><td class="yes">Tak</td><td class="yes">Tak</td><td class="yes">Tak</td></tr><tr><th scope="row">Sesje, które przetrwają restarty i awarie</th><td class="yes">Tak</td><td class="yes">Tak</td><td class="yes">Tak</td></tr><tr><th scope="row">Plakietki gita, panel zmian, porty i Docker</th><td class="yes">Tak</td><td class="yes">Tak</td><td class="yes">Tak</td></tr><tr><th scope="row">Dyktowanie</th><td class="yes">Tak</td><td class="yes">Tak</td><td class="yes">Tak</td></tr><tr><th scope="row">Status pracy</th><td class="yes">Tak</td><td class="part">Z tego, co wypisuje</td><td class="part">Z tego, co wypisuje</td></tr><tr><th scope="row">Alert, gdy cię potrzebuje</th><td class="yes">Tak</td><td class="part">Gdy wyśle alert</td><td class="part">Gdy wyśle alert</td></tr><tr><th scope="row">Kilka kont, jedno na panel</th><td class="yes">Tak</td><td class="yes">Tak</td><td class="no">Nie</td></tr><tr><th scope="row">Rozmowa wraca po restarcie Maca</th><td class="yes">Tak</td><td class="yes">Tak</td><td class="part">Otwiera się ponownie w swoim folderze</td></tr><tr><th scope="row">Praca wznawiana sama po limicie zużycia</th><td class="yes">Tak</td><td class="part">Codex po przywróceniu panelu</td><td class="no">Nie</td></tr><tr><th scope="row">Subagenci z modelem i effortem</th><td class="yes">Tak</td><td class="no">Nie</td><td class="no">Nie</td></tr><tr><th scope="row">Remote Control z telefonu</th><td class="yes">Tak</td><td class="no">Nie</td><td class="no">Nie</td></tr></tbody></table></div>
+</section>
+</main>
+<section class="last">
+  <h2>Wypróbuj wszystko przez 14 dni.</h2>
+  <a class="button" href="../download/Mulembe.dmg">Pobierz wersję próbną</a>
+  <small>14 dni za darmo, ze wszystkimi funkcjami. Bez konta i bez karty.</small>
+</section><script>
+// The row of groups stays on screen, and the group you read is marked in it.
+(function () {
+  var row = document.querySelector('.jump ul'), links = {}, now;
+  row.querySelectorAll('a').forEach(function (a) { links[a.hash.slice(1)] = a; });
+  var seen = new IntersectionObserver(function (list) { list.forEach(function (e) {
+    var a = links[e.target.id];
+    if (!e.isIntersecting || a === now) return;
+    if (now) now.removeAttribute('aria-current');
+    now = a;
+    if (!a) return;
+    a.setAttribute('aria-current', 'true');
+    row.scrollTo({ left: a.offsetLeft - row.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' });
+  }); }, { rootMargin: '-35% 0px -64% 0px' });
+  document.querySelectorAll('.features > section').forEach(function (s) { seen.observe(s); });
+})();
+</script>
+<footer class="foot">
+  <span>© 2026 Mulembe</span>
+  <nav aria-label="Stopka"><a href="features.html">Funkcje</a><a href="guide.html">Przewodnik</a><a href="changelog.html">Co nowego</a><a href="privacy.html">Prywatność</a><a href="terms.html">Regulamin</a><a href="refunds.html">Zwroty</a><a href="../features.html" hreflang="en" lang="en" aria-label="English">English</a><a href="mailto:mulembeapp@icloud.com">mulembeapp@icloud.com</a></nav>
+</footer>
+</body>
+</html>
