@@ -652,7 +652,7 @@ working.
 
 <section class="topic" id="subagents">
 <h3>Subagents</h3>
-<p>When Claude starts agents of its own, a purple pill in the header shows them, for example “design-critic · Opus · high effort”, or “3 agents” when space is short. Click it to see each one and how long it has run. The overview (<kbd>⌘O</kbd>) shows them too.</p>
+<p>When Claude or Codex starts agents of its own, a purple pill in the header shows them, for example “design-critic · Opus · high effort”, or “3 agents” when space is short. Click it to see each one and how long it has run. The overview (<kbd>⌘O</kbd>) shows them too.</p>
 </section>
 </div>
 
@@ -719,6 +719,7 @@ working.
 <section class="topic" id="remote">
 <h3>Remote Control</h3>
 <p>Use a pane's Claude from the Claude app on your phone, or from claude.ai/code, while the work runs on your Mac.</p>
+<p>For Codex, phone access applies to the account. See <a href="#codex">Codex panes</a>.</p>
 <ul>
   <li><b>One pane</b>: click the phone icon in its header. It turns green when it's on. Or right-click the header and open <b>Settings</b>.</li>
   <li><b>All panes</b>: the <b>Remote Control</b> switch at the top of the menu bar icon's menu turns it on for every Claude now and for new ones. <b>Remote Control per Pane</b> lists each pane, with <b>Turn On in Active Panes</b>, <b>Turn On in All Panes (Parked Too)</b> and <b>Turn Off in All Panes</b>.</li>
@@ -970,8 +971,10 @@ The full prompt for the next phase.
   <li>Voice, git, the changes panel, servers and Docker.</li>
 </ul>
 <p>Mulembe adds a footer under Codex's prompt: the model and effort, folder, branch, how full the context is, weekly usage, and the permission mode. While you scroll back, the prompt that belongs to the answer you're reading stays pinned at the top. <kbd>⌘V</kbd> pastes images, and <kbd>⇧↩</kbd> starts a new line.</p>
-<p>With automatic continuation on, a Codex pane restored after a usage limit can pick up work the limit interrupted, even if usage returns early.</p>
-<p>Not for Codex yet: the Claude usage-limit card, moving a conversation to another account, Remote Control, and the side chat.</p>
+<p>On a shared Codex server, Mulembe checks whether the conversation is working or waiting for a reply or approval. The <a href="#subagents">subagent pill</a> shows active subagents with their model and effort when available. If the server is unavailable, the pane still checks the terminal for activity and questions.</p>
+<p>With <b>Continue when the usage limit resets</b> on, Codex can resume an interrupted turn in an open or restored pane. It checks the conversation and waits for an empty prompt. Press Return in the pane to cancel the retry.</p>
+<p>For phone access, right-click the pane header and choose <b>Settings › Codex Remote Control (Phone)…</b>. Turning it on lets a connected phone read chats, send prompts and respond to approvals across this account’s shared server on this Mac. Open Codex in the ChatGPT mobile app and choose this Mac. If needed, reopen the menu for a private pairing code. Streamer Mode hides codes. Turn access off in the same menu.</p>
+<p>Not for Codex yet: the Claude usage-limit card, moving a conversation to another account, and the side chat.</p>
 </section>
 
 <section class="topic" id="native-codex">

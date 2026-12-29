@@ -652,7 +652,7 @@ working.
 
 <section class="topic" id="subagents">
 <h3>Subagenci</h3>
-<p>Gdy Claude uruchamia własnych agentów, pokazuje ich fioletowa plakietka w nagłówku, na przykład „design-critic · Opus · high effort”, albo „3 agents”, gdy brakuje miejsca. Kliknij ją, żeby zobaczyć każdego z nich i jak długo działa. Pokazuje ich też przegląd (<kbd>⌘O</kbd>).</p>
+<p>Gdy Claude lub Codex uruchamia własnych agentów, pokazuje ich fioletowa plakietka w nagłówku, na przykład „design-critic · Opus · high effort”, albo „3 agents”, gdy brakuje miejsca. Kliknij ją, żeby zobaczyć każdego z nich i jak długo działa. Pokazuje ich też przegląd (<kbd>⌘O</kbd>).</p>
 </section>
 </div>
 
@@ -719,6 +719,7 @@ working.
 <section class="topic" id="remote">
 <h3>Remote Control</h3>
 <p>Korzystaj z Claude'a z panelu przez aplikację Claude na telefonie albo przez claude.ai/code, podczas gdy praca toczy się na twoim Macu.</p>
+<p>W przypadku Codexa włączasz dostęp dla całego konta. Zobacz <a href="#codex">panele Codexa</a>.</p>
 <ul>
   <li><b>Jeden panel</b>: kliknij ikonę telefonu w jego nagłówku. Gdy funkcja jest włączona, ikona robi się zielona. Albo kliknij nagłówek prawym przyciskiem i otwórz <b>Settings</b>.</li>
   <li><b>Wszystkie panele</b>: przełącznik <b>Remote Control</b> na górze menu ikony na pasku menu włącza ją dla każdego Claude'a teraz i dla nowych. <b>Remote Control per Pane</b> pokazuje listę paneli z opcjami <b>Turn On in Active Panes</b>, <b>Turn On in All Panes (Parked Too)</b> i <b>Turn Off in All Panes</b>.</li>
@@ -971,8 +972,10 @@ The full prompt for the next phase.
   <li>Głos, git, panel zmian, serwery i Docker.</li>
 </ul>
 <p>Mulembe dodaje stopkę pod promptem Codexa: model i effort, folder, gałąź, zapełnienie kontekstu, tygodniowe zużycie i tryb uprawnień. Gdy przewijasz wstecz, prompt, do którego należy czytana odpowiedź, zostaje przypięty na górze. <kbd>⌘V</kbd> wkleja obrazy, a <kbd>⇧↩</kbd> zaczyna nową linię.</p>
-<p>Gdy włączysz automatyczną kontynuację, przywrócony panel Codexa może wznowić pracę przerwaną przez limit, także gdy limit odnowi się wcześniej.</p>
-<p>Jeszcze nie dla Codexa: karta limitu zużycia Claude, przenoszenie rozmowy na inne konto, Remote Control i boczny czat.</p>
+<p>Na wspólnym serwerze Codexa Mulembe sprawdza, czy agent pracuje, czy czeka na odpowiedź lub zgodę. <a href="#subagents">Plakietka subagentów</a> pokazuje aktywnych subagentów oraz ich modele i effort, jeśli są dostępne. Gdy serwer jest niedostępny, panel nadal rozpoznaje pracę i pytania na podstawie terminala.</p>
+<p>Gdy włączysz <b>Continue when the usage limit resets</b>, Codex może wznowić przerwaną pracę w otwartym lub przywróconym panelu. Mulembe sprawdza rozmowę i czeka na puste pole wiadomości. Naciśnij Return w panelu, żeby anulować wznowienie.</p>
+<p>Żeby korzystać z telefonu, kliknij nagłówek panelu prawym przyciskiem i wybierz <b>Settings › Codex Remote Control (Phone)…</b>. Po włączeniu tej funkcji połączony telefon może czytać rozmowy, wysyłać wiadomości i zatwierdzać działania na całym wspólnym serwerze tego konta na Macu. Otwórz Codexa w aplikacji ChatGPT na telefonie i wybierz tego Maca. Jeśli potrzebujesz kodu parowania, wróć do menu. Tryb Streamer Mode ukrywa kody. Dostęp wyłączysz w tym samym menu.</p>
+<p>Jeszcze nie dla Codexa: karta limitu zużycia Claude, przenoszenie rozmowy na inne konto i boczny czat.</p>
 </section>
 
 <section class="topic" id="native-codex">

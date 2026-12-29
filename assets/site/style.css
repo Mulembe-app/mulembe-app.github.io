@@ -124,6 +124,15 @@ dd { margin: 0; }
 .group thead th { white-space: nowrap; }
 .group tbody th { color: #f4f1ee; width: 37%; }
 .group .yes { color: #62dd63; } .group .no { color: #8b8685; }
+#agents .scroll { min-width: 0; overflow-x: auto; }
+#agents .head a { text-decoration: underline; text-underline-offset: .15em; }
+#agents table { min-width: 640px; }
+#agents tbody th { width: 32%; }
+@media (min-width: 821px) and (max-width: 1110px) {
+  #agents { grid-template-columns: minmax(0, 1fr); }
+  #agents .head { position: static; }
+  #agents .head p { max-width: 48em; }
+}
 
 @media (max-width: 820px) {
   .bar nav { gap: 14px; }
